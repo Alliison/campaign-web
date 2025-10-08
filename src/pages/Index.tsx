@@ -82,7 +82,7 @@ const Index = () => {
         eligible: true,
         active_contract: true,
         referral_code: cleanedCPF.substring(0, 8),
-        share_link: `https://promo.seudominio.com/?ref=${cleanedCPF.substring(0, 8)}`,
+        share_link: `${window.location.origin}/cadastro?ref=${cleanedCPF.substring(0, 8)}`,
         stats: {
           leads: Math.floor(Math.random() * 10),
           activated: Math.floor(Math.random() * 5),
