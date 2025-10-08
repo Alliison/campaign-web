@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -42,6 +43,7 @@ interface Referral {
 }
 
 const Index = () => {
+  const navigate = useNavigate();
   const [cpf, setCpf] = useState("");
   const [cpfError, setCpfError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -183,9 +185,20 @@ const Index = () => {
             <Wifi className="w-8 h-8 text-primary" />
             <span className="text-xl font-bold text-foreground">Indique & Ganhe Fibra</span>
           </div>
-          <Badge variant="outline" className="hidden sm:flex">
-            Programa de Indicações
-          </Badge>
+          <div className="flex items-center gap-3">
+            <Button
+              onClick={() => navigate("/cadastro?ref=DEMO123")}
+              variant="outline"
+              size="sm"
+              className="hidden sm:flex"
+            >
+              <Users className="w-4 h-4 mr-2" />
+              Simular Cadastro
+            </Button>
+            <Badge variant="outline" className="hidden md:flex">
+              Programa de Indicações
+            </Badge>
+          </div>
         </div>
       </header>
 
