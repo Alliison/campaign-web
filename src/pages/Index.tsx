@@ -239,7 +239,7 @@ const Index = () => {
                 />
                 <label htmlFor="consent" className="cursor-pointer">
                   Autorizo o tratamento dos meus dados para esta campanha. 
-                  <a href="#" className="text-primary underline ml-1">
+                  <a href="/politica-privacidade" className="text-primary underline ml-1">
                     Política de Privacidade
                   </a>
                 </label>
@@ -496,10 +496,10 @@ const Index = () => {
             </div>
             
             <div className="flex gap-6">
-              <a href="#" className="hover:text-primary transition-colors">
+              <a href="/termos-de-uso" className="hover:text-primary transition-colors">
                 Termos de Uso
               </a>
-              <a href="#" className="hover:text-primary transition-colors">
+              <a href="/politica-privacidade" className="hover:text-primary transition-colors">
                 Política de Privacidade
               </a>
               <a href="#" className="hover:text-primary transition-colors">

@@ -280,8 +280,12 @@ const Cadastro = () => {
                 </Button>
 
                 <p className="text-xs text-center text-muted-foreground">
-                  Ao prosseguir, você concorda com nossa{" "}
-                  <a href="#" className="text-primary underline">
+                  Ao prosseguir, você concorda com nossos{" "}
+                  <a href="/termos-de-uso" className="text-primary underline">
+                    Termos de Uso
+                  </a>
+                  {" "}e{" "}
+                  <a href="/politica-privacidade" className="text-primary underline">
                     Política de Privacidade
                   </a>
                 </p>
