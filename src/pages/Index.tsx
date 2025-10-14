@@ -217,8 +217,8 @@ const Index = () => {
             <span className="text-accent">Black <span className="text-white">Friday</span> Premiada!</span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-            Acumule Promocodes, concorra a prêmios incríveis!<br/>
-            Quanto mais você participa, maiores suas chances de ganhar!
+            Acumule Promocodes e concorra a prêmios incríveis!<br/>
+            Quanto mais você participa, maiores são suas chances de ganhar!
           </p>
 
           {/* CPF Verification Card */}
