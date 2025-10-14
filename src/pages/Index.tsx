@@ -413,7 +413,6 @@ const Index = () => {
           <div className="mt-10 text-center">
             <Card className="p-6 bg-gradient-to-r from-accent/5 to-accent/5 border-accent/20">
               <Gift className="w-12 h-12 text-accent mx-auto mb-3" />
-              <p className="text-lg font-semibold text-foreground mb-2">Acumule quantos promocodes quiser durante a campanha e concorra a prêmios exclusivos. Seus promocodes são válidos durante a promoção da black friday.</p>
               <p className="text-muted-foreground">
                 Acumule quantos promocodes quiser durante a campanha e troque por benefícios exclusivos.
                 Seus promocodes têm validade de 12 meses após o crédito.
