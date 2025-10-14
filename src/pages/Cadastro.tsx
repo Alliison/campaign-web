@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useSearchParams, useNavigate } from "react-router-dom";
+import { useSearchParams, useNavigate, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -280,13 +280,13 @@ const Cadastro = () => {
 
                 <p className="text-xs text-center text-muted-foreground">
                   Ao prosseguir, você concorda com nossos{" "}
-                  <a href="/termos-de-uso" className="text-primary underline">
+                  <Link to="/termos-de-uso" className="underline hover:text-accent transition-colors">
                     Termos de Uso
-                  </a>
+                  </Link>
                   {" "}e{" "}
-                  <a href="/politica-privacidade" className="text-primary underline">
+                  <Link to="/politica-privacidade" className="underline hover:text-accent transition-colors">
                     Política de Privacidade
-                  </a>
+                  </Link>
                 </p>
               </form>
             </CardContent>
