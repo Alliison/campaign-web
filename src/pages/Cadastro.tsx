@@ -252,7 +252,7 @@ const Cadastro = () => {
                 </div>
 
                 {/* Info Box */}
-                <div className="bg-primary/5 border border-primary/20 rounded-lg p-4">
+                <div className="bg-accent/10 border border-accent/30 rounded-lg p-4">
                   <p className="text-sm text-foreground">
                     <strong>Por que pedimos esses dados?</strong>
                   </p>
