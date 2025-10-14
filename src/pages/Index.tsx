@@ -198,7 +198,7 @@ const Index = () => {
           </div>
           <div className="flex items-center gap-3">
             <Button
-              onClick={() => navigate("/cadastro?ref=DEMO123")}
+              onClick={() => navigate("/cadastro")}
               variant="outline"
               size="sm"
               className="flex"
