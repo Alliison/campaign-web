@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import logo from "@/assets/logo-impacto-telecom.svg";
-import { Wifi, CheckCircle2, Loader2, ArrowLeft } from "lucide-react";
+import { Wifi, CheckCircle2, Loader2, ArrowLeft, Gift } from "lucide-react";
 
 const Cadastro = () => {
   const [searchParams] = useSearchParams();
@@ -292,29 +292,29 @@ const Cadastro = () => {
             </CardContent>
           </Card>
 
-          {/* Benefits Section */}
-          <div className="mt-8 grid md:grid-cols-3 gap-4">
-            <div className="bg-card rounded-lg p-4 text-center border">
-              <div className="text-3xl mb-2">⚡</div>
-              <h3 className="font-semibold text-foreground mb-1">Ultra Rápida</h3>
-              <p className="text-sm text-muted-foreground">
-                Velocidade de até 1 Gbps
-              </p>
-            </div>
-            <div className="bg-card rounded-lg p-4 text-center border">
-              <div className="text-3xl mb-2">💰</div>
-              <h3 className="font-semibold text-foreground mb-1">Melhor Preço</h3>
-              <p className="text-sm text-muted-foreground">
-                Condições especiais para indicados
-              </p>
-            </div>
-            <div className="bg-card rounded-lg p-4 text-center border">
-              <div className="text-3xl mb-2">🎯</div>
-              <h3 className="font-semibold text-foreground mb-1">Sem Fidelidade</h3>
-              <p className="text-sm text-muted-foreground">
-                Cancele quando quiser
-              </p>
-            </div>
+          {/* Promotional Banner */}
+          <div className="mt-8">
+            <Card className="bg-gradient-to-r from-accent/20 via-accent/10 to-accent/20 border-accent/30 shadow-elegant overflow-hidden">
+              <CardContent className="p-8 text-center">
+                <div className="flex items-center justify-center gap-2 mb-4">
+                  <span className="text-4xl">🎉</span>
+                  <h2 className="text-3xl md:text-4xl font-bold text-foreground">
+                    Black <span className="text-accent">Friday</span> Premiada!
+                  </h2>
+                  <span className="text-4xl">🎁</span>
+                </div>
+                <p className="text-lg md:text-xl text-muted-foreground mb-6 max-w-2xl mx-auto">
+                  Acumule promocodes e concorra a prêmios exclusivos! Quanto mais você participa, 
+                  maiores suas chances de ganhar.
+                </p>
+                <div className="inline-flex items-center gap-2 bg-accent/10 border border-accent/30 rounded-full px-6 py-3">
+                  <Gift className="w-5 h-5 text-accent" />
+                  <span className="text-accent font-semibold">
+                    Participe agora e garanta seus promocodes!
+                  </span>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </div>
