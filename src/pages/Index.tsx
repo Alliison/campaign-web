@@ -259,7 +259,7 @@ const Index = () => {
               <Button 
                 onClick={() => checkEligibility(cpf)}
                 disabled={loading || !consent}
-                className="w-full h-12 text-base bg-accent hover:bg-accent/90"
+                className="w-full h-12 text-base bg-accent hover:bg-accent/90 disabled:bg-muted disabled:text-muted-foreground disabled:opacity-50"
                 size="lg"
               >
                 {loading ? (
