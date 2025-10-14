@@ -94,7 +94,7 @@ const TermosDeUso = () => {
                   <ol className="list-decimal list-inside space-y-2 text-muted-foreground ml-4">
                     <li><strong>Indicação de Amigos:</strong> Ganhe 1 promocode para cada amigo que se tornar cliente através do seu link de indicação e ativar o serviço</li>
                     <li><strong>Novo Assinante:</strong> Ganhe 1 promocode ao se cadastrar como novo cliente durante o período da campanha</li>
-                    <li><strong>Upgrade de Plano:</strong> Ganhe 1 promocode cada vez que você fizer upgrade do seu plano de internet para velocidades maiores</li>
+                    <li><strong>Upgrade de Plano:</strong> Ganhe 1 promocode cada vez que você fizer upgrade do seu plano de internet para velocidades maiores ou adicionar um SVA no seu plano.</li>
                   </ol>
                   <p className="text-muted-foreground leading-relaxed mt-3">
                     Todos os promocodes acumulados são válidos durante a campanha de Black Friday e 
