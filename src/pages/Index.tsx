@@ -598,11 +598,6 @@ const Index = () => {
       <footer className="border-t bg-card/80 backdrop-blur-sm mt-12">
         <div className="container mx-auto px-4 py-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
-            <div className="flex items-center gap-2">
-              <Wifi className="w-5 h-5 text-primary" />
-              <span className="font-semibold text-foreground">Programa de Pincodes - Indique & Ganhe</span>
-            </div>
-            
             <div className="flex gap-6">
               <a href="/termos-de-uso" className="hover:text-primary transition-colors">
                 Termos de Uso
