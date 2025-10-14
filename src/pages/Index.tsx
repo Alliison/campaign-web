@@ -572,8 +572,7 @@ const Index = () => {
                 Os promocodes têm validade?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                Sim, os promocodes acumulados durante a campanha têm validade de 12 meses a partir
-                da data de crédito. Fique atento ao prazo para aproveitar todos os seus benefícios!
+                Sim, os promocodes acumulados durante a campanha têm validade durante a Black Friday no mês de Novembro de 2025. Fique atento ao prazo para aproveitar todos os seus benefícios!
               </AccordionContent>
             </AccordionItem>
 
