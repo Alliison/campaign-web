@@ -607,9 +607,9 @@ const Index = () => {
               <a href="/termos-de-uso" className="hover:text-primary transition-colors">
                 Termos de Uso
               </a>
-              <a href="/politica-privacidade" className="hover:text-primary transition-colors">
+              <Link to="/politica-privacidade" className="hover:text-primary transition-colors">
                 Política de Privacidade
-              </a>
+              </Link>
               <a href="#" className="hover:text-primary transition-colors">
                 Contato
               </a>
