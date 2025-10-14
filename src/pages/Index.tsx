@@ -221,7 +221,7 @@ const Index = () => {
       <section className="container mx-auto px-4 py-12 md:py-20">
         <div className="max-w-3xl mx-auto text-center space-y-6">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
-            Acumule <span className="text-accent">Pincodes</span> e{" "}
+            Acumule <span className="text-primary">Pincodes</span> e{" "}
             <span className="text-accent">Ganhe Benefícios</span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
@@ -252,9 +252,9 @@ const Index = () => {
                   onChange={(e) => setConsent(e.target.checked)}
                   className="mt-1"
                 />
-                 <label htmlFor="consent" className="cursor-pointer">
+                <label htmlFor="consent" className="cursor-pointer">
                   Autorizo o tratamento dos meus dados para esta campanha. 
-                  <a href="/politica-privacidade" className="text-accent underline ml-1">
+                  <a href="/politica-privacidade" className="text-primary underline ml-1">
                     Política de Privacidade
                   </a>
                 </label>
@@ -263,7 +263,7 @@ const Index = () => {
               <Button 
                 onClick={() => checkEligibility(cpf)}
                 disabled={loading || !consent}
-                className="w-full h-12 text-base bg-accent text-accent-foreground hover:bg-accent/90"
+                className="w-full h-12 text-base bg-gradient-primary hover:opacity-90"
                 size="lg"
               >
                 {loading ? (
@@ -309,12 +309,12 @@ const Index = () => {
                     
                     {/* Stats */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
-                      <div className="bg-gradient-to-br from-accent/20 to-accent/10 rounded-lg p-4 border border-accent/30">
-                        <div className="flex items-center gap-2 text-accent mb-1">
+                      <div className="bg-gradient-to-br from-primary/20 to-primary/10 rounded-lg p-4 border border-primary/30">
+                        <div className="flex items-center gap-2 text-primary mb-1">
                           <Gift className="w-5 h-5" />
                           <span className="text-sm font-semibold">Pincodes Totais</span>
                         </div>
-                        <p className="text-4xl font-bold text-accent">
+                        <p className="text-4xl font-bold text-primary">
                           {eligibilityData.pincodes}
                         </p>
                         <p className="text-xs text-muted-foreground mt-1">
@@ -384,7 +384,7 @@ const Index = () => {
 
                   <Button 
                     onClick={shareOnWhatsApp}
-                    className="w-full bg-accent text-accent-foreground hover:bg-accent/90"
+                    className="w-full bg-accent hover:bg-accent/90"
                     size="lg"
                   >
                     <Share2 className="w-5 h-5 mr-2" />
@@ -461,7 +461,7 @@ const Index = () => {
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Como Acumular <span className="text-accent">Pincodes</span>
+              Como Acumular <span className="text-primary">Pincodes</span>
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               São 3 formas diferentes de ganhar pincodes e acumular benefícios incríveis!
@@ -471,11 +471,11 @@ const Index = () => {
           <div className="grid md:grid-cols-3 gap-6">
             {/* Indicação */}
             <Card className="p-6 text-center hover:shadow-lg transition-all hover:-translate-y-1">
-              <div className="w-16 h-16 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Users className="w-8 h-8 text-accent" />
+              <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Users className="w-8 h-8 text-primary" />
               </div>
               <h3 className="text-xl font-semibold mb-2 text-foreground">Indique Amigos</h3>
-              <div className="text-4xl font-bold text-accent mb-3">1 Pincode</div>
+              <div className="text-4xl font-bold text-primary mb-3">1 Pincode</div>
               <p className="text-muted-foreground text-sm">
                 A cada amigo que se tornar cliente através do seu link de indicação e ativar o serviço
               </p>
@@ -495,11 +495,11 @@ const Index = () => {
 
             {/* Upgrade */}
             <Card className="p-6 text-center hover:shadow-lg transition-all hover:-translate-y-1">
-              <div className="w-16 h-16 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                <ArrowUpCircle className="w-8 h-8 text-accent" />
+              <div className="w-16 h-16 bg-gradient-to-br from-primary/10 to-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                <ArrowUpCircle className="w-8 h-8 text-primary" />
               </div>
               <h3 className="text-xl font-semibold mb-2 text-foreground">Upgrade de Plano</h3>
-              <div className="text-4xl font-bold text-accent mb-3">1 Pincode</div>
+              <div className="text-4xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent mb-3">1 Pincode</div>
               <p className="text-muted-foreground text-sm">
                 A cada vez que você fizer upgrade do seu plano de internet para velocidades maiores
               </p>
@@ -507,8 +507,8 @@ const Index = () => {
           </div>
 
           <div className="mt-10 text-center">
-            <Card className="p-6 bg-gradient-to-r from-accent/10 to-accent/5 border-accent/30">
-              <Gift className="w-12 h-12 text-accent mx-auto mb-3" />
+            <Card className="p-6 bg-gradient-to-r from-primary/5 to-accent/5 border-primary/20">
+              <Gift className="w-12 h-12 text-primary mx-auto mb-3" />
               <p className="text-lg font-semibold text-foreground mb-2">
                 Não há limite de pincodes!
               </p>
