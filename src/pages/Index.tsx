@@ -206,9 +206,6 @@ const Index = () => {
               <Users className="w-4 h-4 mr-2" />
               Cadastre-se
             </Button>
-            <Badge variant="outline" className="hidden md:flex">
-              Programa de Indicações
-            </Badge>
           </div>
         </div>
       </header>
