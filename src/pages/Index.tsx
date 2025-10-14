@@ -371,7 +371,7 @@ const Index = () => {
                       type="text" 
                       value={eligibilityData.share_link}
                       readOnly
-                      className="flex-1 px-4 py-3 bg-muted rounded-lg text-foreground font-mono text-sm"
+                      className="flex-1 px-4 py-3 bg-muted/80 border border-input rounded-lg text-foreground font-mono text-sm"
                     />
                     <Button 
                       onClick={() => copyToClipboard(eligibilityData.share_link)}
