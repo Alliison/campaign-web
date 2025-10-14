@@ -36,7 +36,7 @@ const PoliticaPrivacidade = () => {
           <Card className="shadow-elegant">
             <CardContent className="p-8 md:p-12">
               <div className="flex items-center gap-3 mb-4">
-                <Shield className="w-10 h-10 text-primary" />
+                <Shield className="w-10 h-10 text-white" />
                 <h1 className="text-4xl font-bold text-foreground">
                   Política de Privacidade
                 </h1>
@@ -266,7 +266,7 @@ const PoliticaPrivacidade = () => {
 
               <div className="bg-accent/5 border border-accent/20 rounded-lg p-6">
                 <div className="flex items-start gap-3">
-                  <Shield className="w-6 h-6 text-accent flex-shrink-0 mt-1" />
+                  <Shield className="w-6 h-6 text-white flex-shrink-0 mt-1" />
                   <div>
                     <p className="text-foreground font-medium mb-2">
                       Compromisso com sua Privacidade
