@@ -2,7 +2,8 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { Wifi, ArrowLeft, Shield } from "lucide-react";
+import { ArrowLeft, Shield } from "lucide-react";
+import logo from "@/assets/logo-impacto-telecom.svg";
 
 const PoliticaPrivacidade = () => {
   const navigate = useNavigate();
@@ -16,8 +17,7 @@ const PoliticaPrivacidade = () => {
             onClick={() => navigate("/")}
             className="flex items-center gap-2 hover:opacity-80 transition-opacity"
           >
-            <Wifi className="w-8 h-8 text-primary" />
-            <span className="text-xl font-bold text-foreground">Indique & Ganhe Fibra</span>
+            <img src={logo} alt="Impacto Telecom" className="h-8 w-auto" />
           </button>
           <Button
             onClick={() => navigate("/")}

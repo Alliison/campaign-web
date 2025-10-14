@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -250,9 +250,9 @@ const Index = () => {
                 />
                 <label htmlFor="consent" className="cursor-pointer">
                   Autorizo o tratamento dos meus dados para esta campanha. 
-                  <a href="/politica-privacidade" className="text-accent underline ml-1">
+                  <Link to="/politica-privacidade" className="text-accent underline ml-1">
                     Política de Privacidade
-                  </a>
+                  </Link>
                 </label>
               </div>
 
