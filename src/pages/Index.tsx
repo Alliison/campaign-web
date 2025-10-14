@@ -506,8 +506,8 @@ const Index = () => {
                 Não há limite de promocodes!
               </p>
               <p className="text-muted-foreground">
-                Acumule quantos promocodes quiser durante a campanha e troque por benefícios exclusivos.
-                Seus promocodes têm validade de 12 meses após o crédito.
+                Acumule quantos promocodes quiser durante a campanha e concorra a prêmios exclusivos. 
+                Seus promocodes são válidos durante a campanha de black friday.
               </p>
             </Card>
           </div>
