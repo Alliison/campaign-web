@@ -201,7 +201,7 @@ const Index = () => {
               onClick={() => navigate("/cadastro?ref=DEMO123")}
               variant="outline"
               size="sm"
-              className="hidden sm:flex"
+              className="flex"
             >
               <Users className="w-4 h-4 mr-2" />
               Cadastre-se
