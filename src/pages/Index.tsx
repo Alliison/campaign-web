@@ -221,11 +221,11 @@ const Index = () => {
       <section className="container mx-auto px-4 py-12 md:py-20">
         <div className="max-w-3xl mx-auto text-center space-y-6">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
-            Acumule <span className="text-accent">Pincodes</span> e{" "}
+            Acumule <span className="text-accent">Promocodes</span> e{" "}
             <span className="text-accent">Ganhe Benefícios</span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-            Ganhe pincodes indicando amigos, fazendo upgrade do seu plano ou como novo assinante!
+            Ganhe promocodes indicando amigos, fazendo upgrade do seu plano ou como novo assinante!
           </p>
 
           {/* CPF Verification Card */}
@@ -312,13 +312,13 @@ const Index = () => {
                       <div className="bg-gradient-to-br from-accent/20 to-accent/10 rounded-lg p-4 border border-accent/30">
                         <div className="flex items-center gap-2 text-accent mb-1">
                           <Gift className="w-5 h-5" />
-                          <span className="text-sm font-semibold">Pincodes Totais</span>
+                          <span className="text-sm font-semibold">Promocodes Totais</span>
                         </div>
                         <p className="text-4xl font-bold text-accent">
                           {eligibilityData.pincodes}
                         </p>
                         <p className="text-xs text-muted-foreground mt-1">
-                          Pincodes acumulados
+                          Promocodes acumulados
                         </p>
                       </div>
                       <div className="bg-muted rounded-lg p-4">
@@ -362,7 +362,7 @@ const Index = () => {
                 <CardHeader>
                   <CardTitle>Seu Link de Indicação</CardTitle>
                   <CardDescription>
-                    Compartilhe este link com seus amigos e ganhe 1 pincode a cada ativação
+                    Compartilhe este link com seus amigos e ganhe 1 promocode a cada ativação
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
@@ -461,10 +461,10 @@ const Index = () => {
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Como Acumular <span className="text-accent">Pincodes</span>
+              Como Acumular <span className="text-accent">Promocodes</span>
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              São 3 formas diferentes de ganhar pincodes e acumular benefícios incríveis!
+              São 3 formas diferentes de ganhar promocodes e acumular benefícios incríveis!
             </p>
           </div>
 
@@ -475,7 +475,7 @@ const Index = () => {
                 <Users className="w-8 h-8 text-accent" />
               </div>
               <h3 className="text-xl font-semibold mb-2 text-foreground">Indique Amigos</h3>
-              <div className="text-4xl font-bold text-accent mb-3">1 Pincode</div>
+              <div className="text-4xl font-bold text-accent mb-3">1 Promocode</div>
               <p className="text-muted-foreground text-sm">
                 A cada amigo que se tornar cliente através do seu link de indicação e ativar o serviço
               </p>
@@ -487,7 +487,7 @@ const Index = () => {
                 <UserPlus className="w-8 h-8 text-accent" />
               </div>
               <h3 className="text-xl font-semibold mb-2 text-foreground">Novo Assinante</h3>
-              <div className="text-4xl font-bold text-accent mb-3">1 Pincode</div>
+              <div className="text-4xl font-bold text-accent mb-3">1 Promocode</div>
               <p className="text-muted-foreground text-sm">
                 Ganhe ao se cadastrar como novo cliente durante o período da campanha de indicações
               </p>
@@ -499,7 +499,7 @@ const Index = () => {
                 <ArrowUpCircle className="w-8 h-8 text-accent" />
               </div>
               <h3 className="text-xl font-semibold mb-2 text-foreground">Upgrade de Plano</h3>
-              <div className="text-4xl font-bold text-accent mb-3">1 Pincode</div>
+              <div className="text-4xl font-bold text-accent mb-3">1 Promocode</div>
               <p className="text-muted-foreground text-sm">
                 A cada vez que você fizer upgrade do seu plano de internet para velocidades maiores
               </p>
@@ -510,11 +510,11 @@ const Index = () => {
             <Card className="p-6 bg-gradient-to-r from-accent/5 to-accent/5 border-accent/20">
               <Gift className="w-12 h-12 text-accent mx-auto mb-3" />
               <p className="text-lg font-semibold text-foreground mb-2">
-                Não há limite de pincodes!
+                Não há limite de promocodes!
               </p>
               <p className="text-muted-foreground">
-                Acumule quantos pincodes quiser durante a campanha e troque por benefícios exclusivos.
-                Seus pincodes têm validade de 12 meses após o crédito.
+                Acumule quantos promocodes quiser durante a campanha e troque por benefícios exclusivos.
+                Seus promocodes têm validade de 12 meses após o crédito.
               </p>
             </Card>
           </div>
@@ -531,33 +531,33 @@ const Index = () => {
           <Accordion type="single" collapsible className="space-y-4">
             <AccordionItem value="item-1" className="bg-card rounded-lg px-6 border">
               <AccordionTrigger className="text-left hover:no-underline">
-                O que são pincodes e como funcionam?
+                O que são promocodes e como funcionam?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                Pincodes são pontos que você acumula participando da nossa campanha. 
-                Cada pincode pode ser trocado por benefícios e recompensas exclusivas. 
-                Quanto mais pincodes você acumular, maiores serão suas vantagens!
+                Promocodes são pontos que você acumula participando da nossa campanha. 
+                Cada promocode pode ser trocado por benefícios e recompensas exclusivas. 
+                Quanto mais promocodes você acumular, maiores serão suas vantagens!
               </AccordionContent>
             </AccordionItem>
 
             <AccordionItem value="item-2" className="bg-card rounded-lg px-6 border">
               <AccordionTrigger className="text-left hover:no-underline">
-                Como posso ganhar pincodes?
+                Como posso ganhar promocodes?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                Existem 3 formas de acumular pincodes:<br/><br/>
-                <strong>• Indicação:</strong> Ganhe 1 pincode a cada amigo que se tornar cliente através do seu link e ativar o serviço<br/>
-                <strong>• Novo assinante:</strong> Ganhe 1 pincode ao se cadastrar como novo cliente durante o período da campanha<br/>
-                <strong>• Upgrade de plano:</strong> Ganhe 1 pincode ao fazer upgrade do seu plano de internet
+                Existem 3 formas de acumular promocodes:<br/><br/>
+                <strong>• Indicação:</strong> Ganhe 1 promocode a cada amigo que se tornar cliente através do seu link e ativar o serviço<br/>
+                <strong>• Novo assinante:</strong> Ganhe 1 promocode ao se cadastrar como novo cliente durante o período da campanha<br/>
+                <strong>• Upgrade de plano:</strong> Ganhe 1 promocode ao fazer upgrade do seu plano de internet
               </AccordionContent>
             </AccordionItem>
 
             <AccordionItem value="item-3" className="bg-card rounded-lg px-6 border">
               <AccordionTrigger className="text-left hover:no-underline">
-                Quando recebo meus pincodes?
+                Quando recebo meus promocodes?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                Os pincodes são creditados automaticamente após a confirmação da ação:<br/><br/>
+                Os promocodes são creditados automaticamente após a confirmação da ação:<br/><br/>
                 • <strong>Indicações:</strong> 7 a 15 dias úteis após a ativação do serviço do indicado<br/>
                 • <strong>Novo assinante:</strong> Imediatamente após aprovação do cadastro<br/>
                 • <strong>Upgrade de plano:</strong> Até 48 horas após efetivação do upgrade
@@ -566,20 +566,20 @@ const Index = () => {
 
             <AccordionItem value="item-4" className="bg-card rounded-lg px-6 border">
               <AccordionTrigger className="text-left hover:no-underline">
-                Existe limite de pincodes que posso acumular?
+                Existe limite de promocodes que posso acumular?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                Não! Você pode acumular quantos pincodes quiser durante o período da campanha.
-                Quanto mais você participa, mais pincodes você acumula. Não há limite máximo!
+                Não! Você pode acumular quantos promocodes quiser durante o período da campanha.
+                Quanto mais você participa, mais promocodes você acumula. Não há limite máximo!
               </AccordionContent>
             </AccordionItem>
 
             <AccordionItem value="item-5" className="bg-card rounded-lg px-6 border">
               <AccordionTrigger className="text-left hover:no-underline">
-                Os pincodes têm validade?
+                Os promocodes têm validade?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                Sim, os pincodes acumulados durante a campanha têm validade de 12 meses a partir
+                Sim, os promocodes acumulados durante a campanha têm validade de 12 meses a partir
                 da data de crédito. Fique atento ao prazo para aproveitar todos os seus benefícios!
               </AccordionContent>
             </AccordionItem>
@@ -590,7 +590,7 @@ const Index = () => {
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
                 Seguimos rigorosamente a LGPD. Seus dados são criptografados e utilizados 
-                apenas para verificação de elegibilidade e gestão do programa de pincodes. 
+                apenas para verificação de elegibilidade e gestão do programa de promocodes. 
                 Você pode solicitar a exclusão dos seus dados a qualquer momento.
               </AccordionContent>
             </AccordionItem>
