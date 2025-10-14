@@ -203,7 +203,7 @@ const TermosDeUso = () => {
                 <Button
                   onClick={() => navigate("/")}
                   size="lg"
-                  className="bg-gradient-primary"
+                  className="bg-accent hover:bg-accent/90"
                 >
                   Voltar para o Início
                 </Button>
