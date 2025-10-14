@@ -221,11 +221,11 @@ const Index = () => {
       <section className="container mx-auto px-4 py-12 md:py-20">
         <div className="max-w-3xl mx-auto text-center space-y-6">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
-            Acumule <span className="text-accent">Promocodes</span> e{" "}
-            <span className="text-accent">Ganhe Benefícios</span>
+            <span className="text-accent">Black Friday Premiada!</span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-            Ganhe promocodes indicando amigos, fazendo upgrade do seu plano ou como novo assinante!
+            Acumule Promocodes, concorra a prêmios incríveis!<br/>
+            Quanto mais você participa, maiores suas chances de ganhar!
           </p>
 
           {/* CPF Verification Card */}
