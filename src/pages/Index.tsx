@@ -541,7 +541,7 @@ const Index = () => {
                 Existem 3 formas de acumular promocodes:<br/><br/>
                 <strong>• Indicação:</strong> Ganhe 1 promocode a cada amigo que se tornar cliente através do seu link e ativar o serviço<br/>
                 <strong>• Novo assinante:</strong> Ganhe 1 promocode ao se cadastrar como novo cliente durante o período da campanha<br/>
-                <strong>• Upgrade de plano:</strong> Ganhe 1 promocode ao fazer upgrade do seu plano de internet
+                <strong>• Upgrade de plano:</strong> Ganhe 1 promocode ao fazer upgrade do seu plano de internet para uma velocidade maior ou contratar um SVA (stream, câmera, etc)
               </AccordionContent>
             </AccordionItem>
 
