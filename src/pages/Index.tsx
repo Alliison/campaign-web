@@ -596,13 +596,13 @@ const Index = () => {
         <div className="container mx-auto px-4 py-8">
           <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-sm text-muted-foreground">
             <div className="flex gap-6">
-              <Link to="/termos-de-uso" className="hover:text-primary transition-colors">
+              <Link to="/termos-de-uso" className="hover:text-accent transition-colors">
                 Termos de Uso
               </Link>
-              <Link to="/politica-privacidade" className="hover:text-primary transition-colors">
+              <Link to="/politica-privacidade" className="hover:text-accent transition-colors">
                 Política de Privacidade
               </Link>
-              <Link to="/contato" className="hover:text-primary transition-colors">
+              <Link to="/contato" className="hover:text-accent transition-colors">
                 Contato
               </Link>
             </div>
