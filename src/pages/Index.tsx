@@ -457,7 +457,7 @@ const Index = () => {
               Como Acumular <span className="text-accent">Promocodes</span>
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              São 3 formas diferentes de ganhar promocodes e acumular benefícios incríveis!
+              São 3 formas diferentes de acumular promocodes e ganhar prêmios incríveis!
             </p>
           </div>
 
