@@ -266,7 +266,7 @@ const Cadastro = () => {
                 <Button
                   type="submit"
                   disabled={loading}
-                  className="w-full h-12 text-base bg-gradient-primary hover:opacity-90"
+                  className="w-full h-12 text-base bg-accent hover:bg-accent/90"
                   size="lg"
                 >
                   {loading ? (
