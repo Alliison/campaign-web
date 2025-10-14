@@ -27,6 +27,10 @@ const Cadastro = () => {
       setReferralCode(ref);
       // Store in localStorage for tracking
       localStorage.setItem("referralCode", ref);
+    } else {
+      // Clear referral code if not present in URL
+      setReferralCode("");
+      localStorage.removeItem("referralCode");
     }
   }, [searchParams]);
 
