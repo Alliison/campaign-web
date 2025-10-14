@@ -177,8 +177,7 @@ const Cadastro = () => {
               Bem-vindo! 👋
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground">
-              Você foi indicado por um cliente satisfeito. Cadastre-se agora e aproveite 
-              as melhores condições de internet fibra!
+              Você foi indicado para a promoção da black friday. Cadastre-se agora e concorra a prêmios exclusivos.
             </p>
             {referralCode && (
               <div className="inline-block bg-accent/10 text-accent px-4 py-2 rounded-full text-sm font-medium">
