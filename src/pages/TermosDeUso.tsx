@@ -147,7 +147,7 @@ const TermosDeUso = () => {
                   <p className="text-muted-foreground leading-relaxed">
                     Os promocodes serão creditados conforme os seguintes prazos:<br/><br/>
                     • <strong>Indicações:</strong> 2 dias úteis após a ativação do serviço do indicado<br/>
-                    • <strong>Novo assinante:</strong> Imediatamente após aprovação do cadastro<br/>
+                    • <strong>Novo assinante:</strong> Imediatamente após aprovação do cadastro e ativação da conta<br/>
                     • <strong>Upgrade de plano:</strong> Até 48 horas após efetivação do upgrade<br/><br/>
                     A empresa se reserva o direito de verificar a autenticidade de cada ação 
                     antes do crédito do promocode para garantir a integridade da promoção.
