@@ -601,9 +601,6 @@ const Index = () => {
               <Link to="/politica-privacidade" className="hover:text-accent transition-colors">
                 Política de Privacidade
               </Link>
-              <Link to="/contato" className="hover:text-accent transition-colors">
-                Contato
-              </Link>
             </div>
           </div>
           
