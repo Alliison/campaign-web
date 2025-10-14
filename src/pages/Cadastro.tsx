@@ -177,7 +177,10 @@ const Cadastro = () => {
               Bem-vindo! 👋
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground">
-              Você foi indicado para a promoção da black friday. Cadastre-se agora e concorra a prêmios exclusivos.
+              {referralCode 
+                ? "Você foi indicado para a promoção da Black Friday. Cadastre-se agora e concorra a prêmios exclusivos."
+                : "Cadastre-se agora e participe da Black Friday Premiada! Acumule promocodes e concorra a prêmios incríveis."
+              }
             </p>
             {referralCode && (
               <div className="inline-block bg-accent/10 text-accent px-4 py-2 rounded-full text-sm font-medium">
