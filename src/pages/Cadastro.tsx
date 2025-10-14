@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
+import logo from "@/assets/logo-impacto-telecom.svg";
 import { Wifi, CheckCircle2, Loader2, ArrowLeft } from "lucide-react";
 
 const Cadastro = () => {
@@ -162,8 +163,7 @@ const Cadastro = () => {
             onClick={() => navigate("/")}
             className="flex items-center gap-2 hover:opacity-80 transition-opacity"
           >
-            <Wifi className="w-8 h-8 text-primary" />
-            <span className="text-xl font-bold text-foreground">Indique & Ganhe Fibra</span>
+            <img src={logo} alt="Impacto Telecom" className="h-8 w-auto" />
           </button>
         </div>
       </header>
