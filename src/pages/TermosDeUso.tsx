@@ -49,7 +49,7 @@ const TermosDeUso = () => {
                 <section>
                   <h2 className="text-2xl font-semibold mb-4">1. Aceitação dos Termos</h2>
                   <p className="text-muted-foreground leading-relaxed">
-                    Ao acessar e utilizar o programa "Indique & Ganhe Fibra", você concorda em cumprir 
+                    Ao acessar e utilizar a promoção "Black Friday Premiada", você concorda em cumprir 
                     e estar vinculado aos seguintes termos e condições de uso. Se você não concordar 
                     com qualquer parte destes termos, não deve utilizar este programa.
                   </p>
@@ -57,16 +57,17 @@ const TermosDeUso = () => {
 
                 {/* Seção 2 */}
                 <section>
-                  <h2 className="text-2xl font-semibold mb-4">2. Sobre o Programa</h2>
+                  <h2 className="text-2xl font-semibold mb-4">2. Sobre a Promoção</h2>
                   <p className="text-muted-foreground leading-relaxed mb-3">
-                    O programa "Indique & Ganhe Fibra" é uma iniciativa destinada a clientes ativos 
-                    que desejam indicar amigos e familiares para nossos serviços de internet fibra ótica.
+                    A "Black Friday Premiada" é uma campanha promocional onde participantes acumulam 
+                    promocodes através de diferentes ações e concorrem a prêmios exclusivos.
                   </p>
                   <ul className="list-disc list-inside space-y-2 text-muted-foreground ml-4">
-                    <li>Apenas clientes com contrato ativo e pagamentos em dia podem participar</li>
-                    <li>Cada indicação deve ser de uma pessoa que ainda não seja cliente</li>
-                    <li>O benefício será creditado após a ativação confirmada do contrato do indicado</li>
-                    <li>Não há limite de indicações por cliente</li>
+                    <li>A promoção é válida durante o período da campanha de Black Friday</li>
+                    <li>Participantes acumulam promocodes através de indicações, cadastros e upgrades</li>
+                    <li>Cada promocode é uma entrada para concorrer aos prêmios</li>
+                    <li>Não há limite de promocodes que podem ser acumulados</li>
+                    <li>Quanto mais promocodes, maiores as chances de ganhar</li>
                   </ul>
                 </section>
 
@@ -86,34 +87,38 @@ const TermosDeUso = () => {
 
                 {/* Seção 4 */}
                 <section>
-                  <h2 className="text-2xl font-semibold mb-4">4. Como Funciona</h2>
+                  <h2 className="text-2xl font-semibold mb-4">4. Como Acumular Promocodes</h2>
                   <p className="text-muted-foreground leading-relaxed mb-3">
-                    O funcionamento do programa segue as seguintes etapas:
+                    Existem 3 formas de acumular promocodes durante a campanha:
                   </p>
                   <ol className="list-decimal list-inside space-y-2 text-muted-foreground ml-4">
-                    <li>Você verifica sua elegibilidade através do CPF</li>
-                    <li>Recebe um link exclusivo de indicação</li>
-                    <li>Compartilha o link com amigos e familiares</li>
-                    <li>Quando alguém se cadastra pelo seu link e ativa o serviço, você recebe o benefício</li>
-                    <li>Pode acompanhar todas as suas indicações em tempo real</li>
+                    <li><strong>Indicação de Amigos:</strong> Ganhe 1 promocode para cada amigo que se tornar cliente através do seu link de indicação e ativar o serviço</li>
+                    <li><strong>Novo Assinante:</strong> Ganhe 1 promocode ao se cadastrar como novo cliente durante o período da campanha</li>
+                    <li><strong>Upgrade de Plano:</strong> Ganhe 1 promocode cada vez que você fizer upgrade do seu plano de internet para velocidades maiores</li>
                   </ol>
+                  <p className="text-muted-foreground leading-relaxed mt-3">
+                    Todos os promocodes acumulados são válidos durante a campanha de Black Friday e 
+                    cada promocode representa uma chance de ganhar os prêmios exclusivos.
+                  </p>
                 </section>
 
                 {/* Seção 5 */}
                 <section>
-                  <h2 className="text-2xl font-semibold mb-4">5. Benefícios e Recompensas</h2>
+                  <h2 className="text-2xl font-semibold mb-4">5. Prêmios e Sorteios</h2>
                   <p className="text-muted-foreground leading-relaxed mb-3">
-                    Os benefícios do programa incluem:
+                    Os prêmios da campanha incluem:
                   </p>
                   <ul className="list-disc list-inside space-y-2 text-muted-foreground ml-4">
-                    <li>Desconto na mensalidade por cada indicação ativada</li>
-                    <li>Créditos acumulativos sem limite de indicações</li>
-                    <li>Benefícios creditados automaticamente na fatura</li>
-                    <li>Validade dos benefícios conforme condições específicas da campanha</li>
+                    <li>Cada promocode acumulado representa uma entrada para concorrer aos prêmios</li>
+                    <li>Quanto mais promocodes você tiver, maiores suas chances de ser sorteado</li>
+                    <li>Os prêmios e valores serão divulgados durante a campanha</li>
+                    <li>Os sorteios serão realizados ao final do período da Black Friday</li>
+                    <li>Os ganhadores serão notificados através dos contatos cadastrados</li>
                   </ul>
                   <p className="text-muted-foreground leading-relaxed mt-3">
-                    Os valores e condições específicas dos benefícios serão informados no momento 
-                    da verificação de elegibilidade e podem variar conforme a região e campanha vigente.
+                    A empresa se reserva o direito de alterar os prêmios oferecidos, desde que 
+                    mantenha valor equivalente ou superior. Todos os prêmios estão sujeitos à 
+                    disponibilidade e condições específicas que serão informadas aos ganhadores.
                   </p>
                 </section>
 
@@ -138,23 +143,26 @@ const TermosDeUso = () => {
 
                 {/* Seção 7 */}
                 <section>
-                  <h2 className="text-2xl font-semibold mb-4">7. Prazo de Crédito</h2>
+                  <h2 className="text-2xl font-semibold mb-4">7. Crédito de Promocodes</h2>
                   <p className="text-muted-foreground leading-relaxed">
-                    Os benefícios serão creditados na fatura do cliente indicador em até 30 (trinta) 
-                    dias após a ativação confirmada e primeiro pagamento realizado pelo indicado. 
-                    A empresa se reserva o direito de verificar a autenticidade de cada indicação 
-                    antes do crédito do benefício.
+                    Os promocodes serão creditados conforme os seguintes prazos:<br/><br/>
+                    • <strong>Indicações:</strong> 7 a 15 dias úteis após a ativação do serviço do indicado<br/>
+                    • <strong>Novo assinante:</strong> Imediatamente após aprovação do cadastro<br/>
+                    • <strong>Upgrade de plano:</strong> Até 48 horas após efetivação do upgrade<br/><br/>
+                    A empresa se reserva o direito de verificar a autenticidade de cada ação 
+                    antes do crédito do promocode para garantir a integridade da promoção.
                   </p>
                 </section>
 
                 {/* Seção 8 */}
                 <section>
-                  <h2 className="text-2xl font-semibold mb-4">8. Modificações do Programa</h2>
+                  <h2 className="text-2xl font-semibold mb-4">8. Modificações da Promoção</h2>
                   <p className="text-muted-foreground leading-relaxed">
-                    Reservamo-nos o direito de modificar, suspender ou encerrar o programa a qualquer 
+                    Reservamo-nos o direito de modificar, suspender ou encerrar a promoção a qualquer 
                     momento, com ou sem aviso prévio. Quaisquer alterações nos termos serão publicadas 
-                    nesta página e a data de "última atualização" será revisada. O uso continuado do 
-                    programa após tais modificações constituirá sua aceitação dos novos termos.
+                    nesta página e a data de "última atualização" será revisada. A participação continuada 
+                    na promoção após tais modificações constituirá sua aceitação dos novos termos. A 
+                    campanha é válida durante o período da Black Friday conforme divulgado oficialmente.
                   </p>
                 </section>
 
@@ -164,8 +172,10 @@ const TermosDeUso = () => {
                   <p className="text-muted-foreground leading-relaxed">
                     A empresa não se responsabiliza por problemas técnicos, falhas de sistema, 
                     atrasos na comunicação ou quaisquer outros problemas que possam afetar a 
-                    participação no programa. Os benefícios estão sujeitos à disponibilidade e 
-                    às condições específicas de cada região.
+                    participação na promoção. Os prêmios estão sujeitos à disponibilidade e 
+                    às condições específicas de cada região. A empresa não se responsabiliza por 
+                    impostos ou taxas relacionadas aos prêmios, sendo de responsabilidade exclusiva 
+                    dos ganhadores.
                   </p>
                 </section>
 
@@ -183,9 +193,10 @@ const TermosDeUso = () => {
                 <section>
                   <h2 className="text-2xl font-semibold mb-4">11. Contato</h2>
                   <p className="text-muted-foreground leading-relaxed">
-                    Para dúvidas, sugestões ou reclamações sobre o programa, entre em contato 
-                    através dos nossos canais de atendimento oficial. Estamos à disposição para 
-                    esclarecer quaisquer questões relacionadas aos Termos de Uso.
+                    Para dúvidas, sugestões ou reclamações sobre a promoção Black Friday Premiada, 
+                    entre em contato através dos nossos canais de atendimento oficial. Estamos à 
+                    disposição para esclarecer quaisquer questões relacionadas aos Termos de Uso e 
+                    regras da promoção.
                   </p>
                 </section>
               </div>
@@ -194,7 +205,7 @@ const TermosDeUso = () => {
 
               <div className="bg-muted rounded-lg p-6">
                 <p className="text-sm text-muted-foreground">
-                  Ao utilizar o programa "Indique & Ganhe Fibra", você declara ter lido, 
+                  Ao participar da promoção "Black Friday Premiada", você declara ter lido, 
                   compreendido e concordado com todos os termos e condições aqui apresentados.
                 </p>
               </div>
