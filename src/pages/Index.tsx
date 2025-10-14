@@ -217,7 +217,7 @@ const Index = () => {
       <section className="container mx-auto px-4 py-12 md:py-20">
         <div className="max-w-3xl mx-auto text-center space-y-6">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
-            <span className="text-accent">Black Friday Premiada!</span>
+            <span className="text-white">Black Friday Premiada!</span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
             Acumule Promocodes, concorra a prêmios incríveis!<br/>
