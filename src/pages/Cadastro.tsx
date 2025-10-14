@@ -181,7 +181,7 @@ const Cadastro = () => {
               as melhores condições de internet fibra!
             </p>
             {referralCode && (
-              <div className="inline-block bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium">
+              <div className="inline-block bg-accent/10 text-accent px-4 py-2 rounded-full text-sm font-medium">
                 Código de indicação: {referralCode}
               </div>
             )}
