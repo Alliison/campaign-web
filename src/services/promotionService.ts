@@ -16,6 +16,11 @@ class PromotionService extends BaseService {
         return super.handleResponse<User>(res);
     }
 
+    async selfIndicate(data: Indication): Promise<User> {
+        const res = await Api.post(`user/self-indicate`, data);
+        return super.handleResponse<User>(res);
+    }
+
     async getIndications(userId: string): Promise<User[]> {
         const response = await Api.get(`user/${userId}/indications`);
         if (!response.ok) throw new Error(`${response.status}`);

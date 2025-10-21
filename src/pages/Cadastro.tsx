@@ -91,10 +91,18 @@ const Cadastro = () => {
         setLoading(true);
 
         try {
-            await promotionService.addIndication({
-                name: name,
-                phone: phone,
-            }, referralCode);
+
+            if (referralCode) {
+                await promotionService.addIndication({
+                    name: name,
+                    phone: phone,
+                }, referralCode);
+            } else {
+                await promotionService.selfIndicate({
+                    name: name,
+                    phone: phone,
+                });
+            }
             setSuccess(true);
             toast.success('Um consultor entrará em contato em breve.');
         } catch (e) {
