@@ -1,0 +1,21 @@
+stages:
+  - deploy
+
+cache:
+  paths:
+    - node_modules/
+
+deploy:
+  image: docker:25.0.2
+  stage: deploy
+  services:
+    - docker:25.0.2-dind
+  script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker build -t $CI_REGISTRY/impacto-dev/impacto-campaign-web:$CI_COMMIT_BRANCH .
+    - docker push $CI_REGISTRY/impacto-dev/impacto-campaign-web:$CI_COMMIT_BRANCH
+  #  tags:
+  #    - docker
+  only:
+    - main
+    - develop

@@ -1,0 +1,10 @@
+services:
+  admin:
+    image: impacto-campaign-web
+    container_name: impacto-campaign-web
+    restart: unless-stopped
+    build:
+      context: "."
+      dockerfile: Dockerfile
+    ports:
+      - 80:80
