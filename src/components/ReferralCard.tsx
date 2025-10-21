@@ -2,16 +2,10 @@ import { Card } from "@/components/ui/card";
 import StatusBadge from "./StatusBadge";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
-
-interface Referral {
-  name: string;
-  contact: string;
-  created_at: string;
-  status: "aguardando" | "ativado";
-}
+import {User} from '@/types/user.type.ts';
 
 interface ReferralCardProps {
-  referral: Referral;
+  referral: User;
 }
 
 const ReferralCard = ({ referral }: ReferralCardProps) => {
@@ -20,9 +14,9 @@ const ReferralCard = ({ referral }: ReferralCardProps) => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex-1">
           <h3 className="font-semibold text-foreground">{referral.name}</h3>
-          <p className="text-sm text-muted-foreground">{referral.contact}</p>
+          <p className="text-sm text-muted-foreground">{referral.phone}</p>
           <p className="text-xs text-muted-foreground mt-1">
-            {format(new Date(referral.created_at), "dd 'de' MMMM 'de' yyyy", { locale: ptBR })}
+            {format(new Date(referral.createdAt), "dd 'de' MMMM 'de' yyyy", { locale: ptBR })}
           </p>
         </div>
         <StatusBadge status={referral.status} />

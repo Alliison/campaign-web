@@ -2,19 +2,19 @@ import { Badge } from "@/components/ui/badge";
 import { CheckCircle2, Clock, XCircle } from "lucide-react";
 
 interface StatusBadgeProps {
-  status: "ativado" | "aguardando" | "inelegivel";
+  status: string;
   className?: string;
 }
 
 const StatusBadge = ({ status, className }: StatusBadgeProps) => {
   const config = {
-    ativado: {
+    active: {
       icon: CheckCircle2,
       label: "Ativado",
       variant: "default" as const,
       className: "bg-accent text-accent-foreground",
     },
-    aguardando: {
+    pending: {
       icon: Clock,
       label: "Aguardando",
       variant: "secondary" as const,
