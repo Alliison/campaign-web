@@ -520,6 +520,8 @@ const Index = () => {
                         atendimento.
                         Todos os direitos reservados © 2025
                     </p>
+
+                    <p className="text-xs text-center pt-2 text-gray-500">{Config.APP_VERSION}</p>
                 </div>
             </footer>
         </div>

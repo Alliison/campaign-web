@@ -1,9 +1,27 @@
 stages:
+  - version
   - deploy
 
 cache:
   paths:
     - node_modules/
+
+version-hml:
+  stage: version
+  image: node:18
+  script:
+    - git clone https://$GIT_USER:$GIT_TOKEN@gitlab.com/impacto-dev/impacto-campaign-web.git
+    - git remote set-url origin https://$GIT_USER:$GIT_TOKEN@gitlab.com/impacto-dev/impacto-campaign-web.git
+    - git config --global user.email "lopesfontana@gmail.com"
+    - git config --global user.name "lopesfontana"
+    - git checkout $CI_COMMIT_BRANCH
+    - git reset --hard origin/$CI_COMMIT_BRANCH
+    - npm version patch -m "%s [version]"
+    - git push
+  rules:
+    - if: $CI_COMMIT_MESSAGE !~ /\[version\]/ && $CI_COMMIT_BRANCH == "develop"
+      when: always
+    - when: never
 
 deploy:
   image: docker:25.0.2
@@ -14,8 +32,7 @@ deploy:
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
     - docker build -t $CI_REGISTRY/impacto-dev/impacto-campaign-web:$CI_COMMIT_BRANCH .
     - docker push $CI_REGISTRY/impacto-dev/impacto-campaign-web:$CI_COMMIT_BRANCH
-  #  tags:
-  #    - docker
-  only:
-    - main
-    - develop
+  rules:
+    - if: $CI_COMMIT_MESSAGE =~ /\[version\]/ && $CI_COMMIT_BRANCH == "develop"
+      when: always
+    - when: never
