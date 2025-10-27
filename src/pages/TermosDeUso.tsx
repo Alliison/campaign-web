@@ -60,10 +60,10 @@ const TermosDeUso = () => {
                   <h2 className="text-2xl font-semibold mb-4">2. Sobre a Promoção</h2>
                   <p className="text-muted-foreground leading-relaxed mb-3">
                     A "Black Friday Premiada" é uma campanha promocional onde participantes acumulam 
-                    promocodes através de diferentes ações e concorrem a prêmios exclusivos.
+                    promocodes através de diferentes ações e concorrem a prêmios.
                   </p>
                   <ul className="list-disc list-inside space-y-2 text-muted-foreground ml-4">
-                    <li>A promoção é válida durante o período da campanha de Black Friday</li>
+                    <li>A promoção é válida durante o período da campanha de Black Friday em Novembro 2025</li>
                     <li>Participantes acumulam promocodes através de indicações, cadastros e upgrades</li>
                     <li>Cada promocode é uma entrada para concorrer aos prêmios</li>
                     <li>Não há limite de promocodes que podem ser acumulados</li>
@@ -98,7 +98,7 @@ const TermosDeUso = () => {
                   </ol>
                   <p className="text-muted-foreground leading-relaxed mt-3">
                     Todos os promocodes acumulados são válidos durante a campanha de Black Friday e 
-                    cada promocode representa uma chance de ganhar os prêmios exclusivos.
+                    cada promocode representa uma chance de ganhar um dos prêmios.
                   </p>
                 </section>
 
@@ -147,7 +147,7 @@ const TermosDeUso = () => {
                   <p className="text-muted-foreground leading-relaxed">
                     Os promocodes serão creditados conforme os seguintes prazos:<br/><br/>
                     • <strong>Indicações:</strong> 2 dias úteis após a ativação do serviço do indicado<br/>
-                    • <strong>Novo assinante:</strong> Imediatamente após aprovação do cadastro e ativação da conta<br/>
+                    • <strong>Novo assinante:</strong> 1 dia útil após aprovação do cadastro e ativação da conta<br/>
                     • <strong>Upgrade de plano:</strong> Até 48 horas após efetivação do upgrade<br/><br/>
                     A empresa se reserva o direito de verificar a autenticidade de cada ação 
                     antes do crédito do promocode para garantir a integridade da promoção.
@@ -214,8 +214,7 @@ const TermosDeUso = () => {
                 <Button
                   onClick={() => navigate("/")}
                   size="lg"
-                  className="bg-accent hover:bg-accent/90"
-                >
+                  className="bg-accent hover:bg-accent/90">
                   Voltar para o Início
                 </Button>
               </div>
