@@ -53,7 +53,8 @@ const Index = () => {
                 toast.success('Você é elegível para o programa de indicações!');
             }
         } catch (e) {
-            toast.error('Erro ao tentar checkar eligibilidade');
+            const msg = e?.message ?? 'Erro ao tentar checar elegibilidade';
+            toast.error(msg);
         }
 
         setLoading(false);

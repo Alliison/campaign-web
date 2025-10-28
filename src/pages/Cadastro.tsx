@@ -106,7 +106,7 @@ const Cadastro = () => {
             setSuccess(true);
             toast.success('Um consultor entrará em contato em breve.');
         } catch (e) {
-            const msg = e?.message ?? 'Erro ao tentar checar elegibilidade';
+            const msg = e?.message ?? 'Erro ao tentar salvar indicação';
             toast.error(msg);
         }
 

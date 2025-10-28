@@ -6,9 +6,8 @@ import {BaseService} from '@/services/baseService.ts';
 class PromotionService extends BaseService {
 
     async checkEligible(document: string): Promise<User> {
-        const response = await Api.get(`user/${document}/check-eligible`);
-        if (!response.ok) throw new Error(`${response.status}`);
-        return response.json();
+        const res = await Api.get(`user/${document}/check-eligible`);
+        return super.handleResponse<User>(res);
     }
 
     async addIndication(data: Indication, userId: string): Promise<User> {
