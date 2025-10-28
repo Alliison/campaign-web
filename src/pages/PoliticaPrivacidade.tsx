@@ -63,7 +63,7 @@ const PoliticaPrivacidade = () => {
                 <section>
                   <h2 className="text-2xl font-semibold mb-4">1. Informações que Coletamos</h2>
                   <p className="text-muted-foreground leading-relaxed mb-3">
-                    Para participação no programa "Indique & Ganhe Fibra", coletamos as seguintes 
+                    Para participação no programa "Black Friday Premiada", coletamos as seguintes
                     informações pessoais:
                   </p>
                   <ul className="list-disc list-inside space-y-2 text-muted-foreground ml-4">
@@ -188,7 +188,7 @@ const PoliticaPrivacidade = () => {
                   <ul className="list-disc list-inside space-y-2 text-muted-foreground ml-4">
                     <li>Entrar em contato através dos nossos canais de atendimento</li>
                     <li>Enviar um e-mail para nosso Encarregado de Proteção de Dados (DPO)</li>
-                    <li>Utilizar os formulários disponíveis em nosso site</li>
+                    {/*<li>Utilizar os formulários disponíveis em nosso site</li>*/}
                   </ul>
                   <p className="text-muted-foreground leading-relaxed mt-3">
                     Responderemos às suas solicitações em até 15 (quinze) dias úteis.
@@ -217,7 +217,7 @@ const PoliticaPrivacidade = () => {
                 <section>
                   <h2 className="text-2xl font-semibold mb-4">10. Dados de Menores</h2>
                   <p className="text-muted-foreground leading-relaxed">
-                    O programa "Indique & Ganhe Fibra" é destinado apenas a pessoas maiores de 18 anos. 
+                    O programa "Black Friday Premiada" é destinado apenas a pessoas maiores de 18 anos.
                     Não coletamos intencionalmente dados de menores de idade. Se tomarmos conhecimento 
                     de que coletamos dados de um menor, tomaremos medidas para excluir essas informações 
                     o mais rápido possível.
@@ -245,8 +245,8 @@ const PoliticaPrivacidade = () => {
                   <div className="bg-muted rounded-lg p-4 mt-4">
                     <p className="text-sm text-muted-foreground">
                       <strong>Contato do DPO:</strong><br />
-                      E-mail: dpo@seudominio.com.br<br />
-                      Telefone: (00) 0000-0000
+                      E-mail: contato@impactotelecom.com<br />
+                      Telefone: (11) 99877-0025 / 0800-123-4040
                     </p>
                   </div>
                 </section>
