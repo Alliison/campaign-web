@@ -9,13 +9,13 @@ import {Tabs, TabsContent, TabsList, TabsTrigger} from '@/components/ui/tabs';
 import CPFInput from '@/components/CPFInput';
 import StatusBadge from '@/components/StatusBadge';
 import ReferralCard from '@/components/ReferralCard';
-import {validateCPF} from '@/lib/cpf';
 import {toast} from 'sonner';
 import logo from '@/assets/logo-impacto-telecom.svg';
 import {ArrowUpCircle, CheckCircle2, Copy, Gift, Loader2, Share2, Shield, UserPlus, Users} from 'lucide-react';
 import {promotionService} from '@/services/promotionService.ts';
 import {User} from '@/types/user.type.ts';
 import {Config} from '@/config.ts';
+import {validateTaxId} from '@/lib/taxid.ts';
 
 const Index = () => {
     const navigate = useNavigate();
@@ -32,8 +32,8 @@ const Index = () => {
         setLoading(true);
         setCpfError('');
 
-        if (!validateCPF(cpfValue)) {
-            setCpfError('CPF inválido');
+        if (!validateTaxId(cpfValue)) {
+            setCpfError('Documento inválido');
             setLoading(false);
             return;
         }
@@ -122,7 +122,7 @@ const Index = () => {
                         <CardHeader>
                             <CardTitle>Verificar Elegibilidade</CardTitle>
                             <CardDescription>
-                                Digite seu CPF para verificar se você pode participar do programa
+                                Digite seu CPF/CNPJ para verificar se você pode participar do programa
                             </CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-4">
