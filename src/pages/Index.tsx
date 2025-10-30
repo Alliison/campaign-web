@@ -457,7 +457,7 @@ const Index = () => {
                                 Os promocodes são creditados automaticamente após a confirmação da ação:<br /><br />
                                 • <strong>Indicações:</strong> 2 dias úteis após a ativação do serviço do indicado<br />
                                 • <strong>Novo assinante:</strong> 1 dia útil após aprovação do cadastro e ativação da conta<br />
-                                • <strong>Upgrade de plano:</strong> Até 48 horas após efetivação do upgrade
+                                • <strong>Upgrade de plano:</strong> Até 48 horas úteis após efetivação do upgrade
                             </AccordionContent>
                         </AccordionItem>
 
