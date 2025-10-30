@@ -112,9 +112,9 @@ const Index = () => {
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
                         <span className="text-accent">Black <span className="text-white">Friday</span> Premiada!</span>
                     </h1>
-                    <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-                        Acumule Promocodes e concorra a prêmios incríveis!<br />
-                        Quanto mais você participa, maiores são suas chances de ganhar!
+                    <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+                        Participe agora e concorra a prêmios incríveis, como o iPhone 17 ou a Smart TV 4K 65"!<br />
+                        Corra! Acumule o máximo de Promocodes e aumente suas chances de ganhar!
                     </p>
 
                     {/* CPF Verification Card */}
@@ -122,7 +122,7 @@ const Index = () => {
                         <CardHeader>
                             <CardTitle>Verificar Elegibilidade</CardTitle>
                             <CardDescription>
-                                Digite seu CPF/CNPJ para verificar se você pode participar do programa
+                                Digite seu CPF/CNPJ para verificar se você pode participar da campanha!
                             </CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-4">
@@ -354,10 +354,10 @@ const Index = () => {
                 <div className="max-w-5xl mx-auto">
                     <div className="text-center mb-12">
                         <h2 className="text-3xl md:text-4xl font-bold mb-4">
-                            Como Acumular <span className="text-accent">Promocodes</span>
+                            Como Acumular <span className="text-accent">Promocodes?</span>
                         </h2>
                         <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                            São 3 formas diferentes de acumular promocodes e ganhar prêmios incríveis!
+                            São 3 formas diferentes de acumular Promocodes e concorrer aos prêmios exclusivos da Black Friday Premiada!
                         </p>
                     </div>
 
@@ -371,7 +371,7 @@ const Index = () => {
                             <h3 className="text-xl font-semibold mb-2 text-foreground">Indique Amigos</h3>
                             <div className="text-4xl font-bold text-accent mb-3">1 Promocode</div>
                             <p className="text-muted-foreground text-sm">
-                                A cada amigo que se tornar cliente através do seu link de indicação e ativar o serviço
+                                Para cada amigo ou familiar que se tornar cliente através do link de indicação e ativar o contrato (instalação feita).
                             </p>
                         </Card>
 
@@ -381,10 +381,10 @@ const Index = () => {
                                 className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
                                 <UserPlus className="w-8 h-8 text-accent" />
                             </div>
-                            <h3 className="text-xl font-semibold mb-2 text-foreground">Novo Assinante</h3>
+                            <h3 className="text-xl font-semibold mb-2 text-foreground">Nova Assinatura</h3>
                             <div className="text-4xl font-bold text-accent mb-3">1 Promocode</div>
                             <p className="text-muted-foreground text-sm">
-                                Ganhe ao se cadastrar como novo cliente durante o período da campanha de indicações
+                                Ganhe ao se cadastrar como novo cliente durante o período da campanha ou se já for cliente e contratar mais uma assinatura.
                             </p>
                         </Card>
 
@@ -397,7 +397,7 @@ const Index = () => {
                             <h3 className="text-xl font-semibold mb-2 text-foreground">Upgrade de Plano</h3>
                             <div className="text-4xl font-bold text-accent mb-3">1 Promocode</div>
                             <p className="text-muted-foreground text-sm">
-                                A cada vez que você fizer upgrade do seu plano de internet para velocidades maiores
+                                A cada vez que você fizer upgrade de velocidade, adicionar streamings ou câmeras de monitoramento ao seu plano!
                             </p>
                         </Card>
                     </div>
@@ -405,12 +405,11 @@ const Index = () => {
                     <div className="mt-10 text-center">
                         <Card className="p-6 bg-gradient-to-r from-accent/5 to-accent/5 border-accent/20">
                             <Gift className="w-12 h-12 text-accent mx-auto mb-3" />
-                            <p className="text-lg font-semibold text-foreground mb-2">
+                            <p className="text-2xl font-semibold text-foreground mb-2">
                                 Não há limite de promocodes!
                             </p>
                             <p className="text-muted-foreground">
-                                Acumule quantos promocodes quiser durante a campanha e concorra a prêmios exclusivos.
-                                Seus promocodes são válidos durante a campanha de black friday.
+                                Você pode acumular o máximo de promocodes durante todo o mês de Novembro, eles são válidos apenas na campanha de Black Friday!
                             </p>
                         </Card>
                     </div>
@@ -427,27 +426,26 @@ const Index = () => {
                     <Accordion type="single" collapsible className="space-y-4">
                         <AccordionItem value="item-1" className="bg-card rounded-lg px-6 border">
                             <AccordionTrigger className="text-left hover:no-underline">
-                                O que são promocodes e como funcionam?
+                                O que são Promocodes e como funcionam?
                             </AccordionTrigger>
                             <AccordionContent className="text-muted-foreground">
                                 Promocodes são pontos que você acumula participando da nossa campanha.
-                                Cada promocode pode ser trocado por benefícios e recompensas exclusivas.
-                                Quanto mais promocodes você acumular, maiores serão suas vantagens!
+                                Quanto mais Promocodes você acumular, maiores serão suas chances de sorteado!
                             </AccordionContent>
                         </AccordionItem>
 
                         <AccordionItem value="item-2" className="bg-card rounded-lg px-6 border">
                             <AccordionTrigger className="text-left hover:no-underline">
-                                Como posso ganhar promocodes?
+                                Como posso ganhar Promocodes?
                             </AccordionTrigger>
                             <AccordionContent className="text-muted-foreground">
-                                Existem 3 formas de acumular promocodes:<br /><br />
-                                <strong>• Indicação:</strong> Ganhe 1 promocode a cada amigo que se tornar cliente
-                                através do seu link e ativar o serviço<br />
-                                <strong>• Novo assinante:</strong> Ganhe 1 promocode ao se cadastrar como novo cliente
-                                durante o período da campanha<br />
-                                <strong>• Upgrade de plano:</strong> Ganhe 1 promocode ao fazer upgrade do seu plano de
-                                internet para uma velocidade maior ou contratar um SVA (stream, câmera, etc)
+                                Existem 3 formas de acumular Promocodes:<br /><br />
+                                <strong>• Indicação:</strong> Ganhe 1 Promocode a cada amigo que se tornar cliente
+                                através do seu link exclusivo e ativar o contrato (instalação feita).<br />
+                                <strong>• Novo assinante:</strong> Ganhe 1 Promocode ao se cadastrar como novo cliente durante
+                                o período da campanha ou se você já é cliente e fizer mais uma assinatura<br />
+                                <strong>• Upgrade de plano:</strong> Ganhe 1 Promocode ao fazer upgrade do seu plano de internet
+                                para uma velocidade maior, contratar um streaming ou câmera de monitoramento.
                             </AccordionContent>
                         </AccordionItem>
 
@@ -457,30 +455,29 @@ const Index = () => {
                             </AccordionTrigger>
                             <AccordionContent className="text-muted-foreground">
                                 Os promocodes são creditados automaticamente após a confirmação da ação:<br /><br />
-                                • <strong>Indicações:</strong> 7 a 15 dias úteis após a ativação do serviço do
-                                indicado<br />
-                                • <strong>Novo assinante:</strong> Imediatamente após aprovação do cadastro<br />
+                                • <strong>Indicações:</strong> 2 dias úteis após a ativação do serviço do indicado<br />
+                                • <strong>Novo assinante:</strong> 1 dia útil após aprovação do cadastro e ativação da conta<br />
                                 • <strong>Upgrade de plano:</strong> Até 48 horas após efetivação do upgrade
                             </AccordionContent>
                         </AccordionItem>
 
                         <AccordionItem value="item-4" className="bg-card rounded-lg px-6 border">
                             <AccordionTrigger className="text-left hover:no-underline">
-                                Existe limite de promocodes que posso acumular?
+                                Existe limite de Promocodes que posso acumular?
                             </AccordionTrigger>
                             <AccordionContent className="text-muted-foreground">
                                 Não! Você pode acumular quantos promocodes quiser durante o período da campanha.
-                                Quanto mais você participa, mais promocodes você acumula. Não há limite máximo!
+                                Quanto mais você participa, mais Promocodes você acumula. Não há limite máximo!
                             </AccordionContent>
                         </AccordionItem>
 
                         <AccordionItem value="item-5" className="bg-card rounded-lg px-6 border">
                             <AccordionTrigger className="text-left hover:no-underline">
-                                Os promocodes têm validade?
+                                Os Promocodes têm validade?
                             </AccordionTrigger>
                             <AccordionContent className="text-muted-foreground">
-                                Sim, os promocodes acumulados durante a campanha têm validade durante a Black Friday no
-                                mês de Novembro de 2025. Fique atento ao prazo para aproveitar todos os seus benefícios!
+                                Sim, os Promocodes acumulados durante a campanha têm validade durante a Black Friday
+                                no mês de Novembro de 2025. Fique atento ao prazo para garantir seus Promocodes!
                             </AccordionContent>
                         </AccordionItem>
 

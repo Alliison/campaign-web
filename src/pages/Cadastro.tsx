@@ -187,8 +187,8 @@ const Cadastro = () => {
                         </h1>
                         <p className="text-lg md:text-xl text-muted-foreground">
                             {referralCode
-                                ? 'Você foi indicado para a promoção da Black Friday. Cadastre-se agora e concorra a prêmios exclusivos.'
-                                : 'Cadastre-se agora e participe da Black Friday Premiada! Acumule promocodes e concorra a prêmios incríveis.'
+                                ? 'Você foi indicado para a promoção da Black Friday. Corra! Acumule o máximo de Promocodes!'
+                                : 'Concorra a prêmios incríveis, como o iPhone 17 ou a Smart TV 4K 65"!\nCorra! Acumule o máximo de Promocodes!'
                             }
                         </p>
                         {referralCode && (
@@ -204,8 +204,8 @@ const Cadastro = () => {
                         <CardHeader>
                             <CardTitle className="text-2xl">Complete seu cadastro</CardTitle>
                             <CardDescription>
-                                Preencha seus dados e nossa equipe entrará em contato para apresentar
-                                as melhores ofertas de internet fibra
+                                Preencha seus dados que um de nossos consultores entrará em contato,
+                                para te apresentar os planos e benefícios exclusivos da Black Friday.
                             </CardDescription>
                         </CardHeader>
                         <CardContent>
