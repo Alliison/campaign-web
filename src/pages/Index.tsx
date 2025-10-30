@@ -467,7 +467,7 @@ const Index = () => {
                             </AccordionTrigger>
                             <AccordionContent className="text-muted-foreground">
                                 Não! Você pode acumular quantos promocodes quiser durante o período da campanha.
-                                Quanto mais você participa, mais Promocodes você acumula. Não há limite máximo!
+                                Quanto mais você participa, mais Promocodes você acumula. Não há limite máximo!
                             </AccordionContent>
                         </AccordionItem>
 
