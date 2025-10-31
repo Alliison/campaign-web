@@ -508,7 +508,7 @@ const Index = () => {
                             <Link to="/termos-de-uso" className="hover:text-accent transition-colors">
                                 Termos de Uso
                             </Link>
-                            <Link to="/politica-privacidade" className="hover:text-accent transition-colors">
+                            <Link data-umami-event="privacy-policy" to="/politica-privacidade" className="hover:text-accent transition-colors">
                                 Política de Privacidade
                             </Link>
                         </div>
