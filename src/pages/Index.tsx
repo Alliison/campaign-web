@@ -92,9 +92,9 @@ const Index = () => {
         <div className="min-h-screen bg-gradient-hero">
             {/* Header */}
             <header className="border-b bg-card/50 backdrop-blur-sm sticky top-0 z-50">
-                <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+                <div className="container mx-auto px-4 py-5 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                        <img src={logo} alt="Impacto Telecom" className="h-8 w-auto"/>
+                        <img src={logo} alt="Impacto Telecom" className="h-10 w-auto"/>
                     </div>
                     <div className="flex items-center gap-3">
                         <Button
@@ -112,7 +112,7 @@ const Index = () => {
             </header>
 
             {/* Hero Section */}
-            <section className="container mx-auto px-4 py-10 md:py-15">
+            <section className="container mx-auto px-4 py-11 md:py-15">
                 <div className="max-w-3xl mx-auto text-center space-y-6">
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
                         <span className="text-accent">Black <span className="text-white">Friday</span> Premiada!</span>

@@ -170,18 +170,18 @@ const Cadastro = () => {
         <div className="min-h-screen bg-gradient-hero">
             {/* Header */}
             <header className="border-b bg-card/50 backdrop-blur-sm">
-                <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+                <div className="container mx-auto px-4 py-5 flex items-center justify-between">
                     <button
                         onClick={() => navigate('/')}
                         className="flex items-center gap-2 hover:opacity-80 transition-opacity"
                     >
-                        <img src={logo} alt="Impacto Telecom" className="h-8 w-auto"/>
+                        <img src={logo} alt="Impacto Telecom" className="h-10 w-auto"/>
                     </button>
                 </div>
             </header>
 
             {/* Main Content */}
-            <div className="container mx-auto px-4 py-12 md:py-20">
+            <div className="container mx-auto px-4 py-11 md:py-15">
 
                 <div className="max-w-3xl mx-auto text-center space-y-6">
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
@@ -189,7 +189,7 @@ const Cadastro = () => {
                     </h1>
 
                     <div className="flex pb-2">
-                        <img alt="banner" src="./banner.jpg" />
+                        <img alt="banner" src="./banner.jpg"  />
                     </div>
                 </div>
 
@@ -197,9 +197,6 @@ const Cadastro = () => {
 
                     {/* Welcome Message */}
                     <div className="text-center mb-8 space-y-6">
-                        {/*<h1 className="text-4xl md:text-5xl font-bold text-foreground">*/}
-                        {/*    Bem-vindo! 👋*/}
-                        {/*</h1>*/}
                         <p className="text-lg md:text-xl text-muted-foreground py-5">
                             {referralCode
                                 ? 'Você foi indicado para a promoção da Black Friday. Corra! Acumule o máximo de Promocodes!'
