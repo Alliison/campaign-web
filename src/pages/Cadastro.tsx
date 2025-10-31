@@ -182,13 +182,25 @@ const Cadastro = () => {
 
             {/* Main Content */}
             <div className="container mx-auto px-4 py-12 md:py-20">
+
+                <div className="max-w-3xl mx-auto text-center space-y-6">
+                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
+                        <span className="text-accent">Black <span className="text-white">Friday</span> Premiada!</span>
+                    </h1>
+
+                    <div className="flex pb-2">
+                        <img alt="banner" src="./banner.jpg" />
+                    </div>
+                </div>
+
                 <div className="max-w-2xl mx-auto">
+
                     {/* Welcome Message */}
-                    <div className="text-center mb-8 space-y-4">
-                        <h1 className="text-4xl md:text-5xl font-bold text-foreground">
-                            Bem-vindo! 👋
-                        </h1>
-                        <p className="text-lg md:text-xl text-muted-foreground">
+                    <div className="text-center mb-8 space-y-6">
+                        {/*<h1 className="text-4xl md:text-5xl font-bold text-foreground">*/}
+                        {/*    Bem-vindo! 👋*/}
+                        {/*</h1>*/}
+                        <p className="text-lg md:text-xl text-muted-foreground py-5">
                             {referralCode
                                 ? 'Você foi indicado para a promoção da Black Friday. Corra! Acumule o máximo de Promocodes!'
                                 : 'Concorra a prêmios incríveis, como o iPhone 17 ou a Smart TV 4K 65"!\nCorra! Acumule o máximo de Promocodes!'
@@ -205,7 +217,7 @@ const Cadastro = () => {
                     {/* Registration Form */}
                     <Card className="shadow-elegant">
                         <CardHeader>
-                            <CardTitle className="text-2xl">Complete seu cadastro</CardTitle>
+                            <CardTitle className="text-2xl text-center py-2">Complete seu cadastro</CardTitle>
                             <CardDescription>
                                 Preencha seus dados que um de nossos consultores entrará em contato,
                                 para te apresentar os planos e benefícios exclusivos da Black Friday.
@@ -266,23 +278,14 @@ const Cadastro = () => {
                                     </p>
                                 </div>
 
-                                {/* Info Box */}
-                                <div className="bg-accent/10 border border-accent/30 rounded-lg p-4">
-                                    <p className="text-sm text-foreground">
-                                        <strong>Por que pedimos esses dados?</strong>
-                                    </p>
-                                    <p className="text-sm text-muted-foreground mt-1">
-                                        Com seu nome e telefone, nosso consultor poderá apresentar as melhores
-                                        ofertas disponíveis para sua região e tirar todas as suas dúvidas.
-                                    </p>
-                                </div>
+
 
                                 {/* Submit Button */}
                                 <Button
                                     type="submit"
                                     data-umami-event="indication"
                                     disabled={loading}
-                                    className="w-full h-12 text-base bg-accent hover:bg-accent/90"
+                                    className="w-full h-12 text-base bg-accent hover:bg-accent/90 text-black"
                                     size="lg"
                                 >
                                     {loading ? (
@@ -328,7 +331,7 @@ const Cadastro = () => {
                                 </p>
                                 <div
                                     className="inline-flex items-center gap-2 bg-accent/10 border border-accent/30 rounded-full px-6 py-3">
-                                    <Gift className="w-5 h-5 text-accent"/>
+                                    {/*<Gift className="w-10 h-10 text-accent"/>*/}
                                     <span className="text-accent font-semibold">
                     Participe agora e garanta seus promocodes!
                   </span>
