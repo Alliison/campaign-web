@@ -2,11 +2,12 @@ import {Api} from '@/services/api.ts';
 import {User} from '@/types/user.type.ts';
 import {Indication} from '@/types/indication.type.ts';
 import {BaseService} from '@/services/baseService.ts';
+import {CheckEligible} from '@/types/check-eligible.ts';
 
 class PromotionService extends BaseService {
 
-    async checkEligible(document: string): Promise<User> {
-        const res = await Api.get(`user/${document}/check-eligible`);
+    async checkEligible(data: CheckEligible): Promise<User> {
+        const res = await Api.post(`user/${document}/check-eligible`, data);
         return super.handleResponse<User>(res);
     }
 

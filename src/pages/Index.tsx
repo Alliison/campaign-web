@@ -16,6 +16,7 @@ import {promotionService} from '@/services/promotionService.ts';
 import {User} from '@/types/user.type.ts';
 import {Config} from '@/config.ts';
 import {validateTaxId} from '@/lib/taxid.ts';
+import {getUTMs} from '@/lib/utm.ts';
 
 const Index = () => {
     const navigate = useNavigate();
@@ -45,7 +46,7 @@ const Index = () => {
         }
 
         try {
-            const response = await promotionService.checkEligible(cpfValue.replace(/\D/g, ''));
+            const response = await promotionService.checkEligible({document: cpfValue.replace(/\D/g, ''), utm: getUTMs()});
 
             if (response) {
                 setUser(response);
@@ -98,6 +99,7 @@ const Index = () => {
                             variant="outline"
                             size="sm"
                             className="flex"
+                            data-umami-event="go-to-indication"
                         >
                             <Users className="w-4 h-4 mr-2" />
                             Cadastre-se
@@ -151,6 +153,7 @@ const Index = () => {
 
                             <Button
                                 onClick={() => checkEligibility(cpf)}
+                                data-umami-event="check-eligible"
                                 disabled={loading || !consent}
                                 className="w-full h-12 text-base bg-accent hover:bg-accent/90 disabled:bg-muted disabled:text-muted-foreground disabled:opacity-50"
                                 size="lg"
@@ -265,6 +268,7 @@ const Index = () => {
                                         />
                                         <Button
                                             onClick={() => copyToClipboard(Config.WEB_BASE_URL + '?ref=' + user.shareCode)}
+                                            data-umami-event="share-indication-link"
                                             variant="outline"
                                             size="lg"
                                         >

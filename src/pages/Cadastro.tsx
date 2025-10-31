@@ -8,6 +8,7 @@ import logo from '@/assets/logo-impacto-telecom.svg';
 import {ArrowLeft, CheckCircle2, Gift, Loader2} from 'lucide-react';
 import {promotionService} from '@/services/promotionService.ts';
 import {toast} from 'sonner';
+import {getUTMs} from '@/lib/utm.ts';
 
 const Cadastro = () => {
     const [searchParams] = useSearchParams();
@@ -96,11 +97,13 @@ const Cadastro = () => {
                 await promotionService.addIndication({
                     name: name,
                     phone: phone,
+                    utm: getUTMs()
                 }, referralCode);
             } else {
                 await promotionService.selfIndicate({
                     name: name,
                     phone: phone,
+                    utm: getUTMs()
                 });
             }
             setSuccess(true);
@@ -277,6 +280,7 @@ const Cadastro = () => {
                                 {/* Submit Button */}
                                 <Button
                                     type="submit"
+                                    data-umami-event="indication"
                                     disabled={loading}
                                     className="w-full h-12 text-base bg-accent hover:bg-accent/90"
                                     size="lg"
