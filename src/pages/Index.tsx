@@ -46,7 +46,10 @@ const Index = () => {
         }
 
         try {
-            const response = await promotionService.checkEligible({document: cpfValue.replace(/\D/g, ''), utm: getUTMs()});
+            const response = await promotionService.checkEligible({
+                document: cpfValue.replace(/\D/g, ''),
+                utm: getUTMs()
+            });
 
             if (response) {
                 setUser(response);
@@ -91,17 +94,17 @@ const Index = () => {
             <header className="border-b bg-card/50 backdrop-blur-sm sticky top-0 z-50">
                 <div className="container mx-auto px-4 py-4 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                        <img src={logo} alt="Impacto Telecom" className="h-8 w-auto" />
+                        <img src={logo} alt="Impacto Telecom" className="h-8 w-auto"/>
                     </div>
                     <div className="flex items-center gap-3">
                         <Button
                             onClick={() => navigate('/cadastro')}
                             variant="outline"
                             size="sm"
-                            className="flex"
+                            className="flex bg-accent text-black"
                             data-umami-event="go-to-indication"
                         >
-                            <Users className="w-4 h-4 mr-2" />
+                            <Users className="w-4 h-4"/>
                             Cadastre-se
                         </Button>
                     </div>
@@ -109,13 +112,19 @@ const Index = () => {
             </header>
 
             {/* Hero Section */}
-            <section className="container mx-auto px-4 py-12 md:py-20">
+            <section className="container mx-auto px-4 py-10 md:py-15">
                 <div className="max-w-3xl mx-auto text-center space-y-6">
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
                         <span className="text-accent">Black <span className="text-white">Friday</span> Premiada!</span>
                     </h1>
+
+                    <div className="flex pb-2">
+                        <img alt="banner" src="./banner.jpg" />
+                    </div>
+
+
                     <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-                        Participe agora e concorra a prêmios incríveis, como o iPhone 17 ou a Smart TV 4K 65"!<br />
+                        Participe agora e concorra a prêmios incríveis, iPhone 17 ou Smart TV 4K 65"<br/><br/>
                         Corra! Acumule o máximo de Promocodes e aumente suas chances de ganhar!
                     </p>
 
@@ -160,7 +169,7 @@ const Index = () => {
                             >
                                 {loading ? (
                                     <>
-                                        <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+                                        <Loader2 className="w-5 h-5 mr-2 animate-spin"/>
                                         Verificando...
                                     </>
                                 ) : (
@@ -169,7 +178,7 @@ const Index = () => {
                             </Button>
 
                             <p className="text-xs text-muted-foreground text-center">
-                                <Shield className="w-3 h-3 inline mr-1" />
+                                <Shield className="w-3 h-3 inline mr-1"/>
                                 Seus dados estão protegidos e serão usados apenas para esta campanha
                             </p>
                         </CardContent>
@@ -204,7 +213,7 @@ const Index = () => {
                                             <div
                                                 className="bg-gradient-to-br from-accent/20 to-accent/10 rounded-lg p-4 border border-accent/30">
                                                 <div className="flex items-center gap-2 text-accent mb-1">
-                                                    <Gift className="w-5 h-5" />
+                                                    <Gift className="w-5 h-5"/>
                                                     <span className="text-sm font-semibold">Promocodes Totais</span>
                                                 </div>
                                                 <p className="text-4xl font-bold text-accent">
@@ -216,7 +225,7 @@ const Index = () => {
                                             </div>
                                             <div className="bg-muted rounded-lg p-4">
                                                 <div className="flex items-center gap-2 text-muted-foreground mb-1">
-                                                    <Users className="w-4 h-4" />
+                                                    <Users className="w-4 h-4"/>
                                                     <span className="text-sm">Indicações</span>
                                                 </div>
                                                 <p className="text-3xl font-bold text-foreground">
@@ -228,7 +237,7 @@ const Index = () => {
                                             </div>
                                             <div className="bg-muted rounded-lg p-4">
                                                 <div className="flex items-center gap-2 text-muted-foreground mb-1">
-                                                    <CheckCircle2 className="w-4 h-4" />
+                                                    <CheckCircle2 className="w-4 h-4"/>
                                                     <span className="text-sm">Ativações</span>
                                                 </div>
                                                 <p className="text-3xl font-bold text-accent">
@@ -272,7 +281,7 @@ const Index = () => {
                                             variant="outline"
                                             size="lg"
                                         >
-                                            <Copy className="w-4 h-4" />
+                                            <Copy className="w-4 h-4"/>
                                         </Button>
                                     </div>
 
@@ -281,7 +290,7 @@ const Index = () => {
                                         className="w-full bg-accent hover:bg-accent/90"
                                         size="lg"
                                     >
-                                        <Share2 className="w-5 h-5 mr-2" />
+                                        <Share2 className="w-5 h-5 mr-2"/>
                                         Compartilhar no WhatsApp
                                     </Button>
                                 </CardContent>
@@ -324,24 +333,24 @@ const Index = () => {
                                                 </TabsList>
                                                 <TabsContent value="all" className="space-y-3">
                                                     {filteredReferrals.map((referral, index) => (
-                                                        <ReferralCard key={index} referral={referral} />
+                                                        <ReferralCard key={index} referral={referral}/>
                                                     ))}
                                                 </TabsContent>
                                                 <TabsContent value="aguardando" className="space-y-3">
                                                     {filteredReferrals.map((referral, index) => (
-                                                        <ReferralCard key={index} referral={referral} />
+                                                        <ReferralCard key={index} referral={referral}/>
                                                     ))}
                                                 </TabsContent>
                                                 <TabsContent value="ativado" className="space-y-3">
                                                     {filteredReferrals.map((referral, index) => (
-                                                        <ReferralCard key={index} referral={referral} />
+                                                        <ReferralCard key={index} referral={referral}/>
                                                     ))}
                                                 </TabsContent>
                                             </Tabs>
                                         </div>
                                     ) : (
                                         <div className="text-center py-12 text-muted-foreground">
-                                            <Users className="w-12 h-12 mx-auto mb-4 opacity-50" />
+                                            <Users className="w-12 h-12 mx-auto mb-4 opacity-50"/>
                                             <p className="text-lg">Sem indicações ainda.</p>
                                             <p className="text-sm">Compartilhe seu link e acompanhe aqui!</p>
                                         </div>
@@ -361,7 +370,8 @@ const Index = () => {
                             Como Acumular <span className="text-accent">Promocodes?</span>
                         </h2>
                         <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                            São 3 formas diferentes de acumular Promocodes e concorrer aos prêmios exclusivos da Black Friday Premiada!
+                            São 3 formas diferentes de acumular Promocodes e concorrer aos prêmios exclusivos da Black
+                            Friday Premiada!
                         </p>
                     </div>
 
@@ -370,12 +380,13 @@ const Index = () => {
                         <Card className="p-6 text-center hover:shadow-lg transition-all hover:-translate-y-1">
                             <div
                                 className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                                <Users className="w-8 h-8 text-accent" />
+                                <Users className="w-8 h-8 text-accent"/>
                             </div>
                             <h3 className="text-xl font-semibold mb-2 text-foreground">Indique Amigos</h3>
                             <div className="text-4xl font-bold text-accent mb-3">1 Promocode</div>
                             <p className="text-muted-foreground text-sm">
-                                Para cada amigo ou familiar que se tornar cliente através do link de indicação e ativar o contrato (instalação feita).
+                                Para cada amigo ou familiar que se tornar cliente através do link de indicação e ativar
+                                o contrato (instalação feita).
                             </p>
                         </Card>
 
@@ -383,12 +394,13 @@ const Index = () => {
                         <Card className="p-6 text-center hover:shadow-lg transition-all hover:-translate-y-1">
                             <div
                                 className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                                <UserPlus className="w-8 h-8 text-accent" />
+                                <UserPlus className="w-8 h-8 text-accent"/>
                             </div>
                             <h3 className="text-xl font-semibold mb-2 text-foreground">Nova Assinatura</h3>
                             <div className="text-4xl font-bold text-accent mb-3">1 Promocode</div>
                             <p className="text-muted-foreground text-sm">
-                                Ganhe ao se cadastrar como novo cliente durante o período da campanha ou se já for cliente e contratar mais uma assinatura.
+                                Ganhe ao se cadastrar como novo cliente durante o período da campanha ou se já for
+                                cliente e contratar mais uma assinatura.
                             </p>
                         </Card>
 
@@ -396,24 +408,26 @@ const Index = () => {
                         <Card className="p-6 text-center hover:shadow-lg transition-all hover:-translate-y-1">
                             <div
                                 className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                                <ArrowUpCircle className="w-8 h-8 text-accent" />
+                                <ArrowUpCircle className="w-8 h-8 text-accent"/>
                             </div>
                             <h3 className="text-xl font-semibold mb-2 text-foreground">Upgrade de Plano</h3>
                             <div className="text-4xl font-bold text-accent mb-3">1 Promocode</div>
                             <p className="text-muted-foreground text-sm">
-                                A cada vez que você fizer upgrade de velocidade, adicionar streamings ou câmeras de monitoramento ao seu plano!
+                                A cada vez que você fizer upgrade de velocidade, adicionar streamings ou câmeras de
+                                monitoramento ao seu plano!
                             </p>
                         </Card>
                     </div>
 
                     <div className="mt-10 text-center">
                         <Card className="p-6 bg-gradient-to-r from-accent/5 to-accent/5 border-accent/20">
-                            <Gift className="w-12 h-12 text-accent mx-auto mb-3" />
+                            <Gift className="w-12 h-12 text-accent mx-auto mb-3"/>
                             <p className="text-2xl font-semibold text-foreground mb-2">
                                 Não há limite de promocodes!
                             </p>
                             <p className="text-muted-foreground">
-                                Você pode acumular o máximo de promocodes durante todo o mês de Novembro, eles são válidos apenas na campanha de Black Friday!
+                                Você pode acumular o máximo de promocodes durante todo o mês de Novembro, eles são
+                                válidos apenas na campanha de Black Friday!
                             </p>
                         </Card>
                     </div>
@@ -443,12 +457,14 @@ const Index = () => {
                                 Como posso ganhar Promocodes?
                             </AccordionTrigger>
                             <AccordionContent className="text-muted-foreground">
-                                Existem 3 formas de acumular Promocodes:<br /><br />
+                                Existem 3 formas de acumular Promocodes:<br/><br/>
                                 <strong>• Indicação:</strong> Ganhe 1 Promocode a cada amigo que se tornar cliente
-                                através do seu link exclusivo e ativar o contrato (instalação feita).<br />
-                                <strong>• Novo assinante:</strong> Ganhe 1 Promocode ao se cadastrar como novo cliente durante
-                                o período da campanha ou se você já é cliente e fizer mais uma assinatura<br />
-                                <strong>• Upgrade de plano:</strong> Ganhe 1 Promocode ao fazer upgrade do seu plano de internet
+                                através do seu link exclusivo e ativar o contrato (instalação feita).<br/>
+                                <strong>• Novo assinante:</strong> Ganhe 1 Promocode ao se cadastrar como novo cliente
+                                durante
+                                o período da campanha ou se você já é cliente e fizer mais uma assinatura<br/>
+                                <strong>• Upgrade de plano:</strong> Ganhe 1 Promocode ao fazer upgrade do seu plano de
+                                internet
                                 para uma velocidade maior, contratar um streaming ou câmera de monitoramento.
                             </AccordionContent>
                         </AccordionItem>
@@ -458,9 +474,10 @@ const Index = () => {
                                 Quando recebo meus promocodes?
                             </AccordionTrigger>
                             <AccordionContent className="text-muted-foreground">
-                                Os promocodes são creditados automaticamente após a confirmação da ação:<br /><br />
-                                • <strong>Indicações:</strong> 2 dias úteis após a ativação do serviço do indicado<br />
-                                • <strong>Novo assinante:</strong> 1 dia útil após aprovação do cadastro e ativação da conta<br />
+                                Os promocodes são creditados automaticamente após a confirmação da ação:<br/><br/>
+                                • <strong>Indicações:</strong> 2 dias úteis após a ativação do serviço do indicado<br/>
+                                • <strong>Novo assinante:</strong> 1 dia útil após aprovação do cadastro e ativação da
+                                conta<br/>
                                 • <strong>Upgrade de plano:</strong> Até 48 horas úteis após efetivação do upgrade
                             </AccordionContent>
                         </AccordionItem>
@@ -508,16 +525,17 @@ const Index = () => {
                             <Link to="/termos-de-uso" className="hover:text-accent transition-colors">
                                 Termos de Uso
                             </Link>
-                            <Link data-umami-event="privacy-policy" to="/politica-privacidade" className="hover:text-accent transition-colors">
+                            <Link data-umami-event="privacy-policy" to="/politica-privacidade"
+                                  className="hover:text-accent transition-colors">
                                 Política de Privacidade
                             </Link>
                         </div>
                     </div>
 
-                    <Separator className="my-4" />
+                    <Separator className="my-4"/>
 
                     <p className="text-xs text-center text-muted-foreground">
-                        <Shield className="w-3 h-3 inline mr-1" />
+                        <Shield className="w-3 h-3 inline mr-1"/>
                         Você pode solicitar a exclusão dos seus dados a qualquer momento através do nosso canal de
                         atendimento.
                         Todos os direitos reservados © 2025

@@ -284,7 +284,7 @@ const PoliticaPrivacidade = () => {
                 <Button
                   onClick={() => navigate("/")}
                   size="lg"
-                  className="bg-accent hover:bg-accent/90"
+                  className="bg-accent hover:bg-accent/80 text-black"
                 >
                   Voltar para o Início
                 </Button>
