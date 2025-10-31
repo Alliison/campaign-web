@@ -124,7 +124,7 @@ const Cadastro = () => {
                         <div className="text-center space-y-6">
                             <div
                                 className="mx-auto w-20 h-20 bg-accent/10 rounded-full flex items-center justify-center">
-                                <CheckCircle2 className="w-12 h-12 text-accent" />
+                                <CheckCircle2 className="w-12 h-12 text-accent"/>
                             </div>
 
                             <div className="space-y-2">
@@ -132,14 +132,14 @@ const Cadastro = () => {
                                     Cadastro Realizado!
                                 </h2>
                                 <p className="text-lg text-muted-foreground">
-                                    Obrigado pelo seu interesse, <span
+                                    Obrigado pelo seu interesse<br/> <span
                                     className="font-semibold text-foreground">{name}</span>!
                                 </p>
                             </div>
 
                             <div className="bg-muted rounded-lg p-6 space-y-2">
                                 <p className="text-foreground font-medium">
-                                    📞 Um de nossos consultores entrará em contato em breve
+                                    Um de nossos consultores entrará em contato em breve
                                 </p>
                                 <p className="text-sm text-muted-foreground">
                                     Fique atento ao telefone {phone}
@@ -155,8 +155,8 @@ const Cadastro = () => {
                                     variant="outline"
                                     className="w-full"
                                 >
-                                    <ArrowLeft className="w-4 h-4 mr-2" />
-                                    Voltar para a página inicial
+                                    <ArrowLeft className="w-4 h-4 mr-2"/>
+                                    Voltar
                                 </Button>
                             </div>
                         </div>
@@ -175,7 +175,7 @@ const Cadastro = () => {
                         onClick={() => navigate('/')}
                         className="flex items-center gap-2 hover:opacity-80 transition-opacity"
                     >
-                        <img src={logo} alt="Impacto Telecom" className="h-8 w-auto" />
+                        <img src={logo} alt="Impacto Telecom" className="h-8 w-auto"/>
                     </button>
                 </div>
             </header>
@@ -287,7 +287,7 @@ const Cadastro = () => {
                                 >
                                     {loading ? (
                                         <>
-                                            <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+                                            <Loader2 className="w-5 h-5 mr-2 animate-spin"/>
                                             Enviando...
                                         </>
                                     ) : (
@@ -328,7 +328,7 @@ const Cadastro = () => {
                                 </p>
                                 <div
                                     className="inline-flex items-center gap-2 bg-accent/10 border border-accent/30 rounded-full px-6 py-3">
-                                    <Gift className="w-5 h-5 text-accent" />
+                                    <Gift className="w-5 h-5 text-accent"/>
                                     <span className="text-accent font-semibold">
                     Participe agora e garanta seus promocodes!
                   </span>
