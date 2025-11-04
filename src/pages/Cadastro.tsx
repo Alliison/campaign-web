@@ -5,10 +5,20 @@ import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/compo
 import {Input} from '@/components/ui/input';
 import {Label} from '@/components/ui/label';
 import logo from '@/assets/logo-impacto-telecom.svg';
-import {ArrowLeft, CheckCircle2, Gift, Loader2} from 'lucide-react';
+import {ArrowLeft, CheckCircle2, Gift, Loader2, Users, User, Instagram, Facebook, Youtube, Shield} from 'lucide-react';
 import {promotionService} from '@/services/promotionService.ts';
 import {toast} from 'sonner';
 import {getUTMs} from '@/lib/utm.ts';
+import {
+    Carousel,
+    CarouselContent,
+    CarouselItem,
+    CarouselNext,
+    CarouselPrevious,
+} from '@/components/ui/carousel';
+import PlanCard from "@/components/PlanCard";
+import {Separator} from "@/components/ui/separator.tsx";
+import {Config} from "@/config.ts";
 
 const Cadastro = () => {
     const [searchParams] = useSearchParams();
@@ -177,6 +187,19 @@ const Cadastro = () => {
                     >
                         <img src={logo} alt="Impacto Telecom" className="h-10 w-auto"/>
                     </button>
+
+                    <div className="flex items-center gap-3">
+                        <Button
+                            onClick={() => navigate('/')}
+                            variant="outline"
+                            size="sm"
+                            className="flex bg-accent text-black"
+                            data-umami-event="go-to-indication"
+                        >
+                            <User className="w-4 h-4"/>
+                            Já sou Cliente
+                        </Button>
+                    </div>
                 </div>
             </header>
 
@@ -189,7 +212,7 @@ const Cadastro = () => {
                     </h1>
 
                     <div className="flex pb-2">
-                        <img alt="banner" src="./banner.jpg"  />
+                        <img alt="banner" src="./banner.jpg"/>
                     </div>
                 </div>
 
@@ -276,7 +299,6 @@ const Cadastro = () => {
                                 </div>
 
 
-
                                 {/* Submit Button */}
                                 <Button
                                     type="submit"
@@ -310,33 +332,126 @@ const Cadastro = () => {
                         </CardContent>
                     </Card>
 
-                    {/* Promotional Banner */}
-                    <div className="mt-8">
-                        <Card
-                            className="bg-gradient-to-r from-accent/20 via-accent/10 to-accent/20 border-accent/30 shadow-elegant overflow-hidden">
-                            <CardContent className="p-8 text-center">
-                                <div className="flex items-center justify-center gap-2 mb-4">
-                                    <span className="text-4xl">🎉</span>
+                    {/* Plans Carousel */}
+                    <div className="mt-12">
+                        <h2 className="text-3xl md:text-4xl font-bold text-center text-foreground mb-8">
+                            Planos Disponíveis na Campanha
+                        </h2>
+                        <Carousel
+                            opts={{
+                                align: "start",
+                                loop: true,
+                            }}
+                            className="w-full max-w-5xl mx-auto"
+                        >
+                            <CarouselContent>
+                                <CarouselItem className="md:basis-1/2">
+                                    <PlanCard
+                                        name="Black139"
+                                        speed="600"
+                                        price="139"
+                                        benefits={[
+                                            "( Disney+, HBO Max ou Paramount+ )",
+                                            "+ SKY Light com Globo"
+                                        ]}
+                                        extras="+1 Câmera (Interna ou Externa)"
+                                    />
+                                </CarouselItem>
+                                <CarouselItem className="md:basis-1/2">
+                                    <PlanCard
+                                        name="Black99"
+                                        speed="300"
+                                        price="99"
+                                    />
+                                </CarouselItem>
+                            </CarouselContent>
+                            <CarouselPrevious
+                                className="left-0 md:-left-12 bg-accent/20 hover:bg-accent/40 border-accent"/>
+                            <CarouselNext
+                                className="right-0 md:-right-12 bg-accent/20 hover:bg-accent/40 border-accent"/>
+                        </Carousel>
+
+
+                        <div className="text-center mt-12 italic">* consulte as condições dos planos<br/> exceto para zonas rurais</div>
+                    </div>
+
+                    {/* Social Media Section */}
+                    <div className="mt-16">
+                        <Card className="bg-card/50 backdrop-blur-sm border-accent/30 shadow-elegant">
+                            <CardContent className="py-12 px-6">
+                                <div className="text-center space-y-6">
                                     <h2 className="text-3xl md:text-4xl font-bold text-foreground">
-                                        Black <span className="text-accent">Friday</span> Premiada!
+                                        Siga nossas redes sociais! 🚀
                                     </h2>
-                                    <span className="text-4xl">🎁</span>
-                                </div>
-                                <p className="text-lg md:text-xl text-muted-foreground mb-6 max-w-2xl mx-auto">
-                                    Acumule promocodes e concorra a prêmios exclusivos! Quanto mais você participa,
-                                    maiores suas chances de ganhar.
-                                </p>
-                                <div
-                                    className="inline-flex items-center gap-2 bg-accent/10 border border-accent/30 rounded-full px-6 py-3">
-                                    {/*<Gift className="w-10 h-10 text-accent"/>*/}
-                                    <span className="text-accent font-semibold">
-                    Participe agora e garanta seus promocodes!
-                  </span>
+                                    <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                                        Fique por dentro das novidades, promoções exclusivas e dicas sobre internet de
+                                        qualidade.
+                                    </p>
+
+                                    <div className="flex items-center justify-center gap-6 pt-4">
+                                        <a
+                                            href="https://instagram.com/impactotelecomoficial"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="group flex flex-col items-center gap-2 transition-transform hover:scale-110">
+                                            <div
+                                                className="w-16 h-16 rounded-full bg-accent/10 border-2 border-accent flex items-center justify-center group-hover:bg-accent/20 transition-colors">
+                                                <Instagram className="w-8 h-8 text-accent"/>
+                                            </div>
+                                            <span
+                                                className="text-sm text-muted-foreground group-hover:text-accent transition-colors">Instagram</span>
+                                        </a>
+
+                                        <a
+                                            href="https://facebook.com/impactotelecomatibaia"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="group flex flex-col items-center gap-2 transition-transform hover:scale-110"
+                                        >
+                                            <div
+                                                className="w-16 h-16 rounded-full bg-accent/10 border-2 border-accent flex items-center justify-center group-hover:bg-accent/20 transition-colors">
+                                                <Facebook className="w-8 h-8 text-accent"/>
+                                            </div>
+                                            <span
+                                                className="text-sm text-muted-foreground group-hover:text-accent transition-colors">Facebook</span>
+                                        </a>
+
+
+                                    </div>
                                 </div>
                             </CardContent>
                         </Card>
                     </div>
                 </div>
+
+                {/* Footer */}
+                <footer className="border-t bg-card/80 backdrop-blur-sm mt-12">
+                    <div className="container mx-auto px-4 py-8">
+                        <div
+                            className="flex flex-col md:flex-row items-center justify-center gap-4 text-sm text-muted-foreground">
+                            <div className="flex gap-6">
+                                <Link to="/termos-de-uso" className="hover:text-accent transition-colors">
+                                    Termos de Uso
+                                </Link>
+                                <Link data-umami-event="privacy-policy" to="/politica-privacidade"
+                                      className="hover:text-accent transition-colors">
+                                    Política de Privacidade
+                                </Link>
+                            </div>
+                        </div>
+
+                        <Separator className="my-4"/>
+
+                        <p className="text-xs text-center text-muted-foreground">
+                            <Shield className="w-3 h-3 inline mr-1"/>
+                            Você pode solicitar a exclusão dos seus dados a qualquer momento através do nosso canal de
+                            atendimento.
+                            Todos os direitos reservados © 2025
+                        </p>
+
+                        <p className="text-xs text-center pt-2 text-gray-500">{Config.APP_VERSION}</p>
+                    </div>
+                </footer>
             </div>
         </div>
     );
