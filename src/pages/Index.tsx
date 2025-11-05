@@ -58,7 +58,12 @@ const Index = () => {
             }
         } catch (e) {
             const msg = e?.message ?? 'Erro ao tentar checar elegibilidade';
-            toast.error(msg);
+
+            if (msg == 'Não identificamos um contrato ativo para este documento') {
+                navigate('/cadastro');
+            } else {
+                toast.error(msg);
+            }
         }
 
         setLoading(false);
@@ -119,7 +124,7 @@ const Index = () => {
                     </h1>
 
                     <div className="flex pb-2">
-                        <img alt="banner" src="./banner.jpg" />
+                        <img alt="banner" src="./banner.jpg"/>
                     </div>
 
 
