@@ -116,6 +116,24 @@ const Cadastro = () => {
                     utm: getUTMs()
                 });
             }
+
+            // Conversion tracking
+            try {
+                // Meta Pixel: Lead
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                const w: any = window;
+                if (w && typeof w.fbq === 'function') {
+                    w.fbq('track', 'Lead');
+                }
+                // Umami custom event (optional, complements data-umami-event on button)
+                if (w?.umami?.track) {
+                    w.umami.track('lead-submitted');
+                } else if (typeof w?.umami === 'function') {
+                    w.umami('lead-submitted');
+                }
+            } catch (err) {
+                // noop: tracking should never break the flow
+            }
             setSuccess(true);
             toast.success('Um consultor entrará em contato em breve.');
         } catch (e) {
@@ -194,7 +212,7 @@ const Cadastro = () => {
                             variant="outline"
                             size="sm"
                             className="flex bg-accent text-black"
-                            data-umami-event="go-to-indication"
+                            data-umami-event="go-to-client"
                         >
                             <User className="w-4 h-4"/>
                             Já sou Cliente
