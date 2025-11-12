@@ -59,11 +59,10 @@ const Index = () => {
         } catch (e) {
             const msg = e?.message ?? 'Erro ao tentar checar elegibilidade';
 
-            if (msg == 'Não identificamos um contrato ativo para este documento') {
-                navigate('/cadastro');
-            } else {
-                toast.error(msg);
-            }
+            // if (msg == 'Não identificamos um contrato ativo para este documento') {
+            //     navigate('/cadastro');
+            // }
+            toast.error(msg);
         }
 
         setLoading(false);
