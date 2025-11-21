@@ -301,10 +301,13 @@ const Cadastro = () => {
                                         value={phone}
                                         onChange={(e) => handlePhoneChange(e.target.value)}
                                         disabled={loading}
-                                        maxLength={15}
+                                        maxLength={17}
                                         className={`h-12 text-base ${phoneError ? 'border-destructive' : ''}`}
                                         aria-invalid={!!phoneError}
                                         aria-describedby={phoneError ? 'phone-error' : undefined}
+                                        autoComplete="off"
+                                        onPaste={(e) => e.preventDefault()}
+                                        onDrop={(e) => e.preventDefault()}
                                     />
                                     {phoneError && (
                                         <p id="phone-error" className="text-destructive text-sm" role="alert">
