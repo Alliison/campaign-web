@@ -1,6 +1,8 @@
 import {FormEvent, useState} from 'react';
 import {Link} from 'react-router-dom';
 import Roleta from '@/components/Roleta';
+import ApresentacaoRoleta from '@/components/ApresentacaoRoleta';
+import {apresentacaoJaVista, marcarApresentacaoVista} from '@/lib/apresentacaoRoleta.ts';
 import {ROLETA_PRIZES, RoletaPrize} from '@/lib/roleta.ts';
 import {PULAR_VERIFICACAO_EMAIL, roletaApi} from '@/lib/roletaApi.ts';
 import logo from '@/assets/logo-ticos.webp';
@@ -34,6 +36,12 @@ const RoletaPage = () => {
     const [premio, setPremio] = useState<RoletaPrize | null>(null);
     const [ocupado, setOcupado] = useState(false);
     const [erro, setErro] = useState<string | null>(null);
+    const [apresentacaoAberta, setApresentacaoAberta] = useState(() => !apresentacaoJaVista());
+
+    const fecharApresentacao = () => {
+        marcarApresentacaoVista();
+        setApresentacaoAberta(false);
+    };
 
     const enviarDados = async (e: FormEvent) => {
         e.preventDefault();
@@ -94,6 +102,7 @@ const RoletaPage = () => {
 
     return (
         <div className="min-h-screen bg-background text-foreground flex flex-col items-center justify-center gap-8 p-6">
+            <ApresentacaoRoleta aberta={apresentacaoAberta} aoFechar={fecharApresentacao}/>
             <img src={logo} alt="Tico's Pizzaria" className={`h-12 logo-app${ehIphone ? ' logo-ios' : ''}`}/>
 
             <div className="text-center">
@@ -221,6 +230,15 @@ const RoletaPage = () => {
             <Link to="/" className="text-sm text-muted-foreground underline underline-offset-4">
                 Voltar para a home
             </Link>
+
+            {/* Temporário, para revisão do texto da apresentação. Remover antes do lançamento. */}
+            <button
+                type="button"
+                onClick={() => setApresentacaoAberta(true)}
+                className="text-xs text-muted-foreground underline underline-offset-4"
+            >
+                Ver apresentação
+            </button>
         </div>
     );
 };
