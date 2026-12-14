@@ -8,47 +8,48 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Dark mode colors */
-    --background: 0 0% 7%;
-    --foreground: 0 0% 98%;
+    /* Paleta da Tico's (carvão, creme, vermelho da casa e dourado da fachada).
+       Os tokens abaixo são os do shadcn: trocar aqui recolore os componentes. */
+    --background: 5 24% 4%;          /* #0d0908 carvão */
+    --foreground: 33 80% 94%;        /* #fdf3e7 creme */
 
-    --card: 0 0% 10%;
-    --card-foreground: 0 0% 98%;
+    --card: 18 28% 7%;               /* #17100d */
+    --card-foreground: 33 80% 94%;
 
-    --popover: 0 0% 10%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 18 28% 7%;
+    --popover-foreground: 33 80% 94%;
 
-    --primary: 0 0% 0%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 352 100% 38%;         /* #c20019 vermelho de ação */
+    --primary-foreground: 33 80% 96%;
 
-    --secondary: 0 0% 15%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 18 24% 13%;
+    --secondary-foreground: 33 80% 94%;
 
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 65%;
+    --muted: 16 26% 11%;             /* #241915 */
+    --muted-foreground: 28 20% 58%;  /* #a8917d */
 
-    --accent: 167 85% 50%;
-    --accent-foreground: 0 0% 0%;
+    --accent: 54 100% 49%;           /* #f8e000 dourado */
+    --accent-foreground: 5 24% 4%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --warning: 45 93% 47%;
-    --warning-foreground: 0 0% 0%;
+    --warning: 25 100% 59%;          /* #ff7a2f brasa */
+    --warning-foreground: 5 24% 4%;
 
-    --border: 0 0% 20%;
-    --input: 0 0% 20%;
-    --ring: 167 85% 50%;
+    --border: 18 27% 17%;
+    --input: 18 27% 17%;
+    --ring: 54 100% 49%;
 
     --radius: 0.75rem;
 
-    --gradient-primary: linear-gradient(135deg, hsl(0 0% 0%), hsl(0 0% 10%));
-    --gradient-hero: linear-gradient(180deg, hsl(0 0% 7%), hsl(0 0% 10%));
-    
+    --gradient-primary: linear-gradient(135deg, hsl(5 24% 4%), hsl(18 28% 10%));
+    --gradient-hero: linear-gradient(180deg, hsl(5 24% 4%), hsl(18 28% 7%));
+
     --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.5);
     --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.5);
     --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.6);
-    --shadow-elegant: 0 10px 30px -10px hsl(167 85% 50% / 0.3);
+    --shadow-elegant: 0 10px 30px -10px hsl(352 100% 38% / 0.45);
 
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }

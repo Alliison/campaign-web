@@ -1,0 +1,422 @@
+/* Tico's Pizzaria — DESKTOP (a partir de 900px).
+ *
+ * Carregada com media="(min-width: 900px)". O celular tem módulo próprio e
+ * isolado em mobile.css; nada aqui vale abaixo de 900px.
+ *
+ * A linguagem é a da casa, não a de software:
+ *   - o ARCO da boca do forno emoldura a foto de abertura;
+ *   - fotos com canto arredondado, algumas como polaroide presa na parede;
+ *   - notas escritas à mão (Caveat) no lugar de rótulo técnico;
+ *   - o cardápio é papel, com a borda recortada;
+ *   - nada de linha fina marcando grade ou margem. Quem separa as seções é a
+ *     mudança de superfície (carvão, papel, vermelho), não um fio.
+ */
+
+:root {
+  --carvao: #0d0908;
+  --carvao-2: #17100d;
+  --carvao-3: #241915;
+  --marrom: #1d130f;
+  --creme: #fdf3e7;
+  --bege: #d8bfa8;
+  --bege-2: #a8917d;
+  --papel: #f6ecdc;
+  --papel-2: #efe2cd;
+  --tinta: #2a1a14;
+  --tinta-2: #6b5446;
+  --vinho: #8f1515;
+  --acao: #c20019;
+  --dourado: #f8e000;
+  --brasa: #ff7a2f;
+  --verde: #5fd07a;
+
+  --serif: "Fraunces", "Georgia", "Iowan Old Style", serif;
+  --mao: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --largura: 1240px;
+  --gutter: clamp(24px, 4vw, 48px);
+  --topo: 72px;
+  --raio: 22px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topo) + 8px); -webkit-text-size-adjust: 100%; overflow-x: clip; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body { margin: 0; background: var(--carvao); color: var(--creme); font: 17px/1.6 var(--sans); overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 700; font-variation-settings: "SOFT" 100, "WONK" 1; letter-spacing: -0.02em; }
+p { margin: 0; }
+:focus-visible { outline: 3px solid var(--dourado); outline-offset: 3px; border-radius: 4px; }
+
+.moldura { max-width: var(--largura); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* Rótulo = nota escrita à mão, levemente torta. */
+.rotulo { display: inline-block; font: 600 1.55rem/1 var(--mao); color: var(--dourado); transform: rotate(-2deg); transform-origin: left center; }
+.papel .rotulo { color: var(--vinho); }
+
+/* ---------- Botões ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 52px; padding: 0 1.6rem; border-radius: 999px; font: 700 1rem/1 var(--sans); text-decoration: none; transition: transform .2s, background-color .2s, border-color .2s, box-shadow .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-acao { background: var(--acao); color: #fff6ea; box-shadow: 0 10px 24px -10px rgba(194, 0, 25, 0.8), inset 0 -3px 0 rgba(0, 0, 0, 0.18); }
+.btn-acao:hover { background: #d8001d; box-shadow: 0 14px 28px -10px rgba(194, 0, 25, 0.9), inset 0 -3px 0 rgba(0, 0, 0, 0.18); }
+.btn-linha { border: 2px solid rgba(253, 243, 231, 0.28); color: var(--creme); }
+.btn-linha:hover { border-color: var(--creme); }
+.seta { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 700; text-decoration: none; }
+.seta::after { content: "→"; font-weight: 400; transition: transform .2s; }
+.seta:hover::after, a:hover > .item-corpo .seta::after, .item:hover .seta::after { transform: translateX(4px); }
+
+/* ---------- Topo ---------- */
+.topo { position: sticky; top: 0; z-index: 50; height: var(--topo); background: rgba(13, 9, 8, 0.82); backdrop-filter: saturate(150%) blur(14px); -webkit-backdrop-filter: saturate(150%) blur(14px); }
+.topo .moldura { height: 100%; display: flex; align-items: center; gap: 1.5rem; }
+.marca { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; flex-shrink: 0; }
+.marca img { width: 38px; height: 38px; border-radius: 50%; }
+.marca span { font: 700 1.2rem/1 var(--serif); font-variation-settings: "SOFT" 100, "WONK" 1; }
+.nav { display: flex; gap: 4px; margin-left: 1.5rem; padding: 5px; border-radius: 999px; background: rgba(253, 243, 231, 0.06); }
+.nav a { padding: 7px 14px; border-radius: 999px; font-size: 0.9rem; color: var(--bege); text-decoration: none; transition: background-color .2s, color .2s; }
+.nav a:hover { background: rgba(253, 243, 231, 0.1); color: var(--creme); }
+.topo-dir { margin-left: auto; display: flex; align-items: center; gap: 1.1rem; }
+.topo .btn { min-height: 42px; padding: 0 1.2rem; font-size: 0.9rem; }
+
+.status { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--bege); }
+/* #pulso também: o horario.js reescreve o className dele (herança do Tailwind);
+   o id e o data-aberta sobrevivem. */
+.pulso, #pulso { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--verde); box-shadow: 0 0 0 4px rgba(95, 208, 122, .18); }
+.pulso[data-aberta="0"], #pulso[data-aberta="0"] { background: #c9603f; box-shadow: 0 0 0 4px rgba(201, 96, 63, .16); }
+@media (max-width: 1080px) { .topo .status { display: none; } }
+
+/* ---------- Abertura ---------- */
+/* A primeira tela = topo + .tela + "espiada" do papel recortado. A espiada é
+   proporcional à altura da janela, então em qualquer monitor sobra a mesma
+   fatia da borda do cardápio, e a abertura se ajusta ao espaço que restou. */
+.tela { --espiada: clamp(56px, 8svh, 96px); display: flex; flex-direction: column; min-height: calc(100vh - var(--topo) - var(--espiada)); min-height: calc(100svh - var(--topo) - var(--espiada)); }
+.abertura { position: relative; flex: 1; display: grid; align-items: center; padding: clamp(24px, 4svh, 64px) 0 clamp(40px, 6svh, 88px);
+  background:
+    radial-gradient(60% 70% at 78% 55%, rgba(255, 122, 47, 0.16), transparent 70%),
+    radial-gradient(40% 50% at 10% 0%, rgba(143, 21, 21, 0.25), transparent 70%); }
+.abertura-grade { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(40px, 5vw, 80px); align-items: center; }
+.abertura-txt { display: grid; gap: clamp(14px, 3svh, 28px); }
+.abertura h1 { font-size: clamp(3rem, min(6.9vw, 9.6svh), 6.8rem); line-height: 0.92; letter-spacing: -0.035em; font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; }
+.abertura h1 .rotulo { display: block; width: max-content; margin-bottom: clamp(10px, 2.2svh, 22px); font-size: 1.6rem; letter-spacing: 0; line-height: 1.1; }
+.abertura h1 em { font-style: italic; font-weight: 600; color: var(--dourado); }
+.abertura-sub { color: var(--bege); font-size: clamp(1rem, 2.2svh, 1.12rem); max-width: 32em; }
+@media (min-width: 900px) and (max-height: 700px) { .abertura-sub { display: none; } }
+.acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.numeros { list-style: none; margin: clamp(0px, 1.2svh, 12px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 28px; }
+.numeros li { display: grid; align-content: start; gap: 4px; }
+.numeros strong { white-space: nowrap; font: 700 1.65rem/1 var(--serif); font-variation-settings: "SOFT" 100; }
+.numeros span { max-width: 9.5em; font-size: 0.82rem; line-height: 1.3; color: var(--bege-2); }
+
+/* A arte da abertura: foto em arco, polaroide e o selo girando. */
+.abertura-arte { position: relative; padding: 0 0 40px 40px; }
+.arco { position: relative; margin: 0 0 0 auto; width: min(100%, calc((100svh - var(--topo) - var(--espiada) - 170px) * 0.87)); aspect-ratio: 4 / 4.6; border-radius: 999px 999px 32px 32px; overflow: hidden; background: var(--carvao-3);
+  box-shadow: 0 40px 80px -30px rgba(255, 122, 47, 0.35), 0 0 0 10px rgba(253, 243, 231, 0.04); }
+.arco img { width: 100%; height: 100%; object-fit: cover; }
+.arco::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(13, 9, 8, 0.45), transparent 45%); pointer-events: none; }
+#fumaca { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+
+.polaroide { margin: 0; padding: 10px 10px 0; background: #fffaf2; border-radius: 4px; box-shadow: 0 24px 40px -18px rgba(0, 0, 0, 0.7); }
+.polaroide img { aspect-ratio: 1; width: 100%; object-fit: cover; border-radius: 2px; }
+.polaroide figcaption { padding: 8px 4px 10px; font: 600 1.35rem/1 var(--mao); color: var(--tinta); text-align: center; }
+.abertura .polaroide { position: absolute; left: 0; bottom: 0; width: 38%; transform: rotate(-7deg); z-index: 2; transition: transform .3s; }
+.abertura .polaroide:hover { transform: rotate(-3deg) scale(1.03); }
+
+.selo { position: absolute; top: 6%; right: -18px; z-index: 2; width: 132px; height: 132px; display: grid; place-items: center; border-radius: 50%; background: var(--dourado); color: var(--carvao); transform: rotate(10deg); box-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.6); }
+.selo svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: girar 22s linear infinite; }
+.selo text { font: 700 9.5px/1 var(--sans); letter-spacing: 0.08em; fill: var(--carvao); }
+.selo strong { font: 800 2.3rem/1 var(--serif); font-variation-settings: "SOFT" 100, "WONK" 1; letter-spacing: -0.03em; }
+.selo small { font-size: 0.55em; vertical-align: 0.5em; margin-left: 1px; }
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* ---------- Faixa: fita vermelha atravessada ---------- */
+.faixa { position: relative; z-index: 2; margin: 0 -2vw clamp(28px, 4svh, 48px); overflow: hidden; background: var(--acao); transform: rotate(-1.6deg); box-shadow: 0 18px 30px -18px rgba(0, 0, 0, 0.8); }
+.faixa-trilho { display: flex; width: max-content; animation: correr 70s linear infinite; }
+.faixa:hover .faixa-trilho { animation-play-state: paused; }
+.faixa ul { display: flex; margin: 0; padding: 0; list-style: none; }
+.faixa li { display: flex; align-items: center; padding: clamp(12px, 2.4svh, 20px) 0; font: italic 600 1.45rem/1.1 var(--serif); font-variation-settings: "SOFT" 100, "WONK" 1; color: #fff6ea; white-space: nowrap; }
+.faixa li::after { content: "✦"; margin: 0 28px; font-style: normal; font-size: 0.9rem; color: var(--dourado); }
+@keyframes correr { to { transform: translateX(-50%); } }
+
+/* ---------- Seções ---------- */
+.secao { position: relative; padding: clamp(80px, 9vw, 128px) 0; }
+.secao-cab { display: grid; grid-template-columns: 1.3fr 1fr; align-items: end; gap: 72px; margin-bottom: clamp(40px, 5vw, 64px); }
+.secao-cab .rotulo { margin-bottom: 14px; font-size: 1.9rem; }
+.secao-cab h2 { font-size: clamp(2.6rem, 4.6vw, 4.2rem); line-height: 0.98; letter-spacing: -0.03em; font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; }
+.secao-cab > p { color: var(--bege); max-width: 30em; font-size: 1.1rem; }
+
+/* Papel: borda recortada em cima e embaixo, como folha de bloco. */
+.papel { z-index: 1; background: var(--papel); color: var(--tinta); }
+.papel::before, .papel::after { content: ""; position: absolute; left: 0; right: 0; height: 14px; background-size: 28px 14px; background-repeat: repeat-x; }
+.papel::before { top: -13px; background-image: radial-gradient(circle at 50% 100%, var(--papel) 13.5px, transparent 14px); }
+.papel::after { bottom: -13px; background-image: radial-gradient(circle at 50% 0, var(--papel) 13.5px, transparent 14px); }
+.papel .secao-cab > p { color: var(--tinta-2); }
+.papel .btn-acao { background: var(--vinho); box-shadow: 0 10px 24px -10px rgba(143, 21, 21, 0.7), inset 0 -3px 0 rgba(0, 0, 0, 0.18); }
+.papel .btn-acao:hover { background: var(--acao); }
+
+/* ---------- Vitrine ---------- */
+.vitrine { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.item { position: relative; display: flex; flex-direction: column; background: #fffaf2; border-radius: var(--raio); overflow: hidden; text-decoration: none; color: inherit;
+  box-shadow: 0 1px 0 rgba(42, 26, 20, 0.06), 0 20px 40px -28px rgba(42, 26, 20, 0.45); transition: transform .3s, box-shadow .3s; }
+.item:hover { transform: translateY(-4px) rotate(-0.4deg); box-shadow: 0 1px 0 rgba(42, 26, 20, 0.06), 0 30px 50px -28px rgba(42, 26, 20, 0.6); }
+.item figure { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: var(--papel-2); }
+.item figure img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.item:hover figure img { transform: scale(1.05); }
+.item-corpo { display: flex; flex-direction: column; gap: 10px; padding: 22px 24px 24px; flex: 1; }
+.item-corpo .rotulo { font-size: 1.35rem; }
+.item h3 { font-size: 1.6rem; line-height: 1.05; letter-spacing: -0.02em; }
+.item p:not(.rotulo) { color: var(--tinta-2); font-size: 0.97rem; }
+.item .seta { margin-top: auto; padding-top: 8px; color: var(--vinho); font-size: 0.95rem; }
+
+/* O destaque ocupa duas colunas, com o texto sobre a foto. */
+.item.destaque { grid-column: span 2; background: var(--carvao); color: var(--creme); }
+.item.destaque figure { position: absolute; inset: 0; aspect-ratio: auto; }
+.item.destaque figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(13, 9, 8, 0.9) 5%, rgba(13, 9, 8, 0.25) 50%, transparent 75%); }
+.item.destaque .item-corpo { position: relative; justify-content: flex-end; padding: 36px; min-height: 480px; }
+.item.destaque .rotulo { color: var(--dourado); }
+.item.destaque h3 { font-size: 2.6rem; line-height: 0.98; }
+.item.destaque p:not(.rotulo) { color: var(--bege); font-size: 1.02rem; max-width: 26em; }
+.item.destaque .seta { margin-top: 10px; color: var(--dourado); flex-grow: 0; }
+
+/* O último atravessa a largura: foto de um lado, texto do outro. */
+.item.largo { grid-column: 1 / -1; flex-direction: row; }
+.item.largo figure { flex: 0 0 44%; aspect-ratio: auto; min-height: 260px; }
+.item.largo .item-corpo { justify-content: center; padding: 36px 44px; }
+.item.largo h3 { font-size: 2.1rem; }
+
+/* Cartões só de texto: a lista do cardápio, com pontilhado até o recheio. */
+.item.texto { background: var(--vinho); color: var(--creme); }
+.item.texto .rotulo { color: var(--dourado); }
+.item.texto p:not(.rotulo) { color: rgba(253, 243, 231, 0.78); }
+.item.texto .seta { color: var(--dourado); }
+.sabores { list-style: none; margin: 6px 0 4px; padding: 0; display: grid; gap: 9px; }
+.sabores li { display: flex; align-items: baseline; gap: 8px; font: 600 1.02rem/1.25 var(--serif); font-variation-settings: "SOFT" 100; }
+.sabores li::after { content: ""; order: 1; flex: 1; min-width: 12px; border-bottom: 2px dotted rgba(253, 243, 231, 0.3); transform: translateY(-4px); }
+.sabores li span { order: 2; font: 400 0.82rem/1.3 var(--sans); color: rgba(253, 243, 231, 0.65); text-align: right; }
+.sabores-pizza li[hidden] { display: none; }
+.vitrine-pe { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; margin-top: 40px; color: var(--tinta-2); font-size: 0.95rem; }
+
+/* ---------- A casa ---------- */
+.casa { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(48px, 6vw, 96px); align-items: start; }
+.casa-fotos { position: sticky; top: calc(var(--topo) + 32px); padding: 0 40px 56px 0; }
+.casa-foto { position: relative; margin: 0; aspect-ratio: 4 / 3.6; overflow: hidden; border-radius: 28px; background: var(--carvao-3); }
+.casa-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity .5s, transform .8s; }
+.casa-foto img.on { opacity: 1; transform: none; }
+.casa .polaroide.pizzaiolo { position: absolute; right: 0; bottom: 0; width: 38%; transform: rotate(5deg); }
+.casa .polaroide.pizzaiolo img { aspect-ratio: 4 / 4.6; object-position: center 20%; }
+
+.casa-lista { display: grid; gap: 10px; }
+.casa-lista details { border-radius: 20px; transition: background-color .3s; }
+.casa-lista details[open] { background: var(--carvao-2); }
+.casa-lista summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 26px; font: 700 clamp(1.4rem, 2.2vw, 1.85rem)/1.15 var(--serif); font-variation-settings: "SOFT" 100, "WONK" 1; color: var(--bege-2); transition: color .2s; }
+.casa-lista summary::-webkit-details-marker { display: none; }
+.casa-lista summary::after { content: "+"; display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; background: rgba(253, 243, 231, 0.07); font: 400 1.3rem/1 var(--sans); transition: transform .3s, background-color .3s, color .3s; }
+.casa-lista details[open] summary { color: var(--creme); }
+.casa-lista details[open] summary::after { transform: rotate(45deg); background: var(--dourado); color: var(--carvao); }
+.casa-lista summary:hover { color: var(--creme); }
+.casa-lista .txt { padding: 0 26px 26px; color: var(--bege); max-width: 32em; font-size: 1.05rem; }
+.casa-lista .txt img { display: none; }
+
+/* ---------- Avaliações ---------- */
+.avaliacoes { background: var(--marrom); }
+.notas { display: grid; grid-template-columns: 360px 1fr; gap: clamp(48px, 6vw, 96px); align-items: start; }
+.placar { position: sticky; top: calc(var(--topo) + 32px); }
+.placar .rotulo { margin-bottom: 14px; font-size: 1.9rem; }
+.placar h2 { font-size: clamp(2.4rem, 3.6vw, 3.3rem); line-height: 0.98; letter-spacing: -0.03em; }
+.placar-nota { display: flex; align-items: center; gap: 18px; margin-top: 36px; }
+.placar-nota strong { font: 800 5.6rem/0.85 var(--serif); font-variation-settings: "SOFT" 100, "WONK" 1; letter-spacing: -0.04em; color: var(--dourado); }
+.placar-nota span { font-size: 0.9rem; color: var(--bege-2); }
+.estrelas { display: flex; gap: 3px; margin: 0 0 6px; color: var(--dourado); }
+.estrelas svg { width: 20px; height: 20px; }
+.barras { list-style: none; margin: 28px 0 24px; padding: 0; display: grid; gap: 9px; }
+.barras li { display: grid; grid-template-columns: 14px 1fr 44px; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--bege-2); font-variant-numeric: tabular-nums; }
+.barras i { display: block; height: 8px; background: rgba(253, 243, 231, 0.07); border-radius: 99px; overflow: hidden; }
+.barras i::before { content: ""; display: block; height: 100%; width: var(--p); background: var(--dourado); border-radius: 99px; }
+.barras li span:last-child { text-align: right; }
+.placar-nota-rodape { margin-bottom: 14px; font-size: 0.9rem; color: var(--bege-2); }
+.placar > .seta { color: var(--dourado); }
+
+/* Depoimentos como prints de avaliação do Google, presos na parede:
+   cartão branco, Roboto, avatar com inicial e estrelas no amarelo do Google.
+   O texto é o da avaliação, sem aspas nem edição. */
+.depoimentos { columns: 2; column-gap: 24px; }
+.g-review { break-inside: avoid; margin: 0 0 24px; padding: 18px 20px 20px; border-radius: 10px; background: #fff; color: #202124; font: 400 14px/1.5 Roboto, Arial, sans-serif;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 18px 34px -16px rgba(0, 0, 0, 0.75); transition: transform .3s; }
+.g-review:nth-child(odd) { transform: rotate(-1deg); }
+.g-review:nth-child(even) { transform: rotate(0.8deg); }
+.g-review:hover { transform: rotate(0) translateY(-3px); }
+.g-review figcaption { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.g-avatar { display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; background: var(--cor); color: #fff; font: 500 18px/1 Roboto, Arial, sans-serif; }
+.g-quem { display: grid; gap: 2px; min-width: 0; }
+.g-quem b { font-weight: 500; font-size: 15px; color: #202124; }
+.g-meta { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #70757a; }
+.g-estrelas { display: flex; gap: 1px; color: #fbbc04; }
+.g-estrelas svg { width: 13px; height: 13px; }
+.g-logo { width: 20px; height: 20px; margin-left: auto; flex-shrink: 0; align-self: flex-start; }
+.g-review blockquote { margin: 0; color: #3c4043; font-size: 14px; line-height: 1.55; }
+
+/* ---------- Perguntas frequentes ---------- */
+.perguntas { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(48px, 6vw, 96px); align-items: start; }
+.perguntas .secao-cab { grid-template-columns: 1fr; gap: 22px; margin: 0; }
+.nota-mao { font: 600 1.6rem/1.15 var(--mao); color: var(--bege); transform: rotate(-1.5deg); }
+.nota-mao a { color: var(--dourado); }
+.faq { display: grid; gap: 10px; }
+.faq details { border-radius: 18px; background: var(--carvao-2); transition: background-color .3s; }
+.faq details[open] { background: var(--carvao-3); }
+.faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 26px; font: 600 1.22rem/1.3 var(--serif); font-variation-settings: "SOFT" 100; color: var(--creme); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; display: grid; place-items: center; width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; background: rgba(253, 243, 231, 0.07); font: 400 1.2rem/1 var(--sans); color: var(--bege); transition: transform .3s, background-color .3s, color .3s; }
+.faq details[open] summary::after { transform: rotate(45deg); background: var(--dourado); color: var(--carvao); }
+.faq details p { padding: 0 26px 24px; color: var(--bege); max-width: 44em; }
+
+/* ---------- Onde estamos ---------- */
+.onde { position: relative; display: grid; grid-template-columns: 1fr 400px; align-items: center; }
+.onde figure { grid-column: 1 / -1; grid-row: 1; margin: 0 200px 0 0; overflow: hidden; border-radius: 32px; background: var(--carvao-3); aspect-ratio: 16 / 9.5; }
+.onde figure img { width: 100%; height: 100%; object-fit: cover; }
+.ficha { grid-column: 2; grid-row: 1; position: relative; z-index: 1; margin: 48px 0; padding: 34px 34px 30px; border-radius: 26px; background: var(--carvao); color: var(--creme); display: grid; gap: 22px; box-shadow: 0 40px 60px -30px rgba(42, 26, 20, 0.7); transform: rotate(1deg); }
+.ficha > div { display: grid; gap: 4px; }
+.ficha dt { font: 600 1.3rem/1 var(--mao); color: var(--dourado); }
+.ficha dd { margin: 0; }
+.ficha dd a { text-decoration: none; border-bottom: 2px solid rgba(253, 243, 231, 0.25); }
+.ficha dd a:hover { border-color: var(--dourado); color: var(--dourado); }
+.ficha .horas { display: grid; grid-template-columns: auto 1fr; gap: 2px 18px; }
+.ficha .horas span:nth-child(odd) { color: var(--bege); }
+.ficha .status { margin-top: 10px; }
+.redes { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+
+/* ---------- Chamada final ---------- */
+.final { position: relative; overflow: hidden; background: var(--acao); color: #fff6ea; }
+.final .moldura { position: relative; display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; min-height: 440px; }
+.final-txt { position: relative; z-index: 1; display: grid; gap: 32px; padding: 96px 0; }
+.final h2 { font-size: clamp(2.8rem, 5.4vw, 4.8rem); line-height: 0.95; letter-spacing: -0.035em; font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; }
+.final h2 em { font-style: italic; font-weight: 600; color: var(--dourado); }
+.final .btn-acao { background: var(--carvao); box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.7); }
+.final .btn-acao:hover { background: #000; }
+.final .btn-linha { border-color: rgba(255, 246, 234, 0.5); color: #fff6ea; }
+.final .btn-linha:hover { border-color: #fff6ea; }
+/* A pizza inteira, girando devagar, meio para fora da faixa. */
+.final-pizza { position: absolute; right: -90px; top: 50%; width: 500px; height: 500px; margin-top: -250px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 14px rgba(0, 0, 0, 0.12), 0 40px 80px -20px rgba(0, 0, 0, 0.5); animation: girar 90s linear infinite; }
+
+/* ---------- Rodapé ---------- */
+.rodape { padding: 32px 0 calc(32px + env(safe-area-inset-bottom, 0px)); font-size: 0.85rem; color: var(--bege-2); }
+.rodape .moldura { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; }
+.rodape-marca { display: inline-flex; align-items: center; gap: 10px; }
+.rodape-marca img { width: 28px; height: 28px; border-radius: 50%; }
+.rodape a { color: var(--bege); }
+
+/* A barra de pedido é só do celular. */
+.barra-pedido { display: none; }
+
+/* ======================================================================
+ * /links/ — página da bio do Instagram. Coluna única e estreita: abre quase
+ * sempre no navegador do Instagram, no celular.
+ * ====================================================================== */
+.bio { min-height: 100vh; min-height: 100dvh; background: radial-gradient(60% 40% at 50% 0%, rgba(255, 122, 47, 0.14), transparent 70%), var(--carvao); }
+.bio-folha { max-width: 500px; margin: 0 auto; padding: 0 24px calc(32px + env(safe-area-inset-bottom, 0px)); }
+.bio-cab { display: flex; align-items: center; justify-content: space-between; height: var(--topo); }
+.bio-compartilhar { display: grid; place-items: center; width: 42px; height: 42px; border: 0; border-radius: 50%; background: rgba(253, 243, 231, 0.08); color: var(--creme); cursor: pointer; transition: background-color .2s; }
+.bio-compartilhar:hover { background: rgba(253, 243, 231, 0.16); }
+.bio-compartilhar svg { width: 18px; height: 18px; }
+.bio-foto { margin: 0; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 999px 999px 26px 26px; background: var(--carvao-3); }
+.bio-foto img { width: 100%; height: 100%; object-fit: cover; }
+.bio-titulo { display: grid; gap: 14px; padding: 28px 0 24px; }
+.bio-titulo h1 { font-size: 2.8rem; line-height: 0.95; letter-spacing: -0.03em; }
+.bio-titulo h1 em { font-style: italic; font-weight: 600; color: var(--dourado); }
+.bio-titulo .rotulo b { display: none; }
+.bio-pedido { width: 100%; min-height: 58px; font-size: 1.05rem; }
+.bio-lista { margin-top: 24px; display: grid; gap: 8px; }
+.bio-lista a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; padding: 16px 20px; border-radius: 18px; background: var(--carvao-2); text-decoration: none; transition: background-color .2s, transform .2s; }
+.bio-lista a:hover { background: var(--carvao-3); transform: translateX(4px); }
+.bio-lista .n { display: none; }
+.bio-lista .t { display: grid; gap: 3px; font: 700 1.12rem/1.2 var(--serif); font-variation-settings: "SOFT" 100; }
+.bio-lista small { font: 0.84rem/1.3 var(--sans); color: var(--bege-2); }
+.bio-lista .seta { color: var(--dourado); }
+.bio-rodape { display: flex; justify-content: space-between; padding-top: 28px; font-size: 0.8rem; color: var(--bege-2); }
+.bio-aviso { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); margin: 0; padding: 12px 20px; border-radius: 999px; background: var(--creme); color: var(--carvao); font: 600 0.9rem/1 var(--sans); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+.bio-aviso.ver { opacity: 1; transform: translate(-50%, 0); }
+
+/* ======================================================================
+ * 404
+ * ====================================================================== */
+.erro { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: radial-gradient(50% 60% at 80% 50%, rgba(255, 122, 47, 0.14), transparent 70%), var(--carvao); }
+.erro main { flex: 1; display: grid; align-items: center; }
+.erro .grade { display: grid; grid-template-columns: 1.1fr 1fr; grid-template-areas: "rot fig" "h1 fig" "sub fig" "acoes fig"; align-content: center; column-gap: 72px; row-gap: 26px; padding-top: 56px; padding-bottom: 56px; }
+.erro .rotulo { grid-area: rot; justify-self: start; }
+.erro h1 { grid-area: h1; font-size: clamp(3rem, 6.4vw, 5.6rem); line-height: 0.92; letter-spacing: -0.035em; }
+.erro h1 em { font-style: italic; font-weight: 600; color: var(--dourado); }
+.erro p.sub { grid-area: sub; color: var(--bege); font-size: 1.12rem; max-width: 30em; }
+.erro .acoes { grid-area: acoes; }
+.erro figure { grid-area: fig; align-self: center; margin: 0; aspect-ratio: 4 / 4.4; overflow: hidden; border-radius: 999px 999px 30px 30px; background: var(--carvao-3); }
+.erro figure img { width: 100%; height: 100%; object-fit: cover; }
+
+/* O que é só de uma das telas */
+.so-mobile { display: none !important; }
+
+/* Caprichada: o título sai do prumo (puxado para a direita, fora da linha dos outros). */
+.rotulo-deslocado { margin-left: 2.4rem; }
+/* Lista que cabe: ocupa o espaço que sobra no card e mostra só os itens inteiros. */
+.sabores.lista-cabe { flex: 1 1 0; min-height: 0; overflow: hidden; }
+.sabores.lista-cabe.expandida { flex: none; overflow: visible; }
+.sabores li[hidden] { display: none; }
+/* Botão de texto com cara de link (Ver todos / Ver menos). */
+.seta-botao { background: none; border: 0; padding: 8px 0 0; margin-top: auto; font: inherit; text-align: left; color: var(--dourado); cursor: pointer; }
+
+/* Botão do cardápio: largura dos cards e pulsação (desliga com prefers-reduced-motion). */
+.vitrine-pe .btn { width: 100%; }
+.vitrine-pe .btn-pulsa { animation: pulsa-acao 2.4s ease-out infinite; }
+@keyframes pulsa-acao {
+  0%, 100% { box-shadow: 0 10px 24px -10px rgba(194, 0, 25, 0.8), 0 0 0 0 rgba(194, 0, 25, 0.5); }
+  70% { box-shadow: 0 10px 24px -10px rgba(194, 0, 25, 0.8), 0 0 0 18px rgba(194, 0, 25, 0); }
+}
+.rodape-aviso { flex-basis: 100%; margin: 10px 0 0; max-width: 60em; font-size: 0.8rem; color: var(--bege-2); }
+
+/* A casa: título em largura total, sem ícone nos sanfonados, texto mais encorpado e fade lento. */
+.casa-cab { grid-template-columns: 1fr; }
+.casa-cab h2 { max-width: none; }
+.casa-foto img { transition: opacity 1.4s ease-in-out, transform 3.5s ease-out; }
+.casa-lista summary::after { display: none; }
+.casa-lista .txt { font-size: 1.2rem; line-height: 1.7; max-width: 38em; }
+
+/* Indicador da troca: linha que enche em 5s no item aberto (reinicia a cada troca). */
+.casa-lista summary { position: relative; }
+.casa-progresso { position: absolute; left: 26px; right: 26px; bottom: 9px; height: 2px; overflow: hidden; border-radius: 2px; background: rgba(253, 243, 231, 0.12); }
+.casa-progresso::after { content: ""; display: block; height: 100%; background: var(--dourado); transform-origin: left center; animation: casa-enche 5s linear forwards; }
+@keyframes casa-enche { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Perguntas: título centralizado e as perguntas logo abaixo, num bloco só. */
+.perguntas { display: block; max-width: 52em; text-align: center; }
+.perguntas-cab { position: static; grid-template-columns: 1fr; gap: 0; margin: 0 0 clamp(36px, 4vw, 56px); justify-items: center; }
+.perguntas-cab .rotulo { display: block; width: max-content; margin: 0 auto 14px; transform-origin: center; }
+.perguntas .faq { text-align: left; }
+.perguntas-duvida { display: block; margin: 28px 0 0; text-align: center; transform: none; }
+
+/* Links dentro das respostas: texto curto, sublinhado e na cor de destaque. */
+.faq .resposta-link { color: var(--dourado); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Horário em formato de tabela: dia à esquerda, faixa à direita. */
+.faq-tabela { margin: 0; padding: 0 26px 24px; display: grid; gap: 10px; }
+.faq-tabela div { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 10px; border-bottom: 1px dotted rgba(253, 243, 231, 0.2); }
+.faq-tabela dt { color: var(--bege); }
+.faq-tabela dd { margin: 0; font-weight: 700; color: var(--creme); white-space: nowrap; }
+
+/* Mini mapa no cartão de endereço: o clique em qualquer ponto abre a rota no Google Maps. */
+.mini-mapa { position: relative; margin-top: 14px; height: 180px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(253, 243, 231, 0.12); }
+.mini-mapa iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+.mini-mapa-cobertura { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: flex-end; padding: 12px; text-decoration: none; }
+.mini-mapa-cta { background: var(--dourado); color: var(--carvao); font: 700 0.85rem/1 var(--sans); padding: 9px 14px; border-radius: 999px; box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.6); transition: transform .2s; }
+.mini-mapa-cobertura:hover .mini-mapa-cta { transform: translateX(3px); }
+
+/* Mini mapa dentro da resposta de "Onde fica a pizzaria?". */
+.faq-mapa { padding: 0 26px 24px; }
+.faq-mapa .mini-mapa { margin: 0; height: 220px; }
+
+/* Resposta de "Onde fica": mapa e fachada lado a lado, com recuo à esquerda. */
+.faq-mapa { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 0 26px 24px 44px; }
+.faq-mapa .mini-mapa { margin: 0; height: 240px; }
+.faq-fachada { margin: 0; height: 240px; border-radius: 16px; overflow: hidden; background: var(--carvao-3); }
+.faq-fachada img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Título da FAQ fixo no topo enquanto as perguntas rolam; fundo da seção para não sobrepor. */
+.perguntas-cab { z-index: 2; background: var(--carvao); padding: 16px 0 12px; }
+.perguntas-cab.fixo { box-sizing: border-box; }

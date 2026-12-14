@@ -1,0 +1,341 @@
+/* Tico's Pizzaria — MÓDULO MOBILE.
+ *
+ * Folha isolada: carregada só abaixo de 900px (media no <link>) e sem depender
+ * do site.css, que é só desktop. Mudou aqui, o desktop não sente — e vice-versa.
+ *
+ * Regra do módulo: o celular não é o desktop espremido. Menos texto (sai todo
+ * parágrafo de apoio), uma foto por bloco, e o que é lista vira carrossel de
+ * dedo. O objetivo de cada tela é levar ao "Peça agora".
+ *
+ * A linguagem visual é a mesma do desktop: arco do forno, canto arredondado,
+ * nota escrita à mão, papel recortado. Nenhum fio marcando margem.
+ */
+
+:root {
+  --carvao: #0d0908;
+  --carvao-2: #17100d;
+  --carvao-3: #241915;
+  --marrom: #1d130f;
+  --creme: #fdf3e7;
+  --bege: #d8bfa8;
+  --bege-2: #a8917d;
+  --papel: #f6ecdc;
+  --papel-2: #efe2cd;
+  --tinta: #2a1a14;
+  --tinta-2: #6b5446;
+  --vinho: #8f1515;
+  --acao: #c20019;
+  --dourado: #f8e000;
+  --verde: #5fd07a;
+
+  --serif: "Fraunces", "Georgia", "Iowan Old Style", serif;
+  --mao: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --g: 18px;      /* margem lateral única do módulo */
+  --topo: 60px;
+  --raio: 20px;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topo) + 4px); -webkit-text-size-adjust: 100%; overflow-x: clip; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body { margin: 0; background: var(--carvao); color: var(--creme); font: 16px/1.5 var(--sans); overflow-x: clip; -webkit-tap-highlight-color: transparent; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 700; font-variation-settings: "SOFT" 100, "WONK" 1; letter-spacing: -0.02em; }
+p { margin: 0; }
+:focus-visible { outline: 3px solid var(--dourado); outline-offset: 2px; border-radius: 4px; }
+
+/* O que é só de uma das telas */
+.so-desktop { display: none !important; }
+
+.moldura { padding: 0 var(--g); }
+.rotulo { display: inline-block; font: 600 1.3rem/1.05 var(--mao); color: var(--dourado); transform: rotate(-2deg); transform-origin: left center; }
+.papel .rotulo { color: var(--vinho); }
+
+/* ---------- Botões ---------- */
+.btn { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 20px; border-radius: 999px; font: 700 0.98rem/1 var(--sans); text-decoration: none; transition: transform .1s; }
+.btn:active { transform: scale(0.97); }
+.btn-acao { background: var(--acao); color: #fff6ea; box-shadow: 0 10px 20px -10px rgba(194, 0, 25, 0.8), inset 0 -3px 0 rgba(0, 0, 0, 0.18); }
+.btn-linha { border: 2px solid rgba(253, 243, 231, 0.28); color: var(--creme); }
+.seta { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; text-decoration: none; }
+.seta::after { content: "→"; font-weight: 400; }
+
+/* ---------- Topo ---------- */
+.topo { position: sticky; top: 0; z-index: 50; height: var(--topo); background: rgba(13, 9, 8, 0.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.topo .moldura { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+.marca { display: flex; align-items: center; gap: 9px; text-decoration: none; }
+.marca img { width: 34px; height: 34px; border-radius: 50%; }
+.marca span { font: 700 1.1rem/1 var(--serif); font-variation-settings: "SOFT" 100, "WONK" 1; }
+.nav, .topo .status { display: none; }
+.topo .btn { min-height: 40px; padding: 0 16px; font-size: 0.88rem; }
+.barra-on .topo .btn { visibility: hidden; }
+
+.status { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--bege); }
+.pulso, #pulso { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--verde); box-shadow: 0 0 0 4px rgba(95, 208, 122, .18); }
+.pulso[data-aberta="0"], #pulso[data-aberta="0"] { background: #c9603f; box-shadow: 0 0 0 4px rgba(201, 96, 63, .16); }
+
+/* ---------- Abertura: uma tela só ---------- */
+.abertura { padding: 18px 0 40px; background: radial-gradient(90% 50% at 50% 85%, rgba(255, 122, 47, 0.16), transparent 70%); }
+.abertura-grade { display: flex; flex-direction: column; gap: 26px; }
+.abertura h1 { font-size: 2.85rem; line-height: 0.94; letter-spacing: -0.035em; font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; }
+.abertura h1 .rotulo { display: block; width: max-content; max-width: 100%; margin-bottom: 14px; font-size: 1.3rem; letter-spacing: 0; }
+.abertura h1 em { font-style: italic; font-weight: 600; color: var(--dourado); }
+.abertura-sub { display: none; }                     /* parágrafo de apoio sai */
+.abertura-curta { display: block; margin-top: 14px; color: var(--bege); font-size: 0.95rem; }
+.abertura .acoes { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-top: 22px; }
+
+/* Números: uma linha de três, sem a quarta, sem fio entre eles */
+.numeros { list-style: none; margin: 22px 0 0; padding: 0; display: flex; justify-content: space-between; gap: 10px; }
+.numeros li:nth-child(4) { display: none; }
+.numeros strong { display: block; font: 700 1.45rem/1.1 var(--serif); font-variation-settings: "SOFT" 100; }
+.numeros span { display: block; font-size: 0.72rem; line-height: 1.3; color: var(--bege-2); }
+
+.abertura-arte { position: relative; }
+.arco { position: relative; margin: 0; aspect-ratio: 4 / 3.7; border-radius: 999px 999px 26px 26px; overflow: hidden; background: var(--carvao-3); box-shadow: 0 30px 60px -30px rgba(255, 122, 47, 0.45); }
+.arco img { width: 100%; height: 100%; object-fit: cover; }
+#fumaca { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.selo { position: absolute; top: -6px; right: -4px; width: 96px; height: 96px; display: grid; place-items: center; border-radius: 50%; background: var(--dourado); color: var(--carvao); transform: rotate(10deg); box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.6); }
+.selo svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: girar 22s linear infinite; }
+.selo text { font: 700 9.5px/1 var(--sans); letter-spacing: 0.08em; fill: var(--carvao); }
+.selo strong { font: 800 1.7rem/1 var(--serif); font-variation-settings: "SOFT" 100, "WONK" 1; letter-spacing: -0.03em; }
+.selo small { font-size: 0.55em; vertical-align: 0.5em; }
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* ---------- Faixa: fita vermelha atravessada ---------- */
+.faixa { position: relative; z-index: 2; margin: 0 -10px 40px; overflow: hidden; background: var(--acao); transform: rotate(-2deg); }
+.faixa-trilho { display: flex; width: max-content; animation: correr 50s linear infinite; }
+.faixa ul { display: flex; margin: 0; padding: 0; list-style: none; }
+.faixa li { display: flex; align-items: center; padding: 14px 0; font: italic 600 1.1rem/1.1 var(--serif); font-variation-settings: "SOFT" 100, "WONK" 1; color: #fff6ea; white-space: nowrap; }
+.faixa li::after { content: "✦"; margin: 0 18px; font-style: normal; font-size: 0.75rem; color: var(--dourado); }
+@keyframes correr { to { transform: translateX(-50%); } }
+
+/* ---------- Seções: só rótulo + título ---------- */
+.secao { position: relative; padding: 56px 0; }
+.secao-cab { margin-bottom: 24px; }
+.secao-cab > p { display: none; }                    /* texto de apoio sai */
+.secao-cab .rotulo { margin-bottom: 8px; }
+.secao-cab h2 { font-size: 2.2rem; line-height: 1; letter-spacing: -0.03em; }
+
+/* Papel recortado em cima e embaixo */
+.papel { z-index: 1; background: var(--papel); color: var(--tinta); }
+.papel::before, .papel::after { content: ""; position: absolute; left: 0; right: 0; height: 11px; background-size: 22px 11px; background-repeat: repeat-x; }
+.papel::before { top: -10px; background-image: radial-gradient(circle at 50% 100%, var(--papel) 10.5px, transparent 11px); }
+.papel::after { bottom: -10px; background-image: radial-gradient(circle at 50% 0, var(--papel) 10.5px, transparent 11px); }
+.papel .btn-acao { background: var(--vinho); box-shadow: 0 10px 20px -10px rgba(143, 21, 21, 0.7), inset 0 -3px 0 rgba(0, 0, 0, 0.18); }
+
+/* Carrossel de dedo, usado na vitrine e nas avaliações */
+.vitrine, .depoimentos {
+  display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+  margin: 0 calc(-1 * var(--g)); padding: 6px var(--g) 18px; scroll-padding: 0 var(--g);
+  scrollbar-width: none;
+}
+.vitrine::-webkit-scrollbar, .depoimentos::-webkit-scrollbar { display: none; }
+.vitrine > *, .depoimentos > * { flex: 0 0 80%; scroll-snap-align: start; }
+
+/* ---------- Vitrine ---------- */
+.item { display: flex; flex-direction: column; background: #fffaf2; border-radius: var(--raio); overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 16px 30px -22px rgba(42, 26, 20, 0.55); }
+.item figure { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: var(--papel-2); }
+.item figure img { width: 100%; height: 100%; object-fit: cover; }
+.item-corpo { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 18px; flex: 1; }
+.item-corpo .rotulo { font-size: 1.15rem; }
+.item h3 { font-size: 1.35rem; line-height: 1.05; }
+.item-corpo > p:not(.rotulo) { display: none; }      /* descrição sai: o título já vende */
+.item .seta { margin-top: auto; padding-top: 8px; color: var(--vinho); font-size: 0.9rem; }
+.item.destaque { background: var(--carvao); color: var(--creme); }
+.item.destaque .rotulo, .item.destaque .seta { color: var(--dourado); }
+.item.texto { background: var(--vinho); color: var(--creme); }
+.item.texto .rotulo { color: var(--dourado); }
+.item.texto .seta { color: var(--dourado); }
+.sabores { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.sabores li { display: flex; align-items: baseline; gap: 6px; font: 600 1rem/1.2 var(--serif); font-variation-settings: "SOFT" 100; }
+.sabores li::after { content: ""; flex: 1; border-bottom: 2px dotted rgba(253, 243, 231, 0.3); transform: translateY(-4px); }
+.sabores li span { display: none; }                  /* só o nome do sabor */
+.sabores-pizza li[hidden] { display: none; }
+.vitrine-pe { margin-top: 10px; }
+.vitrine-pe p { display: none; }
+
+/* ---------- A casa: título + foto, sem texto ---------- */
+.casa { display: flex; flex-direction: column-reverse; gap: 28px; }
+.casa-foto { display: none; }
+.casa-fotos { display: flex; justify-content: center; }
+.casa .polaroide { width: 62%; margin: 0; padding: 9px 9px 0; background: #fffaf2; border-radius: 4px; transform: rotate(-3deg); box-shadow: 0 20px 30px -16px rgba(0, 0, 0, 0.7); }
+.casa .polaroide img { width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; object-position: center 20%; border-radius: 2px; }
+.casa .polaroide figcaption { padding: 7px 4px 9px; font: 600 1.25rem/1 var(--mao); color: var(--tinta); text-align: center; }
+.casa-lista { display: grid; gap: 8px; }
+.casa-lista details { border-radius: 18px; background: var(--carvao-2); }
+.casa-lista summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; font: 700 1.2rem/1.2 var(--serif); font-variation-settings: "SOFT" 100, "WONK" 1; color: var(--bege); }
+.casa-lista summary::-webkit-details-marker { display: none; }
+.casa-lista summary::after { content: "+"; display: grid; place-items: center; width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%; background: rgba(253, 243, 231, 0.07); font: 400 1.15rem/1 var(--sans); }
+.casa-lista details[open] summary { color: var(--creme); }
+.casa-lista details[open] summary::after { transform: rotate(45deg); background: var(--dourado); color: var(--carvao); }
+.casa-lista .txt { padding: 0 10px 10px; }
+.casa-lista .txt p { display: none; }
+.casa-lista .txt img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+
+/* ---------- Avaliações ---------- */
+.avaliacoes { background: var(--marrom); }
+.placar { margin-bottom: 18px; }
+.placar .rotulo { margin-bottom: 8px; }
+.placar h2 { font-size: 2.2rem; line-height: 1; letter-spacing: -0.03em; }
+.placar-nota { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+.placar-nota strong { font: 800 3.4rem/0.9 var(--serif); font-variation-settings: "SOFT" 100, "WONK" 1; letter-spacing: -0.04em; color: var(--dourado); }
+.placar-nota span { font-size: 0.82rem; color: var(--bege-2); }
+.estrelas { display: flex; gap: 2px; margin-bottom: 4px; color: var(--dourado); }
+.estrelas svg { width: 16px; height: 16px; }
+.placar .barras, .placar > .seta, .placar-nota-rodape { display: none; }
+.g-review { margin: 0; padding: 16px 16px 18px; border-radius: 10px; background: #fff; color: #202124; font: 400 14px/1.5 Roboto, Arial, sans-serif; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 26px -14px rgba(0, 0, 0, 0.7); }
+.g-review figcaption { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.g-avatar { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; background: var(--cor); color: #fff; font: 500 16px/1 Roboto, Arial, sans-serif; }
+.g-quem { display: grid; gap: 1px; min-width: 0; }
+.g-quem b { font-weight: 500; font-size: 14px; }
+.g-meta { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #70757a; }
+.g-estrelas { display: flex; gap: 1px; color: #fbbc04; }
+.g-estrelas svg { width: 12px; height: 12px; }
+.g-logo { width: 18px; height: 18px; margin-left: auto; flex-shrink: 0; align-self: flex-start; }
+.g-review blockquote { margin: 0; color: #3c4043; font-size: 14px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ---------- Perguntas ---------- */
+.faq { display: grid; gap: 8px; }
+.faq details { border-radius: 16px; background: var(--carvao-2); }
+.faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; font: 600 1.02rem/1.3 var(--serif); font-variation-settings: "SOFT" 100; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; display: grid; place-items: center; width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%; background: rgba(253, 243, 231, 0.07); font: 400 1.1rem/1 var(--sans); color: var(--bege); }
+.faq details[open] summary::after { transform: rotate(45deg); background: var(--dourado); color: var(--carvao); }
+.faq details p { padding: 0 18px 18px; color: var(--bege); font-size: 0.93rem; }
+
+/* ---------- Onde estamos ---------- */
+.onde figure { margin: 0 0 -36px; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 24px; background: var(--carvao-3); }
+.onde figure img { width: 100%; height: 100%; object-fit: cover; }
+.ficha { position: relative; margin: 0 10px; padding: 22px 20px; border-radius: 22px; background: var(--carvao); color: var(--creme); display: grid; gap: 16px; box-shadow: 0 30px 40px -24px rgba(42, 26, 20, 0.7); }
+.ficha > div { display: grid; gap: 2px; }
+.ficha dt { font: 600 1.15rem/1 var(--mao); color: var(--dourado); }
+.ficha dd { margin: 0; font-size: 0.95rem; }
+.ficha dd a { text-decoration: none; border-bottom: 2px solid rgba(253, 243, 231, 0.25); }
+.ficha .horas { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; }
+.ficha .horas span:nth-child(odd) { color: var(--bege); }
+.ficha .status { margin-top: 8px; }
+.redes { display: flex; gap: 16px; }
+
+/* ---------- Chamada final ---------- */
+.final { position: relative; overflow: hidden; background: var(--acao); color: #fff6ea; }
+.final .moldura { position: relative; padding-top: 56px; padding-bottom: 210px; }
+.final-txt { position: relative; z-index: 1; display: grid; gap: 22px; }
+.final h2 { font-size: 2.35rem; line-height: 0.98; letter-spacing: -0.03em; }
+.final h2 em { font-style: italic; font-weight: 600; color: var(--dourado); }
+.final .acoes { display: grid; gap: 10px; }
+.final .btn-acao { background: var(--carvao); box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.7); }
+.final .btn-linha { border-color: rgba(255, 246, 234, 0.5); color: #fff6ea; }
+.final-pizza { position: absolute; left: 50%; bottom: -170px; width: 340px; height: 340px; margin-left: -170px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 10px rgba(0, 0, 0, 0.12); animation: girar 90s linear infinite; }
+
+.rodape { padding: 22px 0 calc(100px + env(safe-area-inset-bottom, 0px)); font-size: 0.78rem; color: var(--bege-2); }
+.rodape .moldura { display: grid; gap: 6px; }
+.rodape-marca { display: inline-flex; align-items: center; gap: 8px; }
+.rodape-marca img { width: 24px; height: 24px; border-radius: 50%; }
+.rodape a { color: var(--bege); }
+
+/* ---------- Barra fixa de pedido: pílula flutuante ---------- */
+.barra-pedido { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 60; display: flex; gap: 8px; padding: 8px; border-radius: 999px; background: rgba(23, 16, 13, 0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.8); transform: translateY(150%); transition: transform .3s; }
+.barra-pedido.on { transform: none; }
+.barra-pedido .btn { flex: 1; min-height: 48px; }
+.barra-pedido .btn-linha { flex: 0 0 auto; border-color: rgba(253, 243, 231, 0.18); }
+
+/* ======================================================================
+ * /links/ (bio do Instagram) no celular
+ * ====================================================================== */
+.bio { min-height: 100vh; min-height: 100dvh; background: radial-gradient(90% 40% at 50% 0%, rgba(255, 122, 47, 0.14), transparent 70%), var(--carvao); }
+.bio-folha { padding: 0 var(--g) calc(20px + env(safe-area-inset-bottom, 0px)); }
+.bio-cab { display: flex; align-items: center; justify-content: space-between; height: var(--topo); }
+.bio-compartilhar { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(253, 243, 231, 0.08); color: var(--creme); }
+.bio-compartilhar svg { width: 17px; height: 17px; }
+.bio-foto { margin: 0; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 999px 999px 22px 22px; background: var(--carvao-3); }
+.bio-foto img { width: 100%; height: 100%; object-fit: cover; }
+.bio-titulo { display: grid; gap: 10px; padding: 22px 0 20px; }
+.bio-titulo h1 { font-size: 2.4rem; line-height: 0.95; letter-spacing: -0.03em; }
+.bio-titulo h1 em { font-style: italic; font-weight: 600; color: var(--dourado); }
+.bio-titulo .rotulo b { display: none; }
+.bio-pedido { width: 100%; min-height: 56px; }
+.bio-lista { margin-top: 18px; display: grid; gap: 8px; }
+.bio-lista a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; padding: 14px 18px; border-radius: 16px; background: var(--carvao-2); text-decoration: none; }
+.bio-lista a:active { background: var(--carvao-3); }
+.bio-lista .n { display: none; }
+.bio-lista .t { display: grid; gap: 2px; font: 700 1.05rem/1.2 var(--serif); font-variation-settings: "SOFT" 100; }
+.bio-lista small { font: 0.78rem/1.3 var(--sans); color: var(--bege-2); }
+.bio-lista .seta { color: var(--dourado); }
+.bio-rodape { display: flex; justify-content: space-between; padding-top: 20px; font-size: 0.75rem; color: var(--bege-2); }
+.bio-aviso { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); margin: 0; padding: 12px 18px; border-radius: 999px; background: var(--creme); color: var(--carvao); font: 600 0.85rem/1 var(--sans); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+.bio-aviso.ver { opacity: 1; transform: translate(-50%, 0); }
+
+/* ======================================================================
+ * 404 no celular
+ * ====================================================================== */
+.erro { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.erro main { flex: 1; }
+.erro .grade { padding-top: 28px; padding-bottom: 32px; display: grid; gap: 18px; }
+.erro .rotulo { justify-self: start; }
+.erro h1 { font-size: 2.6rem; line-height: 0.95; letter-spacing: -0.03em; }
+.erro h1 em { font-style: italic; font-weight: 600; color: var(--dourado); }
+.erro p.sub { display: none; }
+.erro .acoes { display: grid; gap: 10px; }
+.erro figure { margin: 8px 0 0; aspect-ratio: 4 / 3.4; overflow: hidden; border-radius: 999px 999px 22px 22px; }
+.erro figure img { width: 100%; height: 100%; object-fit: cover; }
+.erro .rodape { padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+
+/* Print tem a altura do próprio texto: sem esticar até o mais alto. */
+.depoimentos { align-items: flex-start; }
+
+/* Caprichada: título fora do prumo também no celular. */
+.rotulo-deslocado { margin-left: 1.2rem; }
+/* No celular o card cresce com o conteúdo: a lista inteira cabe, sem corte. */
+.sabores.lista-cabe { flex: none; overflow: visible; }
+.sabores li[hidden] { display: none; }
+.seta-botao { background: none; border: 0; padding: 6px 0 0; font: inherit; text-align: left; color: var(--dourado); cursor: pointer; }
+
+/* Botão do cardápio: largura dos cards e pulsação (desliga com prefers-reduced-motion). */
+.vitrine-pe .btn { width: 100%; }
+.vitrine-pe .btn-pulsa { animation: pulsa-acao 2.4s ease-out infinite; }
+@keyframes pulsa-acao {
+  0%, 100% { box-shadow: 0 10px 24px -10px rgba(194, 0, 25, 0.8), 0 0 0 0 rgba(194, 0, 25, 0.5); }
+  70% { box-shadow: 0 10px 24px -10px rgba(194, 0, 25, 0.8), 0 0 0 16px rgba(194, 0, 25, 0); }
+}
+.rodape-aviso { margin: 8px 0 0; font-size: 0.74rem; color: var(--bege-2); }
+
+/* A casa: sem ícone nos sanfonados. */
+.casa-lista summary::after { display: none; }
+
+/* Indicador da troca no celular. */
+.casa-lista summary { position: relative; }
+.casa-progresso { position: absolute; left: 18px; right: 18px; bottom: 6px; height: 2px; overflow: hidden; border-radius: 2px; background: rgba(253, 243, 231, 0.12); }
+.casa-progresso::after { content: ""; display: block; height: 100%; background: var(--dourado); transform-origin: left center; animation: casa-enche 5s linear forwards; }
+@keyframes casa-enche { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Links dentro das respostas: texto curto, sublinhado e na cor de destaque. */
+.faq .resposta-link { color: var(--dourado); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Horário em formato de tabela no celular. */
+.faq-tabela { margin: 0; padding: 0 18px 18px; display: grid; gap: 8px; font-size: 0.93rem; }
+.faq-tabela div { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: 1px dotted rgba(253, 243, 231, 0.2); }
+.faq-tabela dt { color: var(--bege); }
+.faq-tabela dd { margin: 0; font-weight: 700; color: var(--creme); white-space: nowrap; }
+
+/* Mini mapa no cartão de endereço, no celular. */
+.mini-mapa { position: relative; margin-top: 12px; height: 150px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(253, 243, 231, 0.12); }
+.mini-mapa iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+.mini-mapa-cobertura { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: flex-end; padding: 10px; text-decoration: none; }
+.mini-mapa-cta { background: var(--dourado); color: var(--carvao); font: 700 0.8rem/1 var(--sans); padding: 8px 12px; border-radius: 999px; }
+
+/* Mini mapa dentro da resposta de "Onde fica a pizzaria?", no celular. */
+.faq-mapa { padding: 0 18px 18px; }
+.faq-mapa .mini-mapa { margin: 0; height: 170px; }
+
+/* Resposta de "Onde fica", no celular: mapa e fachada empilhados. */
+.faq-mapa { display: grid; grid-template-columns: 1fr; gap: 10px; padding: 0 18px 18px 22px; }
+.faq-mapa .mini-mapa { margin: 0; height: 170px; }
+.faq-fachada { margin: 0; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: var(--carvao-3); }
+.faq-fachada img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Título da FAQ fixo no topo enquanto as perguntas rolam, no celular. */
+.perguntas-cab { z-index: 2; background: var(--carvao); padding: 12px 0 10px; }
+.perguntas-cab.fixo { box-sizing: border-box; }

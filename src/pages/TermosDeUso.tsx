@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { ArrowLeft } from "lucide-react";
-import logo from "@/assets/logo-impacto-telecom.svg";
+import logo from "@/assets/logo-ticos.webp";
 
 const TermosDeUso = () => {
   const navigate = useNavigate();

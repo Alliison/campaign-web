@@ -1,13 +1,16 @@
 import {useRef, useState} from 'react';
-import {pickWeightedPrize, RoletaPrize} from '@/lib/roleta.ts';
+import {RoletaPrize} from '@/lib/roleta.ts';
 
 interface RoletaProps {
     prizes: RoletaPrize[];
     disabled?: boolean;
     spinDurationMs?: number;
-    // Chamado quando a roleta para. Hoje o sorteio é feito no front; quando houver API,
-    // o resultado deve vir do backend e ser passado aqui.
+    // Pede o giro ao servidor, que decide o prêmio. A roleta só anima até o segmento devolvido.
+    girar: () => Promise<RoletaPrize>;
+    // Chamado quando a animação termina.
     onResult?: (prize: RoletaPrize) => void;
+    // Chamado se o servidor recusar o giro (ex.: já girou, código expirado).
+    onErro?: (erro: unknown) => void;
 }
 
 const SIZE = 360;
@@ -33,7 +36,7 @@ const defaultColor = (index: number) =>
 const textColor = (index: number) =>
     index % 2 === 0 ? 'hsl(var(--accent-foreground))' : 'hsl(var(--foreground))';
 
-const Roleta = ({prizes, disabled = false, spinDurationMs = 5000, onResult}: RoletaProps) => {
+const Roleta = ({prizes, disabled = false, spinDurationMs = 5000, girar, onResult, onErro}: RoletaProps) => {
     const count = prizes.length;
     const slice = 360 / count;
     const [rotation, setRotation] = useState(0);
@@ -41,11 +44,25 @@ const Roleta = ({prizes, disabled = false, spinDurationMs = 5000, onResult}: Rol
     const [transitionMs, setTransitionMs] = useState(0);
     const rotationRef = useRef(0);
 
-    const spin = () => {
+    const spin = async () => {
         if (spinning || disabled || count === 0) return;
+        setSpinning(true);
 
-        const winner = pickWeightedPrize(prizes);
-        const index = prizes.indexOf(winner);
+        let winner: RoletaPrize;
+        try {
+            winner = await girar();
+        } catch (erro) {
+            setSpinning(false);
+            onErro?.(erro);
+            return;
+        }
+
+        const index = prizes.findIndex((p) => p.id === winner.id);
+        if (index < 0) {
+            setSpinning(false);
+            onErro?.(new Error(`Prêmio desconhecido: ${winner.id}`));
+            return;
+        }
 
         // Ângulo final que coloca o centro do segmento vencedor embaixo do ponteiro (topo),
         // com um deslocamento aleatório dentro do segmento para parecer natural.
@@ -59,7 +76,6 @@ const Roleta = ({prizes, disabled = false, spinDurationMs = 5000, onResult}: Rol
         rotationRef.current = next;
         setTransitionMs(spinDurationMs);
         setRotation(next);
-        setSpinning(true);
 
         window.setTimeout(() => {
             setSpinning(false);
@@ -117,7 +133,7 @@ const Roleta = ({prizes, disabled = false, spinDurationMs = 5000, onResult}: Rol
 
             <button
                 type="button"
-                onClick={spin}
+                onClick={() => void spin()}
                 disabled={disabled || spinning || count === 0}
                 className="rounded-full bg-accent px-10 py-3 text-lg font-bold text-accent-foreground transition-opacity disabled:opacity-50"
             >
