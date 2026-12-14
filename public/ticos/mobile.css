@@ -72,7 +72,8 @@ p { margin: 0; }
 .marca span { font: 700 1.1rem/1 var(--serif); font-variation-settings: "SOFT" 100, "WONK" 1; }
 .nav, .topo .status { display: none; }
 .topo .btn { min-height: 40px; padding: 0 16px; font-size: 0.88rem; }
-.barra-on .topo .btn { visibility: hidden; }
+/* No celular o pedido fica embaixo (zona do polegar), não no topo. */
+.topo .btn { display: none; }
 
 .status { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--bege); }
 .pulso, #pulso { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--verde); box-shadow: 0 0 0 4px rgba(95, 208, 122, .18); }
@@ -86,7 +87,11 @@ p { margin: 0; }
 .abertura h1 em { font-style: italic; font-weight: 600; color: var(--dourado); }
 .abertura-sub { display: none; }                     /* parágrafo de apoio sai */
 .abertura-curta { display: block; margin-top: 14px; color: var(--bege); font-size: 0.95rem; }
-.abertura .acoes { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-top: 22px; }
+.abertura .acoes { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 22px; margin-bottom: 14px; }
+/* Hero no celular: uma mensagem, uma ação, uma foto. */
+.abertura .btn-linha, .abertura-curta, .abertura .numeros { display: none; }
+/* A ação do pedido fica só na barra de baixo, que já está sempre visível. */
+.abertura .acoes { display: none; }
 
 /* Números: uma linha de três, sem a quarta, sem fio entre eles */
 .numeros { list-style: none; margin: 22px 0 0; padding: 0; display: flex; justify-content: space-between; gap: 10px; }
@@ -114,7 +119,7 @@ p { margin: 0; }
 @keyframes correr { to { transform: translateX(-50%); } }
 
 /* ---------- Seções: só rótulo + título ---------- */
-.secao { position: relative; padding: 56px 0; }
+.secao { position: relative; padding: 40px 0; }
 .secao-cab { margin-bottom: 24px; }
 .secao-cab > p { display: none; }                    /* texto de apoio sai */
 .secao-cab .rotulo { margin-bottom: 8px; }
@@ -135,6 +140,11 @@ p { margin: 0; }
 }
 .vitrine::-webkit-scrollbar, .depoimentos::-webkit-scrollbar { display: none; }
 .vitrine > *, .depoimentos > * { flex: 0 0 80%; scroll-snap-align: start; }
+.vitrine { align-items: flex-start; }
+/* Sabores dentro da vitrine: duas colunas, sem linha pontilhada, para a lista caber sem virar coluna longa. */
+.vitrine .sabores { grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+.vitrine .sabores li { font-size: 0.95rem; }
+.vitrine .sabores li::after { display: none; }
 
 /* ---------- Vitrine ---------- */
 .item { display: flex; flex-direction: column; background: #fffaf2; border-radius: var(--raio); overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 16px 30px -22px rgba(42, 26, 20, 0.55); }
@@ -229,6 +239,8 @@ p { margin: 0; }
 .final .acoes { display: grid; gap: 10px; }
 .final .btn-acao { background: var(--carvao); box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.7); }
 .final .btn-linha { border-color: rgba(255, 246, 234, 0.5); color: #fff6ea; }
+/* A barra fixa já traz o WhatsApp: na chamada final fica só o cardápio. */
+.final .btn-linha { display: none; }
 .final-pizza { position: absolute; left: 50%; bottom: -170px; width: 340px; height: 340px; margin-left: -170px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 10px rgba(0, 0, 0, 0.12); animation: girar 90s linear infinite; }
 
 .rodape { padding: 22px 0 calc(100px + env(safe-area-inset-bottom, 0px)); font-size: 0.78rem; color: var(--bege-2); }
@@ -238,7 +250,7 @@ p { margin: 0; }
 .rodape a { color: var(--bege); }
 
 /* ---------- Barra fixa de pedido: pílula flutuante ---------- */
-.barra-pedido { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 60; display: flex; gap: 8px; padding: 8px; border-radius: 999px; background: rgba(23, 16, 13, 0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.8); transform: translateY(150%); transition: transform .3s; }
+.barra-pedido { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 60; display: flex; gap: 8px; padding: 8px; border-radius: 999px; background: rgba(23, 16, 13, 0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.8); }
 .barra-pedido.on { transform: none; }
 .barra-pedido .btn { flex: 1; min-height: 48px; }
 .barra-pedido .btn-linha { flex: 0 0 auto; border-color: rgba(253, 243, 231, 0.18); }
@@ -326,10 +338,6 @@ p { margin: 0; }
 .mini-mapa iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
 .mini-mapa-cobertura { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: flex-end; padding: 10px; text-decoration: none; }
 .mini-mapa-cta { background: var(--dourado); color: var(--carvao); font: 700 0.8rem/1 var(--sans); padding: 8px 12px; border-radius: 999px; }
-
-/* Mini mapa dentro da resposta de "Onde fica a pizzaria?", no celular. */
-.faq-mapa { padding: 0 18px 18px; }
-.faq-mapa .mini-mapa { margin: 0; height: 170px; }
 
 /* Resposta de "Onde fica", no celular: mapa e fachada empilhados. */
 .faq-mapa { display: grid; grid-template-columns: 1fr; gap: 10px; padding: 0 18px 18px 22px; }

@@ -1,0 +1,181 @@
+/* Home no celular — estrutura própria (HomeMobile.tsx). Só carrega abaixo de 900px.
+ * Mobile first: tudo nasce em uma coluna; o grid só entra onde a leitura pede (ficha, lista de sabores).
+ * Cores e fontes vêm de mobile.css (:root). */
+
+:root {
+  --m-gutter: 18px;
+  --m-raio: 20px;
+  --m-barra-h: 64px;
+}
+
+/* ---------- Base ---------- */
+/* Contêiner da home: nada que esteja inclinado (faixa, selo) pode criar rolagem lateral no Safari do iPhone. */
+.m-app { width: 100%; max-width: 100vw; overflow-x: hidden; overflow-x: clip; }
+.m-rotulo { display: inline-block; font: 600 1.3rem/1.05 var(--mao); color: var(--dourado); transform: rotate(-2deg); transform-origin: left center; }
+.m-rotulo-topo { display: inline-block; align-self: flex-start; margin: 0; font-size: 1.7rem; line-height: 1; padding: 6px 16px 8px; border-radius: 999px; background: var(--dourado); color: var(--carvao); transform: rotate(-2deg); }
+.m-tela { display: flex; flex-direction: column; min-height: calc(100vh - 56px); min-height: calc(100svh - 56px); padding-bottom: 76px; }
+.m-cab { display: grid; gap: 10px; margin-bottom: 22px; }
+.m-cab h2, .m-h2 { margin: 0; font: 700 2.1rem/1.02 var(--serif); font-variation-settings: "SOFT" 100, "WONK" 1; letter-spacing: -0.03em; }
+.m-secao { position: relative; padding: 44px var(--m-gutter); }
+.m-papel { background: var(--papel); color: var(--tinta); }
+.m-papel .m-rotulo { color: var(--vinho); }
+.m-escuro { background: var(--marrom); }
+.m-link { color: var(--dourado); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.m-link-linha { display: inline-block; margin-top: 14px; color: var(--dourado); font-weight: 600; }
+.m-links-escuro { display: flex; flex-wrap: nowrap; gap: 10px; margin-top: 16px; }
+.m-links-escuro a { flex: 1 1 0; text-align: center; padding: 11px 10px; }
+.m-btn-amarelo { display: inline-block; padding: 11px 18px; border: 2px solid var(--dourado); border-radius: 999px; color: var(--dourado); font-weight: 700; text-decoration: none; }
+.m-btn-amarelo-cheio { background: var(--dourado); color: var(--carvao); }
+.m-papel .m-link-linha { color: var(--vinho); }
+
+.m-btn { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 20px; border-radius: 999px; font: 700 1rem/1 var(--sans); text-decoration: none; }
+.m-btn-acao { background: var(--acao); color: #fff6ea; box-shadow: 0 10px 22px -12px rgba(194, 0, 25, 0.9), inset 0 -3px 0 rgba(0, 0, 0, 0.18); }
+.m-btn-linha { border: 2px solid rgba(253, 243, 231, 0.22); color: var(--creme); }
+.m-btn-escuro { margin-top: 22px; width: 100%; background: var(--carvao); color: var(--creme); }
+.m-btn-largo { width: 100%; margin-top: 22px; }
+.m-pulsa { animation: m-pulso 2.4s ease-out infinite; }
+
+/* ---------- Topo ---------- */
+.m-topo { display: flex; align-items: center; height: 56px; padding: 0 var(--m-gutter); background: var(--carvao); }
+.m-marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--creme); }
+.m-marca img { width: 32px; height: 32px; border-radius: 22.37%; }
+.m-marca span { font: 700 1.1rem/1 var(--serif); font-variation-settings: "SOFT" 100, "WONK" 1; }
+
+/* ---------- Abertura: uma manchete, uma foto ---------- */
+.m-abertura { display: flex; flex-direction: column; flex: 1; padding: 16px var(--m-gutter) 0; }
+.m-abertura h1 { margin: 14px 0 0; font: 700 min(2.2rem, 9.2vw)/1 var(--serif); white-space: nowrap; transform: rotate(-2deg); transform-origin: left center; font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; letter-spacing: -0.035em; }
+.m-abertura h1 em { font-style: italic; font-weight: 600; color: var(--dourado); }
+.m-arco-wrap { position: relative; margin: auto 0; }
+.m-arco { position: relative; margin: 0; aspect-ratio: 4 / 3.7; border-radius: 999px 999px 26px 26px; overflow: hidden; background: var(--carvao-3); box-shadow: 0 30px 60px -30px rgba(255, 122, 47, 0.45); }
+.m-arco img { width: 100%; height: 100%; object-fit: cover; }
+.m-selo { position: absolute; top: -12px; right: -6px; margin: 0; width: 84px; height: 84px; display: grid; place-content: center; justify-items: center; border-radius: 50%; background: var(--dourado); color: var(--carvao); transform: rotate(8deg); box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.6); }
+.m-selo strong { font: 800 1.45rem/1 var(--serif); letter-spacing: -0.02em; }
+.m-selo span { font: 700 0.62rem/1.1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* ---------- Faixa de frases ---------- */
+.m-faixa { position: relative; z-index: 2; margin: auto -10px 0; overflow: hidden; background: var(--acao); transform: rotate(-1.5deg); }
+.m-faixa-trilho { display: flex; width: max-content; animation: m-correr 45s linear infinite; }
+.m-faixa-trilho span { padding: 14px 0; white-space: nowrap; font: italic 600 1.05rem/1.1 var(--serif); font-variation-settings: "SOFT" 100, "WONK" 1; color: #fff6ea; }
+.m-faixa-trilho span::after { content: "✦"; margin: 0 18px; font-style: normal; font-size: 0.7rem; color: var(--dourado); }
+
+/* ---------- Grades e pilhas: tudo visível sem gesto escondido ---------- */
+.m-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.m-grade .m-card img { aspect-ratio: 1 / 1; }
+.m-grade .m-card-txt { padding: 12px 12px 14px; }
+.m-grade .m-card-txt strong { font-size: 1.05rem; }
+.m-grade .m-card-lista { grid-column: 1 / -1; }
+.m-empilha { display: grid; gap: 12px; }
+
+/* ---------- Cardápio ---------- */
+.m-card { display: flex; flex-direction: column; border-radius: var(--m-raio); overflow: hidden; background: #fffaf2; color: var(--tinta); text-decoration: none; box-shadow: 0 16px 30px -22px rgba(42, 26, 20, 0.55); }
+.m-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.m-card-txt { display: grid; gap: 4px; padding: 14px 16px 16px; }
+.m-card-txt em { font: 600 1.1rem/1.1 var(--mao); color: var(--vinho); font-style: normal; }
+.m-card-txt strong { font: 700 1.25rem/1.15 var(--serif); font-variation-settings: "SOFT" 100; }
+.m-card-lista { padding: 18px 16px 18px; }
+.m-card-lista .m-card-txt { padding: 0 0 12px; }
+.m-card-escuro { background: var(--carvao); color: var(--creme); }
+.m-card-escuro .m-card-txt em { color: var(--dourado); }
+.m-cab .m-uma-linha { white-space: nowrap; font-size: min(2.6rem, 9.9vw); }
+.m-card-caprichada .m-card-txt { text-align: center; padding: 0 0 16px; }
+.m-card-caprichada .m-card-txt em { font-size: 1.6rem; line-height: 1.15; }
+.m-card-caprichada .m-lista { font-size: 1.05rem; }
+.m-card-esfihas .m-card-txt { text-align: center; padding: 0 0 16px; }
+.m-card-esfihas .m-card-txt em { font-size: 1.6rem; line-height: 1.15; }
+.m-card-esfihas .m-lista { font-size: 1.05rem; }
+.m-card-vinho { background: var(--vinho); color: var(--creme); }
+.m-card-vinho .m-card-txt em { color: var(--dourado); }
+.m-lista { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; font: 600 0.95rem/1.2 var(--serif); font-variation-settings: "SOFT" 100; }
+
+/* ---------- A casa ---------- */
+.m-casa-titulo { min-height: 5rem; margin-top: 16px; display: flex; align-items: flex-end; }
+.m-casa-titulo-txt { margin: 0; font: 600 2.2rem/1.1 var(--mao); color: var(--dourado); animation: m-entra 0.5s ease both; }
+.m-casa-foto { position: relative; margin: 18px 0 0; aspect-ratio: 4 / 3; border-radius: 24px; overflow: hidden; background: var(--carvao-3); }
+.m-casa-foto img { width: 100%; height: 100%; object-fit: cover; animation: m-entra 0.6s ease both; }
+.m-progresso { position: absolute; left: 16px; right: 16px; bottom: 12px; height: 3px; border-radius: 3px; overflow: hidden; background: rgba(253, 243, 231, 0.18); }
+.m-progresso::after { content: ""; display: block; height: 100%; background: var(--dourado); transform-origin: left center; animation: m-enche 5s linear forwards; }
+.m-casa-texto { margin: 16px 0 0; color: var(--bege); font-size: 1rem; line-height: 1.6; }
+
+/* ---------- Avaliações ---------- */
+#avaliacoes .m-h2 { text-align: center; }
+.m-nota-grande { display: grid; justify-items: center; text-align: center; gap: 6px; margin: 20px 0 22px; padding: 20px 18px 18px; border-radius: 22px; border: 1px solid rgba(248, 224, 0, 0.3); background: rgba(248, 224, 0, 0.06); }
+.m-nota-grande strong { font: 800 6.4rem/0.82 var(--serif); letter-spacing: -0.05em; color: var(--dourado); }
+.m-nota-grande .m-estrelas { font-size: 1.5rem; letter-spacing: 4px; }
+.m-av-janela { overflow: hidden; border-radius: 14px; }
+.m-av-trilho { display: flex; transition: transform 0.6s ease; }
+.m-av-trilho > .m-review { flex: 0 0 100%; box-sizing: border-box; margin: 0; }
+.m-av-pontos { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+.m-av-pontos span { width: 8px; height: 8px; border-radius: 999px; background: rgba(253, 243, 231, 0.25); transition: width 0.3s ease, background 0.3s ease; }
+.m-av-pontos span.on { width: 22px; background: var(--dourado); }
+.m-estrelas { color: var(--dourado); letter-spacing: 2px; font-size: 1rem; }
+.m-review { margin: 0; display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 14px; background: #fff; color: #202124; font: 400 0.95rem/1.5 Roboto, Arial, sans-serif; box-shadow: 0 14px 26px -14px rgba(0, 0, 0, 0.7); }
+.m-review figcaption { display: flex; align-items: center; gap: 10px; }
+.m-review figcaption span { display: grid; gap: 2px; }
+.m-review b { font-weight: 500; font-size: 0.95rem; }
+.m-review small { font-size: 0.78rem; color: #70757a; }
+.m-avatar { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; color: #fff; font: 500 1rem/1 Roboto, Arial, sans-serif; }
+.m-review blockquote { margin: 0; color: #3c4043; line-height: 1.5; }
+
+/* ---------- Perguntas ---------- */
+.m-faq { display: grid; gap: 8px; }
+.m-faq details { border-radius: 16px; background: var(--carvao-2); }
+.m-faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; font: 600 1.05rem/1.3 var(--serif); font-variation-settings: "SOFT" 100; }
+.m-faq summary::-webkit-details-marker { display: none; }
+.m-faq summary::after { content: "+"; display: grid; place-items: center; width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%; background: rgba(253, 243, 231, 0.08); font: 400 1.1rem/1 var(--sans); color: var(--bege); }
+.m-faq details[open] summary::after { transform: rotate(45deg); background: var(--dourado); color: var(--carvao); }
+.m-faq-corpo { padding: 0 18px 18px; color: var(--bege); font-size: 0.95rem; line-height: 1.6; }
+.m-faq-corpo p { margin: 0; }
+.m-tabela { margin: 0; display: grid; gap: 8px; }
+.m-tabela div { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: 1px dotted rgba(253, 243, 231, 0.2); }
+.m-tabela dt { color: var(--bege); }
+.m-tabela dd { margin: 0; font-weight: 700; color: var(--creme); white-space: nowrap; }
+.m-faq-mapa { display: grid; gap: 10px; margin-top: 14px; }
+.m-faq-mapa figure { margin: 0; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; }
+.m-faq-mapa img { width: 100%; height: 100%; object-fit: cover; }
+.m-mapa { position: relative; height: 170px; border-radius: 14px; overflow: hidden; }
+.m-mapa iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+.m-mapa a { position: absolute; right: 10px; bottom: 10px; padding: 9px 14px; border-radius: 999px; background: var(--dourado); color: var(--carvao); font: 700 0.85rem/1 var(--sans); text-decoration: none; }
+.m-duvida { margin: 18px 0 0; text-align: right; color: var(--bege); font-size: 0.95rem; }
+.m-duvida a { color: var(--dourado); font-weight: 600; }
+
+/* ---------- Onde estamos ---------- */
+.m-onde-foto { margin: 0 calc(-1 * var(--m-gutter)); aspect-ratio: 16 / 10; overflow: hidden; }
+.m-onde-foto img { width: 100%; height: 100%; object-fit: cover; }
+.m-ficha { display: grid; gap: 0; margin: 22px 0 0; padding: 0; color: var(--tinta); }
+.m-ficha > div { display: grid; gap: 8px; padding: 18px 0; border-top: 1px solid rgba(42, 26, 20, 0.14); }
+.m-ficha > div:first-child { border-top: 0; padding-top: 0; }
+.m-ficha dt { font: 600 1.2rem/1 var(--mao); color: var(--vinho); }
+.m-ficha dd { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--tinta-2); }
+.m-ficha .m-link-linha { margin-top: 2px; color: var(--vinho); border-bottom: 0; justify-self: end; }
+.m-horas { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; }
+.m-horas span { color: var(--tinta-2); }
+.m-horas b { font-weight: 700; }
+.m-status { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.88rem; color: var(--tinta-2); }
+.m-pulso { width: 8px; height: 8px; border-radius: 50%; background: #c9603f; box-shadow: 0 0 0 4px rgba(201, 96, 63, .16); }
+.m-pulso[data-aberta="1"] { background: #2e9e55; box-shadow: 0 0 0 4px rgba(46, 158, 85, .18); }
+
+/* ---------- Chamada final ---------- */
+.m-final { padding: 52px var(--m-gutter) 60px; background: var(--acao); color: #fff6ea; }
+.m-final h2 { margin: 0; font: 700 2.3rem/1 var(--serif); font-variation-settings: "SOFT" 100; letter-spacing: -0.03em; }
+.m-final h2 em { display: block; margin-top: 6px; font-style: italic; font-weight: 600; color: var(--dourado); }
+
+/* ---------- Rodapé e barra fixa ---------- */
+.m-rodape { display: grid; gap: 8px; padding: 26px var(--m-gutter) calc(96px + env(safe-area-inset-bottom, 0px)); font-size: 0.78rem; color: var(--bege-2); background: var(--carvao); }
+.m-rodape p { margin: 0; text-align: center; }
+.m-barra { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 60; display: flex; gap: 8px; padding: 8px; border-radius: 999px; background: rgba(23, 16, 13, 0.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.8); }
+.m-barra .m-btn { flex: 1; min-height: 48px; }
+.m-barra .m-btn-linha { flex: 0 0 auto; padding: 0 18px; border-color: rgba(253, 243, 231, 0.18); }
+
+/* Faixa de proteção embaixo: a barra de endereço do Safari (Liquid Glass) flutua sobre a página.
+ * O degradê sólido impede que o texto apareça borrado e tingido por trás do vidro. */
+.m-fundo-seguro { position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; height: calc(104px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(to bottom, rgba(13, 9, 8, 0) 0%, rgba(13, 9, 8, 0.92) 38%, var(--carvao) 70%); pointer-events: none; }
+
+/* ---------- Movimento ---------- */
+@keyframes m-correr { to { transform: translateX(-50%); } }
+@keyframes m-enche { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes m-entra { from { opacity: 0.4; } to { opacity: 1; } }
+@keyframes m-pulso { 0%, 100% { box-shadow: 0 10px 22px -12px rgba(194, 0, 25, 0.9), 0 0 0 0 rgba(194, 0, 25, 0.5); } 70% { box-shadow: 0 10px 22px -12px rgba(194, 0, 25, 0.9), 0 0 0 16px rgba(194, 0, 25, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .m-faixa-trilho, .m-pulsa, .m-casa-foto img, .m-progresso::after { animation: none; }
+  .m-av-trilho { transition: none; }
+}

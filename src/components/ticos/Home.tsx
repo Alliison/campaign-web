@@ -711,8 +711,8 @@ const OndeEstamos = () => {
                             </dd>
                         </div>
                         <div>
-                            <dt>Redes</dt>
-                            <dd className="redes">
+                            <dt className="so-desktop">Redes</dt>
+                            <dd className="redes so-desktop">
                                 {REDES.map((r) => (
                                     <a key={r.nome} href={r.url} target="_blank" rel="noopener">
                                         {r.nome}
@@ -756,6 +756,18 @@ const ChamadaFinal = () => (
             />
         </div>
     </section>
+);
+
+// Barra de pedido fixa embaixo, na zona do polegar, sempre visível no celular.
+const BarraPedido = () => (
+    <div className="barra-pedido">
+        <a className="btn btn-acao" href={ANOTA_URL} target="_blank" rel="noopener">
+            Peça agora
+        </a>
+        <a className="btn btn-linha" href={WHATSAPP_URL} target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp">
+            WhatsApp
+        </a>
+    </div>
 );
 
 const Home = () => {
@@ -820,14 +832,7 @@ const Home = () => {
                 </div>
             </footer>
 
-            <div className="barra-pedido">
-                <a className="btn btn-acao" href={ANOTA_URL} target="_blank" rel="noopener">
-                    Peça agora
-                </a>
-                <a className="btn btn-linha" href={WHATSAPP_URL} target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp">
-                    WhatsApp
-                </a>
-            </div>
+            <BarraPedido/>
         </>
     );
 };
