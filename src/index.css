@@ -64,3 +64,7 @@ All colors MUST be HSL.
     @apply bg-background text-foreground;
   }
 }
+
+/* Logo da Tico's como ícone de app: quadrado com cantos arredondados; canto contínuo no iPhone. */
+.logo-app { width: auto; border-radius: 22.37%; }
+.logo-app.logo-ios { corner-shape: squircle; }

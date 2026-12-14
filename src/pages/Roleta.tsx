@@ -5,6 +5,9 @@ import {ROLETA_PRIZES, RoletaPrize} from '@/lib/roleta.ts';
 import {PULAR_VERIFICACAO_EMAIL, roletaApi} from '@/lib/roletaApi.ts';
 import logo from '@/assets/logo-ticos.webp';
 
+// No iPhone o ícone usa o canto contínuo (squircle) dos ícones do sistema Apple.
+const ehIphone = typeof navigator !== 'undefined' && /iPhone|iPod/.test(navigator.userAgent);
+
 type Etapa = 'dados' | 'codigo' | 'girar' | 'premio';
 
 const soDigitos = (valor: string) => valor.replace(/\D/g, '');
@@ -91,7 +94,7 @@ const RoletaPage = () => {
 
     return (
         <div className="min-h-screen bg-background text-foreground flex flex-col items-center justify-center gap-8 p-6">
-            <img src={logo} alt="Tico's Pizzaria" className="h-12"/>
+            <img src={logo} alt="Tico's Pizzaria" className={`h-12 logo-app${ehIphone ? ' logo-ios' : ''}`}/>
 
             <div className="text-center">
                 <h1 className="text-3xl md:text-4xl font-bold">

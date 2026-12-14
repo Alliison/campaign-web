@@ -67,7 +67,8 @@ p { margin: 0; }
 .topo { position: sticky; top: 0; z-index: 50; height: var(--topo); background: rgba(13, 9, 8, 0.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 .topo .moldura { height: 100%; display: flex; align-items: center; justify-content: space-between; }
 .marca { display: flex; align-items: center; gap: 9px; text-decoration: none; }
-.marca img { width: 34px; height: 34px; border-radius: 50%; }
+.marca img { width: 34px; height: 34px; border-radius: 22.37%; }
+.marca img.marca-ios { border-radius: 22.37%; corner-shape: squircle; }
 .marca span { font: 700 1.1rem/1 var(--serif); font-variation-settings: "SOFT" 100, "WONK" 1; }
 .nav, .topo .status { display: none; }
 .topo .btn { min-height: 40px; padding: 0 16px; font-size: 0.88rem; }

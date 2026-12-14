@@ -21,6 +21,9 @@ import {
 import {estadoDaLoja} from '@/lib/horario.ts';
 import logo from '@/assets/logo-ticos.webp';
 
+// No iPhone o ícone usa o canto contínuo (squircle) dos ícones do sistema Apple.
+const ehIphone = typeof navigator !== 'undefined' && /iPhone|iPod/.test(navigator.userAgent);
+
 // Estado de abertura ao vivo, atualizado a cada minuto (como o horario.js).
 function useEstadoLoja() {
     const [estado, setEstado] = useState(() => estadoDaLoja());
@@ -91,14 +94,10 @@ const Abertura = () => {
             <div className="moldura abertura-grade">
                 <div className="abertura-txt">
                     <h1>
-                        <span className="rotulo">Pizzaria e esfiharia em Atibaia · forno a lenha</span>
+                        <span className="rotulo">A Melhor Pizzaria e Esfiharia em Atibaia</span>
                         A pizza que você <em>confia</em>
                     </h1>
-                    <p className="abertura-sub">
-                        Massa que descansa, forno a lenha e recheio até a borda. Venha ao salão em Alvinópolis ou peça
-                        pizza delivery com entrega própria pelos bairros de Atibaia.
-                    </p>
-                    <p className="so-mobile abertura-curta">Forno a lenha · salão em Alvinópolis · delivery</p>
+                    <p className="so-mobile abertura-curta">Salão em Alvinópolis · delivery</p>
                     <div className="acoes">
                         <a className="btn btn-acao" href={ANOTA_URL} target="_blank" rel="noopener">
                             Ver cardápio e pedir
@@ -775,7 +774,7 @@ const Home = () => {
             <header className="topo">
                 <div className="moldura">
                     <a className="marca" href="#inicio" aria-label="Tico's Pizzaria, início">
-                        <img src={logo} alt="" width={34} height={34}/>
+                        <img src={logo} alt="" width={34} height={34} className={ehIphone ? 'marca-ios' : undefined}/>
                         <span>Tico's Pizzaria</span>
                     </a>
                     <nav className="nav" aria-label="Seções">
