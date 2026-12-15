@@ -276,13 +276,13 @@ const Cardapio = () => {
                     <a className="item destaque" href={ANOTA_URL} target="_blank" rel="noopener">
                         <figure>
                             <img
-                                src="/ticos/assets/fotos/pizza-parma-800.webp"
-                                srcSet="/ticos/assets/fotos/pizza-parma-800.webp 800w, /ticos/assets/fotos/pizza-parma-1600.webp 1600w"
+                                src="/ticos/assets/fotos/bank-081-800.jpg"
+                                srcSet="/ticos/assets/fotos/bank-081-800.jpg 800w, /ticos/assets/fotos/bank-081-1600.jpg 1600w"
                                 sizes="(min-width:900px) 62vw, 80vw"
                                 width={800}
                                 height={530}
                                 loading="lazy"
-                                alt="Pizza Parma com rúcula, tomate seco e presunto parma"
+                                alt="Pizza da casa, pronta para a mesa"
                             />
                         </figure>
                         <div className="item-corpo">
@@ -299,11 +299,11 @@ const Cardapio = () => {
                     <a className="item" href={ANOTA_URL} target="_blank" rel="noopener">
                         <figure>
                             <img
-                                src="/ticos/assets/fotos/pizza-forno-lenha-800.webp"
+                                src="/ticos/assets/fotos/bank-112-800.jpg"
                                 width={800}
                                 height={600}
                                 loading="lazy"
-                                alt="Pizza na pá, pronta para a mesa"
+                                alt="Pizza da casa, pronta para a mesa"
                             />
                         </figure>
                         <div className="item-corpo">

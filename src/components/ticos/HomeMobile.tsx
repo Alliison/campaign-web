@@ -280,11 +280,11 @@ const HomeMobile = () => {
                     <div className="m-grade">
                         <a className="m-card" href={ANOTA_URL} target="_blank" rel="noopener">
                             <img
-                                src="/ticos/assets/fotos/pizza-parma-800.webp"
+                                src="/ticos/assets/fotos/bank-081-800.jpg"
                                 width={800}
                                 height={530}
                                 loading="lazy"
-                                alt="Pizza Parma com rúcula e tomate seco"
+                                alt="Pizza da casa, pronta para a mesa"
                             />
                             <span className="m-card-txt">
                                 <em>Os tops da Tico's</em>
@@ -293,11 +293,11 @@ const HomeMobile = () => {
                         </a>
                         <a className="m-card" href={ANOTA_URL} target="_blank" rel="noopener">
                             <img
-                                src="/ticos/assets/fotos/pizza-forno-lenha-800.webp"
+                                src="/ticos/assets/fotos/bank-112-800.jpg"
                                 width={800}
                                 height={600}
                                 loading="lazy"
-                                alt="Pizza na pá, pronta para a mesa"
+                                alt="Pizza da casa, pronta para a mesa"
                             />
                             <span className="m-card-txt">
                                 <em>Mais pedidas</em>

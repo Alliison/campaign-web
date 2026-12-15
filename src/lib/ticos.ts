@@ -119,12 +119,12 @@ export const ESFIHAS = [
 export const CASA_ITENS = [
     {
         titulo: 'Uma história em cada pizza',
-        foto: '/ticos/assets/fotos/pizza-forno-lenha-800.webp',
+        foto: '/ticos/assets/fotos/bank-129-800.jpg',
         texto: 'Cada pizza da casa começa com uma pergunta: que história ela vai contar? Um sabor de infância, uma noite com os amigos, um encontro de família que merece ser lembrado. Cada combinação é pensada para lembrar alguma coisa, e a pizza que chega à mesa costuma ser a história que o cliente pediu, com o recheio até a borda e a massa que descansa antes de abrir.',
     },
     {
         titulo: 'Bordas que viram assunto',
-        foto: '/ticos/assets/fotos/calzone-forno-800.webp',
+        foto: '/ticos/assets/fotos/bank-068-800.jpg',
         texto: 'Borda esfiha, borda medalhão, borda recheada em gomos. São diversos formatos, e cada um tem o seu fã. Muita gente chega à pizzaria pensando só na borda e acaba pedindo a pizza inteira. Quando o recheio chega até a borda, a casca deixa de ser só casca e passa a fazer parte da história que você está comendo.',
     },
     {
