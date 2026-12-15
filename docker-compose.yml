@@ -1,0 +1,31 @@
+name: ticos-backend
+
+services:
+  api:
+    build: .
+    env_file: .env
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  # Banco local para desenvolvimento e testes. Em produção o DATABASE_URL
+  # aponta para a VM do Postgres e este serviço não sobe.
+  db:
+    image: postgres:16-alpine
+    profiles: ["db-local"]
+    environment:
+      POSTGRES_USER: ticos
+      POSTGRES_PASSWORD: ticos
+      POSTGRES_DB: ticos
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ticos"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  pgdata:
