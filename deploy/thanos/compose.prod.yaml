@@ -1,0 +1,19 @@
+# Deploy no thanos (stack IA). Copiar para ~/roleta-api/ junto com o código e um .env.
+# Rede "stack-database" é interna (internal=true): não publica portas nem tem saída
+# para a internet. Por isso o serviço também entra na rede padrão, que faz o publish
+# no IP do Tailscale e dá acesso à internet para a API da MailerSend.
+name: roleta-api
+
+services:
+  api:
+    build: .
+    env_file: .env
+    ports:
+      - "100.97.123.78:8200:8000"
+    networks: [default, stack-database]
+    restart: unless-stopped
+
+networks:
+  stack-database:
+    external: true
+    name: stack-ia_stack-database

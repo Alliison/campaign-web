@@ -38,6 +38,13 @@ docker compose run --rm -e TEST_DATABASE_URL=postgresql+psycopg://ticos:ticos@db
 
 Testes sem banco (`tests/test_unit.py`) rodam mesmo sem `TEST_DATABASE_URL`.
 
+## Deploy no thanos
+
+- Banco: database `roleta` (e `roleta_test` para os testes) no `postgres-stack-ia`, com o role `roleta`. Não fica publicado.
+- API: `~/roleta-api` no thanos, com `deploy/thanos/compose.prod.yaml`. Publicada só no IP do Tailscale (`100.97.123.78:8200`).
+- Testes no servidor: `docker compose -f compose.prod.yaml run --rm api pytest -q`.
+- O `.env` do servidor fica com permissão 600 e nunca vai para o git.
+
 ## Variáveis de ambiente
 
 | Variável | Para que serve |
