@@ -42,7 +42,7 @@ if (tela && tela.getContext && !parado) {
     freq: 0.15 + Math.random() * 0.35,
     vida: 0,
     duracao: 7 + Math.random() * 9,
-    op: 0.05 + Math.random() * 0.07,
+    op: 0.16 + Math.random() * 0.2,
   });
 
   function medir() {
@@ -87,7 +87,7 @@ if (tela && tela.getContext && !parado) {
 
       const g = ctx.createRadialGradient(x, p.y, 0, x, p.y, raio);
       g.addColorStop(0, `rgba(255, 226, 190, ${alpha})`);
-      g.addColorStop(0.45, `rgba(232, 160, 92, ${alpha * 0.35})`);
+      g.addColorStop(0.45, `rgba(232, 160, 92, ${alpha * 0.6})`);
       g.addColorStop(1, 'rgba(232, 160, 92, 0)');
       ctx.fillStyle = g;
       ctx.beginPath();

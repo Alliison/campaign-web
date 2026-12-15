@@ -7,7 +7,7 @@ export const WHATSAPP_DUVIDA_URL = 'https://wa.me/5511913542015?text=Ol%C3%A1!%2
 export const TELEFONE_HREF = 'tel:+551144113420';
 export const MAPS_URL = 'https://maps.app.goo.gl/iUYuMEG6FjeNR9Qe9';
 // Coordenadas da loja: alimentam o mini mapa (embed sem chave de API) e a rota.
-export const LOJA_LAT_LNG = '-23.127846,-46.568392';
+const LOJA_LAT_LNG = '-23.127846,-46.568392';
 export const MAPA_EMBED_URL = `https://www.google.com/maps?q=${LOJA_LAT_LNG}&z=16&hl=pt-BR&output=embed`;
 export const ROTA_URL = `https://www.google.com/maps/dir/?api=1&destination=${LOJA_LAT_LNG}&travelmode=driving`;
 export const AVALIACOES_URL =

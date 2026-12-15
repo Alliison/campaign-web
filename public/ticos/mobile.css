@@ -85,7 +85,6 @@ p { margin: 0; }
 .abertura h1 { font-size: 2.85rem; line-height: 0.94; letter-spacing: -0.035em; font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; }
 .abertura h1 .rotulo { display: block; width: max-content; max-width: 100%; margin-bottom: 14px; font-size: 1.3rem; letter-spacing: 0; }
 .abertura h1 em { font-style: italic; font-weight: 600; color: var(--dourado); }
-.abertura-sub { display: none; }                     /* parágrafo de apoio sai */
 .abertura-curta { display: block; margin-top: 14px; color: var(--bege); font-size: 0.95rem; }
 .abertura .acoes { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 22px; margin-bottom: 14px; }
 /* Hero no celular: uma mensagem, uma ação, uma foto. */
@@ -102,7 +101,6 @@ p { margin: 0; }
 .abertura-arte { position: relative; }
 .arco { position: relative; margin: 0; aspect-ratio: 4 / 3.7; border-radius: 999px 999px 26px 26px; overflow: hidden; background: var(--carvao-3); box-shadow: 0 30px 60px -30px rgba(255, 122, 47, 0.45); }
 .arco img { width: 100%; height: 100%; object-fit: cover; }
-#fumaca { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .selo { position: absolute; top: -6px; right: -4px; width: 96px; height: 96px; display: grid; place-items: center; border-radius: 50%; background: var(--dourado); color: var(--carvao); transform: rotate(10deg); box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.6); }
 .selo svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: girar 22s linear infinite; }
 .selo text { font: 700 9.5px/1 var(--sans); letter-spacing: 0.08em; fill: var(--carvao); }
@@ -196,15 +194,13 @@ p { margin: 0; }
 .placar-nota span { font-size: 0.82rem; color: var(--bege-2); }
 .estrelas { display: flex; gap: 2px; margin-bottom: 4px; color: var(--dourado); }
 .estrelas svg { width: 16px; height: 16px; }
-.placar .barras, .placar > .seta, .placar-nota-rodape { display: none; }
+.placar .barras, .placar > .seta { display: none; }
 .g-review { margin: 0; padding: 16px 16px 18px; border-radius: 10px; background: #fff; color: #202124; font: 400 14px/1.5 Roboto, Arial, sans-serif; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 26px -14px rgba(0, 0, 0, 0.7); }
 .g-review figcaption { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
 .g-avatar { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; background: var(--cor); color: #fff; font: 500 16px/1 Roboto, Arial, sans-serif; }
 .g-quem { display: grid; gap: 1px; min-width: 0; }
 .g-quem b { font-weight: 500; font-size: 14px; }
 .g-meta { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #70757a; }
-.g-estrelas { display: flex; gap: 1px; color: #fbbc04; }
-.g-estrelas svg { width: 12px; height: 12px; }
 .g-logo { width: 18px; height: 18px; margin-left: auto; flex-shrink: 0; align-self: flex-start; }
 .g-review blockquote { margin: 0; color: #3c4043; font-size: 14px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
 
@@ -258,43 +254,6 @@ p { margin: 0; }
 /* ======================================================================
  * /links/ (bio do Instagram) no celular
  * ====================================================================== */
-.bio { min-height: 100vh; min-height: 100dvh; background: radial-gradient(90% 40% at 50% 0%, rgba(255, 122, 47, 0.14), transparent 70%), var(--carvao); }
-.bio-folha { padding: 0 var(--g) calc(20px + env(safe-area-inset-bottom, 0px)); }
-.bio-cab { display: flex; align-items: center; justify-content: space-between; height: var(--topo); }
-.bio-compartilhar { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(253, 243, 231, 0.08); color: var(--creme); }
-.bio-compartilhar svg { width: 17px; height: 17px; }
-.bio-foto { margin: 0; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 999px 999px 22px 22px; background: var(--carvao-3); }
-.bio-foto img { width: 100%; height: 100%; object-fit: cover; }
-.bio-titulo { display: grid; gap: 10px; padding: 22px 0 20px; }
-.bio-titulo h1 { font-size: 2.4rem; line-height: 0.95; letter-spacing: -0.03em; }
-.bio-titulo h1 em { font-style: italic; font-weight: 600; color: var(--dourado); }
-.bio-titulo .rotulo b { display: none; }
-.bio-pedido { width: 100%; min-height: 56px; }
-.bio-lista { margin-top: 18px; display: grid; gap: 8px; }
-.bio-lista a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; padding: 14px 18px; border-radius: 16px; background: var(--carvao-2); text-decoration: none; }
-.bio-lista a:active { background: var(--carvao-3); }
-.bio-lista .n { display: none; }
-.bio-lista .t { display: grid; gap: 2px; font: 700 1.05rem/1.2 var(--serif); font-variation-settings: "SOFT" 100; }
-.bio-lista small { font: 0.78rem/1.3 var(--sans); color: var(--bege-2); }
-.bio-lista .seta { color: var(--dourado); }
-.bio-rodape { display: flex; justify-content: space-between; padding-top: 20px; font-size: 0.75rem; color: var(--bege-2); }
-.bio-aviso { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); margin: 0; padding: 12px 18px; border-radius: 999px; background: var(--creme); color: var(--carvao); font: 600 0.85rem/1 var(--sans); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
-.bio-aviso.ver { opacity: 1; transform: translate(-50%, 0); }
-
-/* ======================================================================
- * 404 no celular
- * ====================================================================== */
-.erro { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
-.erro main { flex: 1; }
-.erro .grade { padding-top: 28px; padding-bottom: 32px; display: grid; gap: 18px; }
-.erro .rotulo { justify-self: start; }
-.erro h1 { font-size: 2.6rem; line-height: 0.95; letter-spacing: -0.03em; }
-.erro h1 em { font-style: italic; font-weight: 600; color: var(--dourado); }
-.erro p.sub { display: none; }
-.erro .acoes { display: grid; gap: 10px; }
-.erro figure { margin: 8px 0 0; aspect-ratio: 4 / 3.4; overflow: hidden; border-radius: 999px 999px 22px 22px; }
-.erro figure img { width: 100%; height: 100%; object-fit: cover; }
-.erro .rodape { padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
 
 /* Print tem a altura do próprio texto: sem esticar até o mais alto. */
 .depoimentos { align-items: flex-start; }

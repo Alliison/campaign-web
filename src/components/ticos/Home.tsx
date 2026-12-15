@@ -129,12 +129,12 @@ const Abertura = () => {
                 <div className="abertura-arte">
                     <figure className="arco">
                         <img
-                            src="/ticos/assets/fotos/forno-lenha-pizzas-1600.webp"
-                            srcSet="/ticos/assets/fotos/forno-lenha-pizzas-800.webp 800w, /ticos/assets/fotos/forno-lenha-pizzas-1600.webp 1600w"
+                            src="/ticos/assets/fotos/pizza-prosciutto-1200.jpg"
+                            srcSet="/ticos/assets/fotos/pizza-prosciutto-800.jpg 800w, /ticos/assets/fotos/pizza-prosciutto-1200.jpg 1200w"
                             sizes="(min-width:900px) 46vw, 100vw"
                             width={1600}
                             height={1200}
-                            alt="Pizzas assando no forno a lenha da Tico's"
+                            alt="Pizzas quentes da Tico's"
                             fetchPriority="high"
                         />
                         <canvas id="fumaca" aria-hidden="true"/>
@@ -303,7 +303,7 @@ const Cardapio = () => {
                                 width={800}
                                 height={600}
                                 loading="lazy"
-                                alt="Pizza na pá, em frente ao forno a lenha"
+                                alt="Pizza na pá, pronta para a mesa"
                             />
                         </figure>
                         <div className="item-corpo">

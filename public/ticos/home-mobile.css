@@ -64,7 +64,6 @@
 .m-grade .m-card-txt { padding: 12px 12px 14px; }
 .m-grade .m-card-txt strong { font-size: 1.05rem; }
 .m-grade .m-card-lista { grid-column: 1 / -1; }
-.m-empilha { display: grid; gap: 12px; }
 
 /* ---------- Cardápio ---------- */
 .m-card { display: flex; flex-direction: column; border-radius: var(--m-raio); overflow: hidden; background: #fffaf2; color: var(--tinta); text-decoration: none; box-shadow: 0 16px 30px -22px rgba(42, 26, 20, 0.55); }
