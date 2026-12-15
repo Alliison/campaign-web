@@ -144,6 +144,8 @@ p { margin: 0; }
 .secao-cab .rotulo { margin-bottom: 14px; font-size: 1.9rem; }
 .secao-cab h2 { font-size: clamp(2.6rem, 4.6vw, 4.2rem); line-height: 0.98; letter-spacing: -0.03em; font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; }
 .secao-cab > p { color: var(--bege); max-width: 30em; font-size: 1.1rem; }
+#cardapio .secao-cab { grid-template-columns: 1fr; }
+#cardapio .secao-cab h2 { white-space: nowrap; }
 
 /* Papel: borda recortada em cima e embaixo, como folha de bloco. */
 .papel { z-index: 1; background: var(--papel); color: var(--tinta); }
@@ -169,14 +171,15 @@ p { margin: 0; }
 .item .seta { margin-top: auto; padding-top: 8px; color: var(--vinho); font-size: 0.95rem; }
 
 /* O destaque ocupa duas colunas, com o texto sobre a foto. */
-.item.destaque { grid-column: span 2; background: var(--carvao); color: var(--creme); }
-.item.destaque figure { position: absolute; inset: 0; aspect-ratio: auto; }
-.item.destaque figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(13, 9, 8, 0.9) 5%, rgba(13, 9, 8, 0.25) 50%, transparent 75%); }
-.item.destaque .item-corpo { position: relative; justify-content: flex-end; padding: 36px; min-height: 480px; }
+.item.destaque { grid-column: span 2; background: var(--carvao); color: var(--creme); border-radius: 999px 999px 22px 22px; overflow: hidden; }
+.item.destaque figure { position: relative; aspect-ratio: 2 / 1; margin: 0; }
+.item.destaque figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, var(--carvao) 100%); }
+.item.destaque .item-corpo { position: relative; justify-content: flex-start; padding: 0 36px 40px; margin-top: -110px; }
 .item.destaque .rotulo { color: var(--dourado); }
 .item.destaque h3 { font-size: 2.6rem; line-height: 0.98; }
 .item.destaque p:not(.rotulo) { color: var(--bege); font-size: 1.02rem; max-width: 26em; }
 .item.destaque .seta { margin-top: 10px; color: var(--dourado); flex-grow: 0; }
+#cardapio .item .seta { align-self: flex-end; }
 
 /* O último atravessa a largura: foto de um lado, texto do outro. */
 .item.largo { grid-column: 1 / -1; flex-direction: row; }

@@ -276,13 +276,13 @@ const Cardapio = () => {
                     <a className="item destaque" href={ANOTA_URL} target="_blank" rel="noopener">
                         <figure>
                             <img
-                                src="/ticos/assets/fotos/bank-081-800.jpg"
-                                srcSet="/ticos/assets/fotos/bank-081-800.jpg 800w, /ticos/assets/fotos/bank-081-1600.jpg 1600w"
+                                src="/ticos/assets/fotos/tops-800.jpg"
+                                srcSet="/ticos/assets/fotos/tops-800.jpg 800w, /ticos/assets/fotos/tops-1060.jpg 1060w"
                                 sizes="(min-width:900px) 62vw, 80vw"
                                 width={800}
-                                height={530}
+                                height={400}
                                 loading="lazy"
-                                alt="Pizza da casa, pronta para a mesa"
+                                alt="Pizza com pimenta biquinho"
                             />
                         </figure>
                         <div className="item-corpo">

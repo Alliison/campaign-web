@@ -124,7 +124,7 @@ export const CASA_ITENS = [
     },
     {
         titulo: 'Bordas que viram assunto',
-        foto: '/ticos/assets/fotos/bank-068-800.jpg',
+        foto: '/ticos/assets/fotos/bank-003-800.jpg',
         texto: 'Borda esfiha, borda medalhão, borda recheada em gomos. São diversos formatos, e cada um tem o seu fã. Muita gente chega à pizzaria pensando só na borda e acaba pedindo a pizza inteira. Quando o recheio chega até a borda, a casca deixa de ser só casca e passa a fazer parte da história que você está comendo.',
     },
     {
