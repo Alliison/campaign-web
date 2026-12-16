@@ -8,13 +8,14 @@ class Premio(NamedTuple):
     gera_cupom: bool
 
 
-# PESOS SÃO PLACEHOLDER. Confirmar com o cliente antes de ir para produção.
+# Chances iguais por enquanto (cliente pediu assim). Todo giro ganha um prêmio com cupom.
+# Ordem = ordem das fatias na roleta (ver front: src/lib/roleta.ts).
 PREMIOS = (
-    Premio("promocode-1", 40, True),
-    Premio("promocode-2", 25, True),
-    Premio("promocode-5", 10, True),
-    Premio("desconto", 15, True),
-    Premio("nada", 10, False),
+    Premio("borda-gratis", 20, True),
+    Premio("entrega-gratis", 20, True),
+    Premio("desconto-5", 20, True),
+    Premio("desconto-10", 20, True),
+    Premio("desconto-15", 20, True),
 )
 
 _rng = secrets.SystemRandom()

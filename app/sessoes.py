@@ -19,12 +19,15 @@ def criar_sessao_roleta(conn, cliente_id: int) -> str:
 
 
 def sessao_roleta_valida(conn, bruto: str):
+    """Valida a sessão e renova o prazo a cada uso (o cliente só perde a sessão após ficar parado pelo TTL)."""
     return conn.execute(
         text("""
-            select id, cliente_id from sessoes_roleta
-            where token_hash = :h and expira_em > now()
+            update sessoes_roleta
+               set expira_em = now() + make_interval(mins => :ttl)
+             where token_hash = :h and expira_em > now()
+            returning id, cliente_id
         """),
-        {"h": hash_segredo(bruto)},
+        {"h": hash_segredo(bruto), "ttl": settings.sessao_roleta_ttl_minutes},
     ).mappings().first()
 
 
