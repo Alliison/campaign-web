@@ -2,9 +2,10 @@
 // (por padrão, /api/roleta no mesmo domínio, via proxy do servidor).
 //
 // Contrato (ver também o backend, quando existir):
-//   POST {base}/codigo     {nome, telefone, email}        -> 202 (código enviado por e-mail)
-//   POST {base}/verificar  {telefone, codigo}             -> {token}
-//   POST {base}/girar      {token}                        -> {premioId}
+//   POST {base}/codigo     {nome, telefone, email}  -> 202 (código enviado por e-mail)
+//   POST {base}/verificar  {telefone, codigo}       -> {token}  (token = JWT de sessão)
+//   POST {base}/estado     {token}                  -> {nome, saldo}  (front usa saldo como giros)
+//   POST {base}/girar      {token}                  -> {premioId, cupom?: {token, expiraEm}}
 // Erros: resposta não-2xx com corpo {mensagem}.
 
 const BASE = (import.meta.env.VITE_ROLETA_API_URL as string | undefined) ?? '/api/roleta';
@@ -17,11 +18,15 @@ export class RoletaApiError extends Error {
     }
 }
 
-async function post<T>(caminho: string, corpo: unknown): Promise<T> {
+async function pedir<T>(metodo: 'GET' | 'POST', caminho: string, opcoes: { token?: string; corpo?: unknown } = {}): Promise<T> {
+    const cabecalhos: Record<string, string> = {Accept: 'application/json'};
+    if (opcoes.corpo !== undefined) cabecalhos['Content-Type'] = 'application/json';
+    if (opcoes.token) cabecalhos.Authorization = `Bearer ${opcoes.token}`;
+
     const res = await fetch(`${BASE}${caminho}`, {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json', Accept: 'application/json'},
-        body: JSON.stringify(corpo),
+        method: metodo,
+        headers: cabecalhos,
+        body: opcoes.corpo !== undefined ? JSON.stringify(opcoes.corpo) : undefined,
     });
 
     let dados: unknown = null;
@@ -44,17 +49,19 @@ export interface DadosParticipante {
     email: string;
 }
 
-// Modo de teste local: VITE_ROLETA_SKIP_EMAIL=true pula a etapa do código de e-mail e
-// simula o giro no navegador. Desligado por padrão; nunca deve ir para produção.
-export const PULAR_VERIFICACAO_EMAIL = import.meta.env.VITE_ROLETA_SKIP_EMAIL === 'true';
+// Chave da API da roleta. Desligada por padrão (VITE_ROLETA_API_ATIVA=false): não pede nem valida
+// o código de e-mail, e o giro é simulado no navegador. Para usar o backend real, defina
+// VITE_ROLETA_API_ATIVA=true no .env (ou no ambiente de build).
+export const ROLETA_API_ATIVA = import.meta.env.VITE_ROLETA_API_ATIVA === 'true';
 
 // Pesos só para o modo de teste (o servidor real decide com a base de pedidos).
+// Chances iguais, como no backend (app/premios.py).
 const PESOS_TESTE: Record<string, number> = {
-    'promocode-1': 40,
-    'promocode-2': 25,
-    'promocode-5': 10,
-    desconto: 15,
-    nada: 10,
+    'borda-gratis': 20,
+    'entrega-gratis': 20,
+    'desconto-5': 20,
+    'desconto-10': 20,
+    'desconto-15': 20,
 };
 
 function sortearTeste(): string {
@@ -64,18 +71,49 @@ function sortearTeste(): string {
         cursor -= peso;
         if (cursor < 0) return id;
     }
-    return 'nada';
+    return Object.keys(PESOS_TESTE)[0];
 }
+
+// Cupom devolvido pelo /girar quando o prêmio gera cupom. O token (5 caracteres) identifica o prêmio no caixa.
+export interface CupomRoleta {
+    token: string;
+    expiraEm: string; // ISO 8601
+}
+
+export interface ResultadoGiro {
+    premioId: string;
+    cupom?: CupomRoleta;
+}
+
+// Cupom de teste (modo sem backend).
+export const CUPOM_TESTE: CupomRoleta = {token: 'TESTE', expiraEm: new Date(Date.now() + 7 * 24 * 3600 * 1000).toISOString()};
+
+// JWT de teste (sem assinatura). O servidor real emite o token de verdade.
+const b64url = (obj: unknown) => btoa(JSON.stringify(obj)).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
+export const TOKEN_TESTE = `${b64url({alg: 'none', typ: 'JWT'})}.${b64url({sub: 'teste-local'})}.`;
+
+// Giros do cliente no modo de teste. O servidor real guarda isso junto ao telefone.
+let girosTeste = 3;
 
 export const roletaApi = {
     solicitarCodigo: (dados: DadosParticipante) =>
-        PULAR_VERIFICACAO_EMAIL ? Promise.resolve() : post<void>('/codigo', dados),
-    verificarCodigo: (telefone: string, codigo: string) =>
-        PULAR_VERIFICACAO_EMAIL
-            ? Promise.resolve({token: 'teste-local'})
-            : post<{ token: string }>('/verificar', {telefone, codigo}),
-    girar: (token: string) =>
-        PULAR_VERIFICACAO_EMAIL
-            ? Promise.resolve({premioId: sortearTeste()})
-            : post<{ premioId: string }>('/girar', {token}),
+        ROLETA_API_ATIVA ? pedir<void>('POST', '/codigo', {corpo: dados}) : Promise.resolve(),
+    verificarCodigo: (telefone: string, codigo: string) => {
+        if (ROLETA_API_ATIVA) return pedir<{ token: string }>('POST', '/verificar', {corpo: {telefone, codigo}});
+        girosTeste = 3;
+        return Promise.resolve({token: TOKEN_TESTE});
+    },
+    // O backend lê o token de sessão no corpo (não no cabeçalho) e o saldo vem como `saldo` em /estado.
+    me: (token: string): Promise<{ giros: number }> => {
+        if (ROLETA_API_ATIVA)
+            return pedir<{ nome: string; saldo: number }>('POST', '/estado', {corpo: {token}}).then((r) => ({giros: r.saldo}));
+        return Promise.resolve({giros: girosTeste});
+    },
+    girar: (token: string): Promise<ResultadoGiro> => {
+        if (ROLETA_API_ATIVA) return pedir<ResultadoGiro>('POST', '/girar', {corpo: {token}});
+        girosTeste = Math.max(0, girosTeste - 1);
+        const premioId = sortearTeste();
+        // Todo prêmio gera cupom; no modo de teste ele vem com o token de teste.
+        return Promise.resolve({premioId, cupom: CUPOM_TESTE});
+    },
 };

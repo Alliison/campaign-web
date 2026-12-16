@@ -24,3 +24,5 @@ dist-ssr
 *.sw?
 
 yarn.lock
+# Envio de e-mail de teste (chave local, nunca versionar)
+.env.email

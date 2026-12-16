@@ -68,3 +68,18 @@ All colors MUST be HSL.
 /* Logo da Tico's como ícone de app: quadrado com cantos arredondados; canto contínuo no iPhone. */
 .logo-app { width: auto; border-radius: 22.37%; }
 .logo-app.logo-ios { corner-shape: squircle; }
+
+@keyframes apresentacao-pulso {
+    0%, 100% { box-shadow: 0 10px 24px -10px rgba(194, 0, 25, 0.8), 0 0 0 0 rgba(248, 224, 0, 0.9), 0 0 0 rgba(248, 224, 0, 0); }
+    50% { box-shadow: 0 10px 24px -10px rgba(194, 0, 25, 0.8), 0 0 0 14px rgba(248, 224, 0, 0), 0 0 30px 4px rgba(248, 224, 0, 0.55); }
+}
+
+/* Confete da tela de prêmio (componente Celebracao). */
+@keyframes confete-cair {
+    0% { transform: translate3d(0, -12vh, 0) rotate(0deg); opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translate3d(calc(var(--deriva, 0px)), 110vh, 0) rotate(720deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .celebracao { display: none; }
+}
