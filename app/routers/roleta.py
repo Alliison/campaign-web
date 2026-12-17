@@ -2,6 +2,7 @@
 
 import hmac
 import ipaddress
+import logging
 import re
 from typing import Literal
 
@@ -23,6 +24,8 @@ from app.mail import EnvioEmailErro, enviar_codigo
 from app.premios import sortear
 from app.sessoes import criar_sessao_roleta, sessao_roleta_valida
 from app.telefone import normalizar_telefone
+
+_log = logging.getLogger("roleta")
 from app.tokens import gerar_codigo, hash_segredo
 
 router = APIRouter(prefix="/api/roleta", tags=["roleta"])
@@ -77,7 +80,9 @@ def pedir_codigo(body: CodigoIn):
     if settings.verificar_email:
         try:
             enviar_codigo(email=email, nome=body.nome.strip(), codigo=codigo)
-        except EnvioEmailErro:
+        except EnvioEmailErro as exc:
+            # Só o motivo técnico (status do MailerSend ou tipo de falha): sem e-mail nem código.
+            _log.warning("envio do código de verificação falhou: %s", exc)
             return recusa(502, "Não foi possível enviar o código agora. Tente de novo.")
     return Response(status_code=202)
 
