@@ -93,6 +93,42 @@ export interface BonusAdmin {
     motivo: string;
 }
 
+export interface Localizacao {
+    latitude?: number;
+    longitude?: number;
+    precisao_m?: number;
+    geo_status: 'ok' | 'negada' | 'indisponivel';
+}
+
+// Pede a localização ao navegador. Sem permissão ou sem resposta, devolve negada/indisponivel e segue.
+export function pedirLocalizacao(): Promise<Localizacao> {
+    return new Promise((resolve) => {
+        if (typeof navigator === 'undefined' || !navigator.geolocation) return resolve({geo_status: 'indisponivel'});
+        navigator.geolocation.getCurrentPosition(
+            (p) => resolve({latitude: p.coords.latitude, longitude: p.coords.longitude, precisao_m: Math.round(p.coords.accuracy), geo_status: 'ok'}),
+            (err) => resolve({geo_status: err.code === 1 ? 'negada' : 'indisponivel'}),
+            {enableHighAccuracy: true, timeout: 8000, maximumAge: 60000},
+        );
+    });
+}
+
+export interface AcessoRoleta {
+    criadoEm: string;
+    ip: string | null;
+    userAgent: string | null;
+    latitude: number | null;
+    longitude: number | null;
+    precisaoM: number | null;
+    distanciaLojaM: number | null;
+    geoStatus: 'ok' | 'negada' | 'indisponivel';
+}
+
+export interface DetalheAcessos {
+    cliente: {id: number; nome: string; telefone: string};
+    logins: string[];
+    acessos: AcessoRoleta[];
+}
+
 export interface ClienteAdmin {
     id: number;
     nome: string;
@@ -101,6 +137,10 @@ export interface ClienteAdmin {
     origem: string;
     criadoEm: string; // ISO 8601
     giros: number | null;
+    logins: number;
+    ultimoLogin: string | null;
+    acessos: number;
+    ultimoAcesso: string | null;
 }
 
 export interface ResultadoGiro {
@@ -132,6 +172,15 @@ export const roletaApi = {
         if (ROLETA_API_ATIVA) return pedir<{ clientes: ClienteAdmin[] }>('GET', '/admin/clientes', {token});
         return Promise.resolve({clientes: []});
     },
+    // Registra um carregamento da roleta (IP e aparelho são lidos pelo servidor). Nunca bloqueia a tela.
+    registrarEntrada: (token: string | null, loc: Localizacao): Promise<void> => {
+        if (ROLETA_API_ATIVA) return pedir<void>('POST', '/entrada', {corpo: {token: token ?? undefined, ...loc}});
+        return Promise.resolve();
+    },
+    detalheClienteAdmin: (token: string, clienteId: number): Promise<DetalheAcessos> => {
+        if (ROLETA_API_ATIVA) return pedir<DetalheAcessos>('GET', `/admin/clientes/${clienteId}/acessos`, {token});
+        return Promise.resolve({cliente: {id: clienteId, nome: '', telefone: ''}, logins: [], acessos: []});
+    },
     cadastrarClienteAdmin: (token: string, dados: NovoClienteAdmin): Promise<{ id: number; giros: number | null }> => {
         if (ROLETA_API_ATIVA) return pedir<{ id: number; giros: number | null }>('POST', '/admin/clientes', {token, corpo: dados});
         return Promise.resolve({id: 0, giros: dados.giros});
@@ -146,8 +195,8 @@ export const roletaApi = {
             return pedir<{ nome: string; saldo: number }>('POST', '/estado', {corpo: {token}}).then((r) => ({giros: r.saldo}));
         return Promise.resolve({giros: girosTeste});
     },
-    girar: (token: string): Promise<ResultadoGiro> => {
-        if (ROLETA_API_ATIVA) return pedir<ResultadoGiro>('POST', '/girar', {corpo: {token}});
+    girar: (token: string, loc?: Localizacao): Promise<ResultadoGiro> => {
+        if (ROLETA_API_ATIVA) return pedir<ResultadoGiro>('POST', '/girar', {corpo: {token, ...loc}});
         girosTeste = Math.max(0, girosTeste - 1);
         const premioId = sortearTeste();
         // Todo prêmio gera cupom; no modo de teste ele vem com o token de teste.

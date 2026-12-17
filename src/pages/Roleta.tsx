@@ -4,9 +4,10 @@ import Roleta from '@/components/Roleta';
 import ApresentacaoRoleta from '@/components/ApresentacaoRoleta';
 import Celebracao from '@/components/Celebracao';
 import PainelAdmin from '@/components/PainelAdmin';
+import {SESSAO_DEV} from '@/lib/devSessao.ts';
 import {apresentacaoJaVista, marcarApresentacaoVista} from '@/lib/apresentacaoRoleta.ts';
 import {ROLETA_PRIZES, RoletaPrize} from '@/lib/roleta.ts';
-import {CUPOM_TESTE, CupomRoleta, ROLETA_API_ATIVA, RoletaApiError, roletaApi, TOKEN_TESTE} from '@/lib/roletaApi.ts';
+import {CUPOM_TESTE, CupomRoleta, Localizacao, pedirLocalizacao, ROLETA_API_ATIVA, RoletaApiError, roletaApi, TOKEN_TESTE} from '@/lib/roletaApi.ts';
 import {QRCodeSVG} from 'qrcode.react';
 import {compartilharPremio, linkWhatsApp, podeCompartilharNativo, textoCompartilhar} from '@/lib/compartilhar.ts';
 import logo from '@/assets/logo-ticos.webp';
@@ -125,16 +126,22 @@ const RoletaPage = () => {
     // Só no servidor de desenvolvimento: ?etapa=dados|codigo|girar|premio e ?apresentacao=1 abrem cada tela direto, para revisão.
     const revisao = import.meta.env.DEV ? new URLSearchParams(window.location.search) : null;
     const etapaRevisao = revisao?.get('etapa');
-    const [etapa, setEtapa] = useState<Etapa>(() =>
-        etapaRevisao === 'codigo' || etapaRevisao === 'girar' || etapaRevisao === 'premio' ? etapaRevisao : 'dados',
-    );
+    // Dev: com sessão de teste no .env.local, pula o código por e-mail (admin vai ao painel, cliente à roleta).
+    const sessaoDev = etapaRevisao ? null : SESSAO_DEV;
+    const [etapa, setEtapa] = useState<Etapa>(() => {
+        if (sessaoDev) return sessaoDev.admin ? 'admin' : 'girar';
+        return etapaRevisao === 'codigo' || etapaRevisao === 'girar' || etapaRevisao === 'premio' ? etapaRevisao : 'dados';
+    });
     const [nome, setNome] = useState('');
     const [emailTocado, setEmailTocado] = useState(false);
     const [telefone, setTelefone] = useState('');
     const [email, setEmail] = useState('');
     const [consentimento, setConsentimento] = useState(false);
     const [codigo, setCodigo] = useState('');
-    const [token, setToken] = useState<string | null>(etapaRevisao === 'girar' || etapaRevisao === 'premio' ? TOKEN_TESTE : null);
+    const [token, setToken] = useState<string | null>(() => {
+        if (sessaoDev) return sessaoDev.token;
+        return etapaRevisao === 'girar' || etapaRevisao === 'premio' ? TOKEN_TESTE : null;
+    });
     const [premio, setPremio] = useState<RoletaPrize | null>(etapaRevisao === 'premio' ? ROLETA_PRIZES[0] : null);
     // Cupom do giro atual, vindo do /girar. Só existe quando o prêmio gera cupom.
     const [cupom, setCupom] = useState<CupomRoleta | null>(etapaRevisao === 'premio' ? CUPOM_TESTE : null);
@@ -260,9 +267,20 @@ const RoletaPage = () => {
     };
 
     // O servidor decide o prêmio. Aqui só traduzimos o id devolvido para o segmento da roda.
+    // Localização pedida uma vez por carregamento; cada entrada é registrada no servidor (com a sessão, quando houver).
+    const localPromessa = useRef<Promise<Localizacao> | null>(null);
+    useEffect(() => {
+        if (!ROLETA_API_ATIVA) return;
+        if (!localPromessa.current) localPromessa.current = pedirLocalizacao();
+        localPromessa.current
+            .then((loc) => roletaApi.registrarEntrada(token, loc))
+            .catch(() => undefined);
+    }, [token]);
+
     const girarNoServidor = async (): Promise<RoletaPrize> => {
         if (!token) throw new Error('Sua sessão expirou. Informe o código novamente.');
-        const {premioId, cupom: cupomDoGiro} = await roletaApi.girar(token);
+        const loc = localPromessa.current ? await localPromessa.current : undefined;
+        const {premioId, cupom: cupomDoGiro} = await roletaApi.girar(token, loc);
         // Atualiza o saldo pelo /me. Se falhar, mantém o último valor conhecido.
         roletaApi.me(token).then(({giros: saldo}) => setGiros(saldo)).catch(() => undefined);
         const segmento = ROLETA_PRIZES.find((p) => p.id === premioId);

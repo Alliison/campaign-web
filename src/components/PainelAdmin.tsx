@@ -1,5 +1,6 @@
 import {FormEvent, useEffect, useMemo, useState} from 'react';
 import {Gift, LogOut, Minus, Plus, Search, Ticket, UserPlus, Users} from 'lucide-react';
+import DetalheClienteAdmin from '@/components/DetalheClienteAdmin';
 import {Badge} from '@/components/ui/badge';
 import {Button} from '@/components/ui/button';
 import {Card, CardContent} from '@/components/ui/card';
@@ -51,6 +52,8 @@ const PainelAdmin = ({token, onSair}: PainelAdminProps) => {
     const [erroBonus, setErroBonus] = useState<string | null>(null);
 
     const [ocupado, setOcupado] = useState(false);
+    // Histórico de um cliente (logins e acessos)
+    const [detalheDe, setDetalheDe] = useState<ClienteAdmin | null>(null);
 
     useEffect(() => {
         setErro(null);
@@ -204,6 +207,8 @@ const PainelAdmin = ({token, onSair}: PainelAdminProps) => {
                                         <th className="px-5 py-3 font-semibold">Cliente</th>
                                         <th className="px-5 py-3 font-semibold">Telefone</th>
                                         <th className="px-5 py-3 font-semibold">Origem</th>
+                                        <th className="px-5 py-3 text-right font-semibold">Logins</th>
+                                        <th className="px-5 py-3 font-semibold">Último acesso</th>
                                         <th className="px-5 py-3 font-semibold">Cadastro</th>
                                         <th className="px-5 py-3 text-right font-semibold">Giros</th>
                                         <th className="px-5 py-3" />
@@ -213,11 +218,15 @@ const PainelAdmin = ({token, onSair}: PainelAdminProps) => {
                                     {filtrados.map((c) => (
                                         <tr key={c.id} className="border-b border-border/60 last:border-0 hover:bg-secondary/30">
                                             <td className="px-5 py-3">
-                                                <p className="font-semibold">{c.nome}</p>
+                                                <button type="button" onClick={() => setDetalheDe(c)} className="text-left font-semibold underline-offset-4 hover:underline">
+                                                    {c.nome}
+                                                </button>
                                                 <p className="text-xs text-muted-foreground">{c.email}</p>
                                             </td>
                                             <td className="whitespace-nowrap px-5 py-3 tabular-nums">{telefoneFormatado(c.telefone)}</td>
                                             <td className="px-5 py-3"><Badge variant="secondary">{ORIGENS[c.origem] ?? c.origem}</Badge></td>
+                                            <td className="px-5 py-3 text-right font-semibold tabular-nums">{c.logins}</td>
+                                            <td className="whitespace-nowrap px-5 py-3 tabular-nums text-muted-foreground">{c.ultimoAcesso ? dataCurta(c.ultimoAcesso) : '—'}</td>
                                             <td className="whitespace-nowrap px-5 py-3 text-muted-foreground tabular-nums">{dataCurta(c.criadoEm)}</td>
                                             <td className="px-5 py-3 text-right">
                                                 <GirosPill giros={c.giros} />
@@ -241,11 +250,14 @@ const PainelAdmin = ({token, onSair}: PainelAdminProps) => {
                                     <Card>
                                         <CardContent className="flex items-center justify-between gap-3 p-4">
                                             <div className="min-w-0">
-                                                <p className="truncate font-semibold">{c.nome}</p>
+                                                <button type="button" onClick={() => setDetalheDe(c)} className="block max-w-full truncate text-left font-semibold underline-offset-4 hover:underline">
+                                                    {c.nome}
+                                                </button>
                                                 <p className="text-xs text-muted-foreground tabular-nums">{telefoneFormatado(c.telefone)}</p>
                                                 <div className="mt-2 flex items-center gap-2">
                                                     <Badge variant="secondary">{ORIGENS[c.origem] ?? c.origem}</Badge>
                                                     <GirosPill giros={c.giros} />
+                                                    <span className="text-xs text-muted-foreground">{c.logins} login(s)</span>
                                                 </div>
                                             </div>
                                             <Button variant="outline" size="sm" onClick={() => abrirBonus(c)} aria-label={`Bonificar ${c.nome}`}>
@@ -259,6 +271,8 @@ const PainelAdmin = ({token, onSair}: PainelAdminProps) => {
                     </>
                 )}
             </main>
+
+            <DetalheClienteAdmin token={token} cliente={detalheDe} onFechar={() => setDetalheDe(null)} />
 
             {/* Novo cliente */}
             <Dialog open={novoAberto} onOpenChange={setNovoAberto}>
