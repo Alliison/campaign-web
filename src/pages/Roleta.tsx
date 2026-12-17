@@ -300,49 +300,6 @@ const RoletaPage = () => {
     const etapasDesktop = ['Seus dados', 'Código'];
     const etapaAtual = etapa === 'codigo' ? 1 : 0;
 
-    // Barra temporária de revisão (remover antes do lançamento).
-    const barraRevisao = (
-        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs">
-            <button type="button" onClick={() => setApresentacaoAberta(true)} className="underline underline-offset-4">
-                Ver apresentação
-            </button>
-            <button type="button" onClick={() => setEtapa('codigo')} className="underline underline-offset-4">
-                Ver etapa do código
-            </button>
-            <button
-                type="button"
-                onClick={() => {
-                    setToken(TOKEN_TESTE);
-                    setGiros(null);
-                    setPremio(null);
-                    setCupom(null);
-                    setEtapa('girar');
-                }}
-                className="underline underline-offset-4"
-            >
-                Ver etapa da roleta
-            </button>
-            <button
-                type="button"
-                onClick={() => {
-                    setToken(TOKEN_TESTE);
-                    setGiros(null);
-                    setPremio(ROLETA_PRIZES[0]);
-                    setCupom(CUPOM_TESTE);
-                    setEtapa('premio');
-                }}
-                className="underline underline-offset-4"
-            >
-                Ver tela do prêmio
-            </button>
-            {import.meta.env.DEV && (
-                <a href="/__email/codigo" target="_blank" rel="noopener" className="underline underline-offset-4">
-                    Ver template do e-mail
-                </a>
-            )}
-        </div>
-    );
-
     if (etapa === 'admin' && token) {
         return (
             <PainelAdmin
@@ -495,7 +452,6 @@ const RoletaPage = () => {
                     </>
                 )}
 
-                <div className="mt-4">{barraRevisao}</div>
             </div>
         );
     }
@@ -628,9 +584,6 @@ const RoletaPage = () => {
                 )}
             </div>
 
-            <div className="absolute inset-x-0 bottom-3 z-20 px-4 text-[#1b1412]/60 md:static md:col-start-2 md:row-start-1 md:mb-6 md:self-end md:justify-self-center md:text-[#fdf3e7]/80">
-                {barraRevisao}
-            </div>
         </div>
     );
 };
