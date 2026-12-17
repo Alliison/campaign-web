@@ -13,6 +13,17 @@ def distancia_m(lat1: float, lon1: float, lat2: float, lon2: float) -> int:
     return round(2 * raio * math.asin(math.sqrt(a)))
 
 
+def montar_geo_ip(latitude: float, longitude: float) -> dict:
+    """Localização aproximada pelo IP: sem precisão de GPS, marcada como 'ip'."""
+    return {
+        "latitude": latitude,
+        "longitude": longitude,
+        "precisao_m": None,
+        "distancia_loja_m": distancia_m(latitude, longitude, settings.loja_latitude, settings.loja_longitude),
+        "geo_status": "ip",
+    }
+
+
 def montar_geo(latitude, longitude, precisao_m, geo_status) -> dict:
     """Campos de localização prontos para gravar. Só registra, nunca bloqueia."""
     if geo_status == "ok" and latitude is not None and longitude is not None:

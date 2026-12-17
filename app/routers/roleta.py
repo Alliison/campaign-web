@@ -16,7 +16,8 @@ from app.clientes import criar_cliente_roleta, identificar_por_telefone, vincula
 from app.config import settings
 from app.cupons import emitir_cupom
 from app.db import get_engine
-from app.geo import montar_geo
+from app.geo import montar_geo, montar_geo_ip
+from app.geo_ip import localizacao_por_ip
 from app.giros import debitar_uso, preparar_cliente, saldo
 from app.mail import EnvioEmailErro, enviar_codigo
 from app.premios import sortear
@@ -163,6 +164,16 @@ class GeoIn(BaseModel):
     geo_status: Literal["ok", "negada", "indisponivel"] = "indisponivel"
 
 
+def _geo_com_fallback(body: GeoIn, request: Request) -> dict:
+    """GPS quando o cliente permitiu; senão, localização aproximada pelo IP (base offline)."""
+    geo = montar_geo(body.latitude, body.longitude, body.precisao_m, body.geo_status)
+    if geo["geo_status"] != "ok":
+        aprox = localizacao_por_ip(ip_do_cliente(request))
+        if aprox:
+            geo = montar_geo_ip(*aprox)
+    return geo
+
+
 class EntradaIn(GeoIn):
     token: str | None = None
 
@@ -170,7 +181,7 @@ class EntradaIn(GeoIn):
 @router.post("/entrada", status_code=204)
 def entrada(body: EntradaIn, request: Request):
     """Registra cada carregamento da roleta, com localização. Nunca bloqueia."""
-    geo = montar_geo(body.latitude, body.longitude, body.precisao_m, body.geo_status)
+    geo = _geo_com_fallback(body, request)
     with get_engine().begin() as conn:
         sessao = sessao_roleta_valida(conn, body.token) if body.token else None
         conn.execute(
@@ -201,7 +212,7 @@ class GirarIn(GeoIn):
 
 @router.post("/girar")
 def girar(body: GirarIn, request: Request):
-    geo = montar_geo(body.latitude, body.longitude, body.precisao_m, body.geo_status)
+    geo = _geo_com_fallback(body, request)
     with get_engine().begin() as conn:
         sessao = sessao_roleta_valida(conn, body.token)
         if sessao is None:

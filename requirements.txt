@@ -6,3 +6,4 @@ alembic>=1.13,<2
 pydantic-settings>=2.4,<3
 pytest>=8,<9
 httpx>=0.27,<1
+maxminddb>=2.6,<3

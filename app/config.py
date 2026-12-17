@@ -17,6 +17,8 @@ class Settings(BaseSettings):
     # true (produção): envia o código por e-mail e exige que ele seja digitado.
     # false (só dev/teste local): não envia e aceita qualquer código da etapa.
     verificar_email: bool = True
+    # Base offline de IP -> cidade (DB-IP Lite, CC BY 4.0). Vazio desliga a localização por IP.
+    geoip_db_path: str = ""
     mail_backend: str = "log"  # log | memoria (testes) | mailersend
     mailersend_api_key: str = ""
     mail_from_email: str = ""  # remetente verificado na MailerSend
