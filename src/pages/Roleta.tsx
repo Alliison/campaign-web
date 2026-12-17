@@ -3,6 +3,7 @@ import {Link} from 'react-router-dom';
 import Roleta from '@/components/Roleta';
 import ApresentacaoRoleta from '@/components/ApresentacaoRoleta';
 import Celebracao from '@/components/Celebracao';
+import PainelAdmin from '@/components/PainelAdmin';
 import {apresentacaoJaVista, marcarApresentacaoVista} from '@/lib/apresentacaoRoleta.ts';
 import {ROLETA_PRIZES, RoletaPrize} from '@/lib/roleta.ts';
 import {CUPOM_TESTE, CupomRoleta, ROLETA_API_ATIVA, RoletaApiError, roletaApi, TOKEN_TESTE} from '@/lib/roletaApi.ts';
@@ -13,7 +14,7 @@ import logo from '@/assets/logo-ticos.webp';
 // No iPhone o ícone usa o canto contínuo (squircle) dos ícones do sistema Apple.
 const ehIphone = typeof navigator !== 'undefined' && /iPhone|iPod/.test(navigator.userAgent);
 
-type Etapa = 'dados' | 'codigo' | 'girar' | 'premio';
+type Etapa = 'dados' | 'codigo' | 'girar' | 'premio' | 'admin';
 
 const soDigitos = (valor: string) => valor.replace(/\D/g, '');
 
@@ -185,9 +186,9 @@ const RoletaPage = () => {
 
         setOcupado(true);
         try {
-            const {token: sessao} = await roletaApi.verificarCodigo(soDigitos(telefone), valorCodigo);
+            const {token: sessao, admin} = await roletaApi.verificarCodigo(soDigitos(telefone), valorCodigo);
             setToken(sessao);
-            setEtapa('girar');
+            setEtapa(admin ? 'admin' : 'girar');
         } catch (err) {
             setErro(err instanceof Error ? err.message : 'Código inválido.');
         } finally {
@@ -323,6 +324,19 @@ const RoletaPage = () => {
             )}
         </div>
     );
+
+    if (etapa === 'admin' && token) {
+        return (
+            <PainelAdmin
+                token={token}
+                onSair={() => {
+                    setToken(null);
+                    setErro(null);
+                    setEtapa('dados');
+                }}
+            />
+        );
+    }
 
     if (naRoleta) {
         const saldo =

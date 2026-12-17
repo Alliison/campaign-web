@@ -80,6 +80,29 @@ export interface CupomRoleta {
     expiraEm: string; // ISO 8601
 }
 
+export interface NovoClienteAdmin {
+    nome: string;
+    telefone: string;
+    email?: string;
+    giros: number;
+    motivo?: string;
+}
+
+export interface BonusAdmin {
+    quantidade: number;
+    motivo: string;
+}
+
+export interface ClienteAdmin {
+    id: number;
+    nome: string;
+    telefone: string;
+    email: string;
+    origem: string;
+    criadoEm: string; // ISO 8601
+    giros: number | null;
+}
+
 export interface ResultadoGiro {
     premioId: string;
     cupom?: CupomRoleta;
@@ -98,10 +121,24 @@ let girosTeste = 3;
 export const roletaApi = {
     solicitarCodigo: (dados: DadosParticipante) =>
         ROLETA_API_ATIVA ? pedir<void>('POST', '/codigo', {corpo: dados}) : Promise.resolve(),
-    verificarCodigo: (telefone: string, codigo: string) => {
-        if (ROLETA_API_ATIVA) return pedir<{ token: string }>('POST', '/verificar', {corpo: {telefone, codigo}});
+    // admin = o cliente está na tabela de admins: o front abre o painel de cadastros em vez da roleta.
+    verificarCodigo: (telefone: string, codigo: string): Promise<{ token: string; admin: boolean }> => {
+        if (ROLETA_API_ATIVA) return pedir<{ token: string; admin: boolean }>('POST', '/verificar', {corpo: {telefone, codigo}});
         girosTeste = 3;
-        return Promise.resolve({token: TOKEN_TESTE});
+        return Promise.resolve({token: TOKEN_TESTE, admin: false});
+    },
+    // Painel admin: lista os cadastros. Exige sessão de admin (cabeçalho Authorization).
+    listarClientesAdmin: (token: string): Promise<{ clientes: ClienteAdmin[] }> => {
+        if (ROLETA_API_ATIVA) return pedir<{ clientes: ClienteAdmin[] }>('GET', '/admin/clientes', {token});
+        return Promise.resolve({clientes: []});
+    },
+    cadastrarClienteAdmin: (token: string, dados: NovoClienteAdmin): Promise<{ id: number; giros: number | null }> => {
+        if (ROLETA_API_ATIVA) return pedir<{ id: number; giros: number | null }>('POST', '/admin/clientes', {token, corpo: dados});
+        return Promise.resolve({id: 0, giros: dados.giros});
+    },
+    bonificarClienteAdmin: (token: string, clienteId: number, dados: BonusAdmin): Promise<{ id: number; giros: number }> => {
+        if (ROLETA_API_ATIVA) return pedir<{ id: number; giros: number }>('POST', `/admin/clientes/${clienteId}/giros`, {token, corpo: dados});
+        return Promise.resolve({id: 0, giros: dados.quantidade});
     },
     // O backend lê o token de sessão no corpo (não no cabeçalho) e o saldo vem como `saldo` em /estado.
     me: (token: string): Promise<{ giros: number }> => {
