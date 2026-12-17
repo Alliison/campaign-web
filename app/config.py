@@ -14,6 +14,9 @@ class Settings(BaseSettings):
     sessao_roleta_ttl_minutes: int = 30
     loja_latitude: float = 0.0
     loja_longitude: float = 0.0
+    # true (produção): envia o código por e-mail e exige que ele seja digitado.
+    # false (só dev/teste local): não envia e aceita qualquer código da etapa.
+    verificar_email: bool = True
     mail_backend: str = "log"  # log | memoria (testes) | mailersend
     mailersend_api_key: str = ""
     mail_from_email: str = ""  # remetente verificado na MailerSend

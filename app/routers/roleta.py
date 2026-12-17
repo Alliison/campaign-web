@@ -73,10 +73,11 @@ def pedir_codigo(body: CodigoIn):
                 "ttl": settings.codigo_ttl_minutes,
             },
         )
-    try:
-        enviar_codigo(email=email, nome=body.nome.strip(), codigo=codigo)
-    except EnvioEmailErro:
-        return recusa(502, "Não foi possível enviar o código agora. Tente de novo.")
+    if settings.verificar_email:
+        try:
+            enviar_codigo(email=email, nome=body.nome.strip(), codigo=codigo)
+        except EnvioEmailErro:
+            return recusa(502, "Não foi possível enviar o código agora. Tente de novo.")
     return Response(status_code=202)
 
 
@@ -106,7 +107,7 @@ def verificar(body: VerificarIn):
             return recusa(400, "Código expirado. Peça um novo código.")
         if pendente["tentativas"] >= MAX_TENTATIVAS:
             return recusa(429, "Muitas tentativas. Peça um novo código.")
-        if not hmac.compare_digest(bytes(pendente["codigo_hash"]), hash_segredo(body.codigo)):
+        if settings.verificar_email and not hmac.compare_digest(bytes(pendente["codigo_hash"]), hash_segredo(body.codigo)):
             conn.execute(
                 text("update codigos_verificacao set tentativas = tentativas + 1 where id = :id"),
                 {"id": pendente["id"]},
