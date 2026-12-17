@@ -52,7 +52,9 @@ export interface DadosParticipante {
 // Chave da API da roleta. Desligada por padrão (VITE_ROLETA_API_ATIVA=false): não pede nem valida
 // o código de e-mail, e o giro é simulado no navegador. Para usar o backend real, defina
 // VITE_ROLETA_API_ATIVA=true no .env (ou no ambiente de build).
-export const ROLETA_API_ATIVA = import.meta.env.VITE_ROLETA_API_ATIVA === 'true';
+// Ligada por padrão. O modo simulado (sem API, giros de mentira) só existe em desenvolvimento
+// com VITE_ROLETA_API_ATIVA=false. Em produção, uma variável esquecida nunca desliga a API.
+export const ROLETA_API_ATIVA = !(import.meta.env.DEV && import.meta.env.VITE_ROLETA_API_ATIVA === 'false');
 
 // Pesos só para o modo de teste (o servidor real decide com a base de pedidos).
 // Chances iguais, como no backend (app/premios.py).
