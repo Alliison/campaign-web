@@ -1,7 +1,5 @@
 // Só no servidor de desenvolvimento, com VITE_VERIFICAR_EMAIL=false no .env.local:
-// entra direto com a sessão de teste (VITE_DEV_SESSION_TOKEN), sem código por e-mail.
-// Em produção, ou com a flag em true/ausente, o valor é sempre null e o fluxo normal roda.
-export const SESSAO_DEV: {token: string; admin: boolean} | null =
-    import.meta.env.DEV && import.meta.env.VITE_VERIFICAR_EMAIL === 'false' && import.meta.env.VITE_DEV_SESSION_TOKEN
-        ? {token: import.meta.env.VITE_DEV_SESSION_TOKEN as string, admin: import.meta.env.VITE_DEV_SESSION_ADMIN === 'true'}
-        : null;
+// o formulário aparece, mas a tela do código é pulada (o back de dev aceita qualquer código).
+// Em produção o valor é sempre false: o fluxo com código por e-mail roda normalmente.
+export const PULAR_CODIGO_DEV: boolean =
+    import.meta.env.DEV && import.meta.env.VITE_VERIFICAR_EMAIL === 'false';

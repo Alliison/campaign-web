@@ -1,4 +1,4 @@
-import { defineConfig, type Plugin } from "vite";
+import { defineConfig, loadEnv, type Plugin } from "vite";
 import { readFile } from "fs/promises";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
@@ -17,6 +17,9 @@ const previewEmail = (): Plugin => ({
   },
 });
 
+// Dev: ROLETA_API_PROXY (no .env.local) aponta a API da roleta para outro backend (ex.: o de dev via túnel).
+const envDev = loadEnv("development", process.cwd(), "");
+
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
   server: {
@@ -24,7 +27,7 @@ export default defineConfig(({ mode }) => ({
     port: 8080,
     // Dev: /api/roleta vai para o backend da roleta no thanos (o backend não tem CORS).
     proxy: {
-      "/api/roleta": { target: "http://100.97.123.78:8200", changeOrigin: true },
+      "/api/roleta": { target: envDev.ROLETA_API_PROXY || "http://100.97.123.78:8200", changeOrigin: true },
     },
   },
   plugins: [react(), mode === "development" && componentTagger(), previewEmail()].filter(Boolean),

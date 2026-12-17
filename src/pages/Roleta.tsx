@@ -4,7 +4,7 @@ import Roleta from '@/components/Roleta';
 import ApresentacaoRoleta from '@/components/ApresentacaoRoleta';
 import Celebracao from '@/components/Celebracao';
 import PainelAdmin from '@/components/PainelAdmin';
-import {SESSAO_DEV} from '@/lib/devSessao.ts';
+import {PULAR_CODIGO_DEV} from '@/lib/devSessao.ts';
 import {apresentacaoJaVista, marcarApresentacaoVista} from '@/lib/apresentacaoRoleta.ts';
 import {ROLETA_PRIZES, RoletaPrize} from '@/lib/roleta.ts';
 import {CUPOM_TESTE, CupomRoleta, Localizacao, pedirLocalizacao, ROLETA_API_ATIVA, RoletaApiError, roletaApi, TOKEN_TESTE} from '@/lib/roletaApi.ts';
@@ -19,10 +19,19 @@ type Etapa = 'dados' | 'codigo' | 'girar' | 'premio' | 'admin';
 
 const soDigitos = (valor: string) => valor.replace(/\D/g, '');
 
+// O autocomplete do celular pode trazer +55, 0 antes do DDD ou a máscara inteira: guarda só DDD + número.
+const normalizarTelefone = (valor: string) => {
+    let d = soDigitos(valor);
+    if (d.startsWith('0055')) d = d.slice(4);
+    else if (d.startsWith('55') && d.length > 11) d = d.slice(2);
+    if (d.startsWith('0') && d.length > 10) d = d.slice(1);
+    return d.slice(0, 11);
+};
+
 // Celular começa com 9 depois do DDD: já aparece o molde de 11 dígitos, (11) 9____-____.
 // Fixo (2 a 5): molde de 10 dígitos. Só para exibir; o estado guarda apenas os dígitos.
 const formatarTelefone = (valor: string) => {
-    const d = soDigitos(valor).slice(0, 11);
+    const d = normalizarTelefone(valor);
     if (d.length <= 2) return d;
     if (d[2] === '9') {
         const resto = d.slice(3).padEnd(8, '_');
@@ -126,22 +135,16 @@ const RoletaPage = () => {
     // Só no servidor de desenvolvimento: ?etapa=dados|codigo|girar|premio e ?apresentacao=1 abrem cada tela direto, para revisão.
     const revisao = import.meta.env.DEV ? new URLSearchParams(window.location.search) : null;
     const etapaRevisao = revisao?.get('etapa');
-    // Dev: com sessão de teste no .env.local, pula o código por e-mail (admin vai ao painel, cliente à roleta).
-    const sessaoDev = etapaRevisao ? null : SESSAO_DEV;
-    const [etapa, setEtapa] = useState<Etapa>(() => {
-        if (sessaoDev) return sessaoDev.admin ? 'admin' : 'girar';
-        return etapaRevisao === 'codigo' || etapaRevisao === 'girar' || etapaRevisao === 'premio' ? etapaRevisao : 'dados';
-    });
+    const [etapa, setEtapa] = useState<Etapa>(() =>
+        etapaRevisao === 'codigo' || etapaRevisao === 'girar' || etapaRevisao === 'premio' ? etapaRevisao : 'dados',
+    );
     const [nome, setNome] = useState('');
     const [emailTocado, setEmailTocado] = useState(false);
     const [telefone, setTelefone] = useState('');
     const [email, setEmail] = useState('');
     const [consentimento, setConsentimento] = useState(false);
     const [codigo, setCodigo] = useState('');
-    const [token, setToken] = useState<string | null>(() => {
-        if (sessaoDev) return sessaoDev.token;
-        return etapaRevisao === 'girar' || etapaRevisao === 'premio' ? TOKEN_TESTE : null;
-    });
+    const [token, setToken] = useState<string | null>(etapaRevisao === 'girar' || etapaRevisao === 'premio' ? TOKEN_TESTE : null);
     const [premio, setPremio] = useState<RoletaPrize | null>(etapaRevisao === 'premio' ? ROLETA_PRIZES[0] : null);
     // Cupom do giro atual, vindo do /girar. Só existe quando o prêmio gera cupom.
     const [cupom, setCupom] = useState<CupomRoleta | null>(etapaRevisao === 'premio' ? CUPOM_TESTE : null);
@@ -156,13 +159,22 @@ const RoletaPage = () => {
         setApresentacaoAberta(false);
     };
 
-    const enviarDados = async (e: FormEvent) => {
+    const enviarDados = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setErro(null);
 
-        if (nome.trim().length < 3) return setErro('Informe seu nome completo.');
-        if (![10, 11].includes(soDigitos(telefone).length)) return setErro('Informe seu telefone com DDD.');
-        if (!emailValido(email)) return setErro('Informe um e-mail válido.');
+        // Lê o que está na tela: o preenchimento automático nem sempre dispara onChange.
+        const campos = new FormData(e.currentTarget);
+        const nomeTela = String(campos.get('nome') ?? nome).trim();
+        const telefoneTela = normalizarTelefone(String(campos.get('telefone') ?? telefone));
+        const emailTela = String(campos.get('email') ?? email).trim();
+        setNome(nomeTela);
+        setTelefone(telefoneTela);
+        setEmail(emailTela);
+
+        if (nomeTela.length < 3) return setErro('Informe seu nome completo.');
+        if (![10, 11].includes(telefoneTela.length)) return setErro('Informe seu telefone com DDD.');
+        if (!emailValido(emailTela)) return setErro('Informe um e-mail válido.');
         if (!consentimento) return setErro('Você precisa autorizar o uso dos seus dados para participar.');
 
         if (!ROLETA_API_ATIVA) {
@@ -175,10 +187,15 @@ const RoletaPage = () => {
         setOcupado(true);
         try {
             await roletaApi.solicitarCodigo({
-                nome: nome.trim(),
-                telefone: soDigitos(telefone),
-                email: email.trim(),
+                nome: nomeTela,
+                telefone: telefoneTela,
+                email: emailTela,
             });
+            // Dev: pula a tela do código e confirma direto (o back de dev aceita qualquer código).
+            if (PULAR_CODIGO_DEV) {
+                await confirmarCodigo('000000', telefoneTela);
+                return;
+            }
             setEtapa('codigo');
         } catch (err) {
             setErro(err instanceof Error ? err.message : 'Não foi possível enviar o código agora.');
@@ -187,13 +204,13 @@ const RoletaPage = () => {
         }
     };
 
-    const confirmarCodigo = async (valorCodigo: string) => {
+    const confirmarCodigo = async (valorCodigo: string, telefoneDigitado?: string) => {
         setErro(null);
         if (valorCodigo.length !== 6) return setErro('O código tem 6 números.');
 
         setOcupado(true);
         try {
-            const {token: sessao, admin} = await roletaApi.verificarCodigo(soDigitos(telefone), valorCodigo);
+            const {token: sessao, admin} = await roletaApi.verificarCodigo(telefoneDigitado ?? soDigitos(telefone), valorCodigo);
             setToken(sessao);
             setEtapa(admin ? 'admin' : 'girar');
         } catch (err) {
@@ -295,7 +312,6 @@ const RoletaPage = () => {
         ? 'relative min-h-screen flex flex-col text-[#fdf3e7] md:grid md:grid-cols-2 md:items-center md:gap-0 md:p-0'
         : 'min-h-screen flex flex-col items-center justify-center gap-8 p-6 text-[#fdf3e7]';
     const cartaoDesktop = emFormulario ? 'md:max-w-none md:rounded-3xl md:border md:border-white/10 md:bg-black/30 md:p-9 md:shadow-2xl md:backdrop-blur' : '';
-    const formularioCompleto = nome.trim().length >= 3 && [10, 11].includes(soDigitos(telefone).length) && emailValido(email) && consentimento;
     const emailComErro = emailTocado && email.trim() !== '' && !emailValido(email);
     const etapasDesktop = ['Seus dados', 'Código'];
     const etapaAtual = etapa === 'codigo' ? 1 : 0;
@@ -501,6 +517,7 @@ const RoletaPage = () => {
                 <form onSubmit={enviarDados} className={`w-full max-w-sm space-y-4 ${cartaoDesktop}`} noValidate>
                     <CampoFlutuante
                         rotulo="Nome"
+                        name="nome"
                         value={nome}
                         onChange={(e) => setNome(e.target.value)}
                         autoComplete="name"
@@ -508,13 +525,17 @@ const RoletaPage = () => {
                     />
                     <CampoFlutuante
                         rotulo="Telefone"
+                        name="telefone"
+                        type="tel"
                         inputMode="tel"
                         value={formatarTelefone(telefone)}
-                        onChange={(e) => setTelefone(soDigitos(e.target.value))}
+                        onChange={(e) => setTelefone(normalizarTelefone(e.target.value))}
+                        onBlur={(e) => setTelefone(normalizarTelefone(e.currentTarget.value))}
                         autoComplete="tel"
                     />
                     <CampoFlutuante
                         rotulo="E-mail"
+                        name="email"
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
@@ -540,7 +561,7 @@ const RoletaPage = () => {
                     {erro && <p className="rounded-lg bg-[#c20019]/10 px-3 py-2 text-sm font-semibold text-[#c20019] md:bg-black/25 md:text-[#fff3c4]">{erro}</p>}
                     <button
                         type="submit"
-                        disabled={ocupado || !formularioCompleto}
+                        disabled={ocupado}
                         className="w-full rounded-full bg-[#c20019] px-6 py-4 text-lg font-extrabold text-white shadow-[0_12px_28px_-10px_rgba(194,0,25,0.6)] md:bg-accent md:text-[#1b1412] md:shadow-[0_12px_28px_-10px_rgba(0,0,0,0.55)] transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
                     >
                         {ocupado ? 'Enviando...' : 'Receber código por e-mail'}
