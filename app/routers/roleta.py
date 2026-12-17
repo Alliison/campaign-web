@@ -10,6 +10,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import text
 
+from app.admins import eh_admin
 from app.campanhas import campanha_vigente
 from app.clientes import criar_cliente_roleta, identificar_por_telefone, vincular_telefone
 from app.config import settings
@@ -127,7 +128,8 @@ def verificar(body: VerificarIn):
             cliente_id = cliente["id"]
             vincular_telefone(conn, cliente_id, telefone)
         token = criar_sessao_roleta(conn, cliente_id)
-    return {"token": token}
+        admin = eh_admin(conn, cliente_id)
+    return {"token": token, "admin": admin}
 
 
 class TokenIn(BaseModel):
