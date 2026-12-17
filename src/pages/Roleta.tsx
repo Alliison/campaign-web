@@ -165,7 +165,7 @@ const RoletaPage = () => {
         const campos = new FormData(e.currentTarget);
         const nomeTela = String(campos.get('nome') ?? nome).trim();
         const telefoneTela = normalizarTelefone(String(campos.get('telefone') ?? telefone));
-        const emailTela = String(campos.get('email') ?? email).trim();
+        const emailTela = String(campos.get('email') ?? email).replace(/\s+/g, '').toLowerCase();
         setNome(nomeTela);
         setTelefone(formatarTelefone(telefoneTela));
         setEmail(emailTela);
