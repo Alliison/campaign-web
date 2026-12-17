@@ -19,6 +19,15 @@ const dataHora = (iso: string | null) =>
 
 
 const localTexto = (a: AcessoRoleta) => {
+    if (a.geoStatus === 'ip' && a.latitude !== null && a.longitude !== null) {
+        const link = `https://www.google.com/maps?q=${a.latitude},${a.longitude}`;
+        return (
+            <a href={link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline-offset-4 hover:underline">
+                <MapPin className="h-3.5 w-3.5" aria-hidden/>
+                {`Cidade aproximada pelo IP${a.distanciaLojaM !== null ? ` · ${a.distanciaLojaM >= 1000 ? `${(a.distanciaLojaM / 1000).toFixed(1)} km` : `${a.distanciaLojaM} m`} da loja` : ''}`}
+            </a>
+        );
+    }
     if (a.geoStatus === 'negada') return <span className="text-muted-foreground">Localização negada</span>;
     if (a.geoStatus !== 'ok' || a.latitude === null || a.longitude === null) return <span className="text-muted-foreground">Sem localização</span>;
     const link = `https://www.google.com/maps?q=${a.latitude},${a.longitude}`;
@@ -93,6 +102,9 @@ const DetalheClienteAdmin = ({token, cliente, onFechar}: Props) => {
                                     ))}
                                 </ul>
                             )}
+                            <p className="pt-2 text-[11px] text-muted-foreground">
+                                Localização aproximada por IP: <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">IP Geolocation by DB-IP</a>
+                            </p>
                         </section>
                     </>
                 )}

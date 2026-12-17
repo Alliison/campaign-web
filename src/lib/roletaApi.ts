@@ -100,16 +100,9 @@ export interface Localizacao {
     geo_status: 'ok' | 'negada' | 'indisponivel';
 }
 
-// Pede a localização ao navegador. Sem permissão ou sem resposta, devolve negada/indisponivel e segue.
+// A localização vem do IP, no servidor (base offline). Não há pedido de permissão no navegador.
 export function pedirLocalizacao(): Promise<Localizacao> {
-    return new Promise((resolve) => {
-        if (typeof navigator === 'undefined' || !navigator.geolocation) return resolve({geo_status: 'indisponivel'});
-        navigator.geolocation.getCurrentPosition(
-            (p) => resolve({latitude: p.coords.latitude, longitude: p.coords.longitude, precisao_m: Math.round(p.coords.accuracy), geo_status: 'ok'}),
-            (err) => resolve({geo_status: err.code === 1 ? 'negada' : 'indisponivel'}),
-            {enableHighAccuracy: true, timeout: 8000, maximumAge: 60000},
-        );
-    });
+    return Promise.resolve({geo_status: 'indisponivel'});
 }
 
 export interface AcessoRoleta {
@@ -120,7 +113,7 @@ export interface AcessoRoleta {
     longitude: number | null;
     precisaoM: number | null;
     distanciaLojaM: number | null;
-    geoStatus: 'ok' | 'negada' | 'indisponivel';
+    geoStatus: 'ok' | 'negada' | 'indisponivel' | 'ip';
 }
 
 export interface DetalheAcessos {
