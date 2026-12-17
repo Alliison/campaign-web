@@ -28,18 +28,16 @@ const normalizarTelefone = (valor: string) => {
     return d.slice(0, 11);
 };
 
-// Celular começa com 9 depois do DDD: já aparece o molde de 11 dígitos, (11) 9____-____.
-// Fixo (2 a 5): molde de 10 dígitos. Só para exibir; o estado guarda apenas os dígitos.
+// Formata só ao sair do campo: enquanto digita, o campo mostra o que foi digitado (sem máscara),
+// para apagar e corrigir funcionar. O envio sempre normaliza para DDD + número.
 const formatarTelefone = (valor: string) => {
     const d = normalizarTelefone(valor);
     if (d.length <= 2) return d;
-    if (d[2] === '9') {
-        const resto = d.slice(3).padEnd(8, '_');
-        return `(${d.slice(0, 2)}) 9${resto.slice(0, 4)}-${resto.slice(4, 8)}`;
-    }
-    const parte = d.slice(2);
-    if (parte.length <= 4) return `(${d.slice(0, 2)}) ${parte}`;
-    return `(${d.slice(0, 2)}) ${parte.slice(0, 4)}-${parte.slice(4, 8)}`;
+    const numero = d.slice(2);
+    const corte = numero.startsWith('9') ? 5 : 4; // celular (9 + 4 + 4) ou fixo (4 + 4)
+    const primeira = numero.slice(0, corte);
+    const segunda = numero.slice(corte);
+    return `(${d.slice(0, 2)}) ${primeira}${segunda ? `-${segunda}` : ''}`;
 };
 
 // Campo com rótulo flutuante: o nome do campo fica dentro dele enquanto está vazio e sobe quando o campo recebe foco ou tem texto.
@@ -169,7 +167,7 @@ const RoletaPage = () => {
         const telefoneTela = normalizarTelefone(String(campos.get('telefone') ?? telefone));
         const emailTela = String(campos.get('email') ?? email).trim();
         setNome(nomeTela);
-        setTelefone(telefoneTela);
+        setTelefone(formatarTelefone(telefoneTela));
         setEmail(emailTela);
 
         if (nomeTela.length < 3) return setErro('Informe seu nome completo.');
@@ -210,7 +208,7 @@ const RoletaPage = () => {
 
         setOcupado(true);
         try {
-            const {token: sessao, admin} = await roletaApi.verificarCodigo(telefoneDigitado ?? soDigitos(telefone), valorCodigo);
+            const {token: sessao, admin} = await roletaApi.verificarCodigo(telefoneDigitado ?? normalizarTelefone(telefone), valorCodigo);
             setToken(sessao);
             setEtapa(admin ? 'admin' : 'girar');
         } catch (err) {
@@ -528,9 +526,9 @@ const RoletaPage = () => {
                         name="telefone"
                         type="tel"
                         inputMode="tel"
-                        value={formatarTelefone(telefone)}
-                        onChange={(e) => setTelefone(normalizarTelefone(e.target.value))}
-                        onBlur={(e) => setTelefone(normalizarTelefone(e.currentTarget.value))}
+                        value={telefone}
+                        onChange={(e) => setTelefone(e.target.value)}
+                        onBlur={(e) => setTelefone(formatarTelefone(e.currentTarget.value))}
                         autoComplete="tel"
                     />
                     <CampoFlutuante
