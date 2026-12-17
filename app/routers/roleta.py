@@ -57,7 +57,8 @@ class CodigoIn(BaseModel):
 @router.post("/codigo", status_code=202)
 def pedir_codigo(body: CodigoIn):
     telefone = normalizar_telefone(body.telefone)
-    email = body.email.strip().lower()
+    # Sanitiza: sem espaços (inclusive no meio e invisíveis), minúsculas. Depois valida o formato com @.
+    email = re.sub(r"[\s\u200b-\u200d\ufeff]+", "", body.email).lower()
     if telefone is None:
         return recusa(422, "Telefone inválido")
     if not EMAIL_RE.match(email):
@@ -83,6 +84,8 @@ def pedir_codigo(body: CodigoIn):
         except EnvioEmailErro as exc:
             # Só o motivo técnico (status do MailerSend ou tipo de falha): sem e-mail nem código.
             _log.warning("envio do código de verificação falhou: %s", exc)
+            if "campos: to" in str(exc):
+                return recusa(400, "Não conseguimos enviar o código para esse e-mail. Confira se o endereço está certo.")
             return recusa(502, "Não foi possível enviar o código agora. Tente de novo.")
     return Response(status_code=202)
 

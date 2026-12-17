@@ -57,6 +57,19 @@ class MailerSendSender:
             .replace("{{link}}", html.escape(self._link_url, quote=True))
         )
 
+    def _postar(self, corpo: dict) -> httpx.Response:
+        try:
+            return self._client.post(
+                MAILERSEND_URL,
+                json=corpo,
+                headers={
+                    "Authorization": f"Bearer {self._api_key}",
+                    "Accept": "application/json",
+                },
+            )
+        except httpx.HTTPError as exc:
+            raise EnvioEmailErro(f"falha de rede ao enviar: {type(exc).__name__}") from exc
+
     def enviar_codigo(self, *, email: str, nome: str, codigo: str) -> None:
         corpo = {
             "from": {"email": self._from_email, "name": self._from_name},
@@ -70,19 +83,25 @@ class MailerSendSender:
             # Sem rastreamento: pixels e links reescritos pesam contra a entrega.
             "settings": {"track_clicks": False, "track_opens": False, "track_content": False},
         }
-        try:
-            resposta = self._client.post(
-                MAILERSEND_URL,
-                json=corpo,
-                headers={
-                    "Authorization": f"Bearer {self._api_key}",
-                    "Accept": "application/json",
-                },
-            )
-        except httpx.HTTPError as exc:
-            raise EnvioEmailErro(f"falha de rede ao enviar: {type(exc).__name__}") from exc
+        resposta = self._postar(corpo)
+        if resposta.status_code == 422 and _campos_recusados(resposta) == " (campos: to)":
+            # O nome do destinatário pode ser o problema: tenta de novo só com o e-mail.
+            corpo["to"] = [{"email": email}]
+            resposta = self._postar(corpo)
         if resposta.status_code != 202:
-            raise EnvioEmailErro(f"MailerSend respondeu {resposta.status_code}")
+            raise EnvioEmailErro(f"MailerSend respondeu {resposta.status_code}{_campos_recusados(resposta)}")
+
+
+def _campos_recusados(resposta: httpx.Response) -> str:
+    """Só os nomes dos campos recusados pelo MailerSend (sem os valores, que são dados pessoais)."""
+    try:
+        corpo = resposta.json()
+    except ValueError:
+        return ""
+    erros = corpo.get("errors") if isinstance(corpo, dict) else None
+    if not isinstance(erros, dict) or not erros:
+        return ""
+    return " (campos: " + ", ".join(sorted(erros)) + ")"
 
 
 def enviar_codigo(*, email: str, nome: str, codigo: str) -> None:
