@@ -12,15 +12,16 @@ down_revision = "0003"
 branch_labels = None
 depends_on = None
 
-NOVO = "('ok','negada','indisponivel','ip')"
-ANTIGO = "('ok','negada','indisponivel')"
+NOVO = ["ok", "negada", "indisponivel", "ip"]
+ANTIGO = ["ok", "negada", "indisponivel"]
 
 
-def _troca(tabela: str, valores: str) -> None:
+def _troca(tabela: str, valores: list[str]) -> None:
+    lista = ", ".join(f"'{v}'" for v in valores)
     op.execute(f"alter table {tabela} drop constraint {tabela}_geo_status_check")
     op.execute(
         f"alter table {tabela} add constraint {tabela}_geo_status_check "
-        f"check (geo_status = any (array{valores}::text[]))"
+        f"check (geo_status = any (array[{lista}]::text[]))"
     )
 
 
