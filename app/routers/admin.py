@@ -42,9 +42,13 @@ def listar_clientes(authorization: Annotated[str | None, Header()] = None):
         campanha = campanha_vigente(conn)
         linhas = conn.execute(
             text("""
-                select id, nome, telefone, email, origem, criado_em
-                from clientes
-                order by criado_em desc, id desc
+                select c.id, c.nome, c.telefone, c.email, c.origem, c.criado_em,
+                  (select count(*) from sessoes_roleta s where s.cliente_id = c.id) as logins,
+                  (select max(s.criada_em) from sessoes_roleta s where s.cliente_id = c.id) as ultimo_login,
+                  (select count(*) from acessos a where a.cliente_id = c.id) as acessos,
+                  (select max(a.criado_em) from acessos a where a.cliente_id = c.id) as ultimo_acesso
+                from clientes c
+                order by c.criado_em desc, c.id desc
                 limit 500
             """)
         ).mappings().all()
@@ -57,10 +61,64 @@ def listar_clientes(authorization: Annotated[str | None, Header()] = None):
                 "origem": r["origem"],
                 "criadoEm": r["criado_em"].isoformat(),
                 "giros": saldo(conn, r["id"], campanha["id"]) if campanha else None,
+                "logins": r["logins"],
+                "ultimoLogin": r["ultimo_login"].isoformat() if r["ultimo_login"] else None,
+                "acessos": r["acessos"],
+                "ultimoAcesso": r["ultimo_acesso"].isoformat() if r["ultimo_acesso"] else None,
             }
             for r in linhas
         ]
     return {"clientes": clientes}
+
+
+def _numero(v):
+    return float(v) if v is not None else None
+
+
+@router.get("/clientes/{cliente_id}/acessos")
+def detalhe_acessos(cliente_id: int, authorization: Annotated[str | None, Header()] = None):
+    """Histórico de um cliente: logins (sessões) e acessos à roleta, com aparelho, IP e localização."""
+    with get_engine().begin() as conn:
+        _, erro = _admin_da_sessao(conn, authorization)
+        if erro:
+            return erro
+        cliente = conn.execute(
+            text("select id, nome, telefone from clientes where id = :c"), {"c": cliente_id}
+        ).mappings().first()
+        if cliente is None:
+            return recusa(404, "Cliente não encontrado.")
+        logins = conn.execute(
+            text("select criada_em from sessoes_roleta where cliente_id = :c order by criada_em desc limit 30"),
+            {"c": cliente_id},
+        ).scalars().all()
+        acessos = conn.execute(
+            text("""
+                select criado_em, ip::text as ip, user_agent, latitude, longitude,
+                       precisao_m, distancia_loja_m, geo_status
+                from acessos
+                where cliente_id = :c
+                order by criado_em desc
+                limit 50
+            """),
+            {"c": cliente_id},
+        ).mappings().all()
+    return {
+        "cliente": {"id": cliente["id"], "nome": cliente["nome"], "telefone": cliente["telefone"]},
+        "logins": [l.isoformat() for l in logins],
+        "acessos": [
+            {
+                "criadoEm": a["criado_em"].isoformat(),
+                "ip": a["ip"],
+                "userAgent": a["user_agent"],
+                "latitude": _numero(a["latitude"]),
+                "longitude": _numero(a["longitude"]),
+                "precisaoM": a["precisao_m"],
+                "distanciaLojaM": a["distancia_loja_m"],
+                "geoStatus": a["geo_status"],
+            }
+            for a in acessos
+        ],
+    }
 
 
 class NovoClienteIn(BaseModel):
